@@ -6,12 +6,16 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 - TikTok-konto: @urelden.se
 - Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Zernio används för att TikTok då lägger på musik automatiskt (autoAddMusic), vilket Toni kräver på varje post. Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
 - Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
-- Publiceringstider varje dag: 10:00, 12:00, 16:00, 18:00, 20:00 (Stockholm). Valda utifrån Metricools data om när publiken är aktiv: toppar runt 10, 12 och 18, med 16 och 20 som spridning. Exakt 5 poster per dag.
+- Publiceringstider: vi UTFORSKAR vilka tider målgruppen är vaken och aktiv. Fem poster per dag, jämnt utspridda över dagen, enligt tre scheman som roteras dag för dag (räkna (dagens nummer i året) modulo 3 för publiceringsdagen):
+  - 0 = schema A: 08:00, 11:00, 14:00, 17:00, 20:00
+  - 1 = schema B: 09:00, 12:00, 15:00, 18:00, 21:00
+  - 2 = schema C: 07:30, 10:30, 13:30, 16:30, 19:30
+  Använd `python3 -c "import datetime;d=datetime.date(ÅÅÅÅ,MM,DD);print(d.timetuple().tm_yday%3)"` för publiceringsdagen. Varje kväll: hämta visningar per post från Metricool, notera publiceringstimmen och skriv en rad i `logg.md` (tid, titel, visningar efter cirka ett dygn). Efter tre veckor (från 2026-12-04): räkna ut snittvisningar per timme, föreslå för Toni ett fast schema med de fem bästa timmarna och vänta på hans ja innan du byter.
 - Bildadress för Buffer: https://raw.githubusercontent.com/infourelden/urelden-content/main/<sökväg>
 
 ## Steg för steg
 1. Klona eller uppdatera repot infourelden/urelden-content och arbeta i dess rot. Installera Pillow vid behov (`pip install pillow --break-system-packages`).
-2. Kolla i Zernio (posts_list med status scheduled) vilka av morgondagens fem tider som redan är bokade. Fyll bara de tomma.
+2. Räkna ut morgondagens schema (A, B eller C ovan) och kolla i Zernio (posts_list med status scheduled) vilka av de fem tiderna som redan är bokade. Fyll bara de tomma.
 3. Hämta statistik från Metricool för de senaste 14 dagarna (getAnalyticsDataByMetrics med TKPO01, TKPO05, TKPO07, TKPO08, TKPO09, TKPO10). Notera vad som gick bäst och sämst och låt det styra ämnesvalet. Skriv en kort rad om lärdomen i `logg.md`.
 4. Läs `amnen.md` så att inget ämne upprepas. Välj nya ämnen enligt reglerna nedan.
 5. Researcha varje post i originalkällor (studien, myndigheten, lagtexten) med WebSearch och WebFetch. Inga siffror från minnet. Faktakontrollen skrivs aldrig ut i posterna.
