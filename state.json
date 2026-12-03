@@ -1,5 +1,11 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-04/p1_tryffel": "vadym-alyekseyenko-RtrYynLQyJA-unsplash.jpg",
+    "slides/2026-12-04/p2_fdaracet": "camila-camacho-Ku8DoAaeyjc-unsplash.jpg",
+    "slides/2026-12-04/p3_akuten": "daniel-j-schwarz-l8BvDmt8Ac4-unsplash.jpg",
+    "slides/2026-12-04/p4_lagen1988": "ahmet-yuksek-EFEEVlzIWU8-unsplash.jpg",
+    "slides/2026-12-04/p5_tre_faser": "eugene-chystiakov-2xTlFn8SSoc-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
