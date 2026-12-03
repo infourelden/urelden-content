@@ -1,10 +1,28 @@
 {
-  "reserverade": {
-    "batch_2026-12-03/p1_newmexico": "katelyn-g-xbjRMi7oQC0-unsplash.jpg",
-    "batch_2026-12-03/p2_karolinska": "fidel-fernando-LIn8CZRVcJQ-unsplash.jpg",
-    "batch_2026-12-03/p3_danmark": "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
-    "batch_2026-12-03/p4_psilocin": "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
-    "batch_2026-12-03/p5_intention": "cristina-gottardi-0Gi-uFR9RGQ-unsplash.jpg"
-  },
-  "anvanda": []
+  "reserverade": {},
+  "anvanda": [
+    "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
+    "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
+    "cristina-gottardi-0Gi-uFR9RGQ-unsplash.jpg"
+  ],
+  "publicerat": [
+    {
+      "datum": "2026-12-03",
+      "id": "p3_danmark",
+      "buffer": "6b1188a2b513ce20872d67b0",
+      "tid": "18:00"
+    },
+    {
+      "datum": "2026-12-03",
+      "id": "p4_psilocin",
+      "buffer": "6b1188b56b8d8c5bb38eac85",
+      "tid": "20:00"
+    },
+    {
+      "datum": "2026-12-03",
+      "id": "p5_intention",
+      "buffer": "6b1188b60e91d24230d9bc68",
+      "tid": "16:21 (direkt)"
+    }
+  ]
 }

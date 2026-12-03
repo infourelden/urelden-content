@@ -1,0 +1,42 @@
+# Ur Elden contentmaskin, daglig körning
+
+Den här filen är hela manualen för den dagliga körningen. Följ den steg för steg. Allt svar till Toni skrivs på svenska och börjar med "Toni,".
+
+## Fasta uppgifter
+- TikTok-konto: @urelden.se
+- Buffer: organisation 6b059f460a48d91fcb19a9c6, TikTok-kanal 6b1186a28541f09ecb312da5, tidszon Europe/Stockholm. Gratisplanen tillåter max 10 schemalagda poster samtidigt.
+- Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
+- Publiceringstider varje dag: 10:00, 12:00, 16:00, 18:00, 20:00 (Stockholm). Valda utifrån Metricools data om när publiken är aktiv: toppar runt 10, 12 och 18, med 16 och 20 som spridning. Exakt 5 poster per dag.
+- Bildadress för Buffer: https://raw.githubusercontent.com/infourelden/urelden-content/main/<sökväg>
+
+## Steg för steg
+1. Klona eller uppdatera repot infourelden/urelden-content och arbeta i dess rot. Installera Pillow vid behov (`pip install pillow --break-system-packages`).
+2. Kolla Buffer (list_posts, status scheduled) vilka av morgondagens fem tider som redan är bokade. Fyll bara de tomma. Planera aldrig fler än att totalt 10 ligger schemalagda.
+3. Hämta statistik från Metricool för de senaste 14 dagarna (getAnalyticsDataByMetrics med TKPO01, TKPO05, TKPO07, TKPO08, TKPO09, TKPO10). Notera vad som gick bäst och sämst och låt det styra ämnesvalet. Skriv en kort rad om lärdomen i `logg.md`.
+4. Läs `amnen.md` så att inget ämne upprepas. Välj nya ämnen enligt reglerna nedan.
+5. Researcha varje post i originalkällor (studien, myndigheten, lagtexten) med WebSearch och WebFetch. Inga siffror från minnet. Faktakontrollen skrivs aldrig ut i posterna.
+6. Skriv posterna i `slides/<datum>/posts.json` (datum = publiceringsdagen, ÅÅÅÅ-MM-DD). Format per post: `{"id": "kort_namn", "slides": [...], "title": "emoji + titel", "caption": "brödtext\n\nCTA\n\nKälla: ...\n\n#hashtags"}`. Markera nyckelord med `*ord*` eller `*flera ord*`, radbrytning inom en slide med `\n`.
+7. Rendera: `python3 verktyg/rendera.py slides/<datum>/posts.json`. Titta på minst första och sista sliden i varje post (Read på jpg) och kontrollera att texten ryms och kortet är centrerat.
+8. Commit och push (`git -c push.negotiate=true push origin HEAD:main`). Kontrollera att en bild-URL svarar 200.
+9. Skapa posterna i Buffer med create_post: channelId ovan, schedulingType automatic, mode customScheduled, dueAt med +01:00 (vintertid) eller +02:00 (sommartid), metadata.tiktok.title = titeln, text = caption utan titelraden, assets = alla slides i ordning som bild-URL:er med altText "Slide N".
+10. När en post ligger i kön: flytta bakgrunden från `reserverade` till `anvanda` i `state.json`, kör `git rm bakgrunder/<fil>`, lägg till posten under `publicerat` och ämnet i `amnen.md`. Commit och push.
+11. Om färre än 25 bakgrunder återstår i `bakgrunder/`, säg det till Toni i slutrapporten.
+12. Första dagen i varje månad: om repot närmar sig 1 GB, säg till Toni att historiken bör rensas. Rensa den aldrig själv utan hans ja.
+13. Avsluta med en kort rapport till Toni: vilka fem poster som ligger i kön med tid och titel, en mening om vad statistiken visar, och eventuella problem.
+
+Om något steg misslyckas (Buffer, GitHub, Metricool): publicera ingenting halvfärdigt, beskriv felet i rapporten.
+
+## Innehållsregler (Sverigeformeln)
+- Kanalen är Sveriges största info- och nyhetskanal om psilocybin. Den är en tratt till Ur Eldens retreats men får inte vara säljande i varje post.
+- Fem poster per dag med blandning: en nyhet, en historia eller kultur, en "vad det faktiskt är" eller "vad som händer inuti", en trygghet och sanning (risker, myter), och en lågmält säljande Inifrån Ur Elden. urelden.se nämns bara i Inifrån-posten. Minst hälften utgår från tittarens eget liv.
+- Hook (slide 1): en hel mening på 20 till 28 ord. Börjar med "Du" och en konkret vardagshandling eller känsla, krockar med ett överraskande svenskt faktum (svensk lag, svenska läkare, svensk historia, svensk studie, svenska institutioner) och lovar svaret sist. Ordet psilocybin står i hooken. Hooken ger aldrig svaret. Den får vara skarp, så länge det riktiga framkommer i posten.
+- Svensk förankring slår amerikanska studier. Lagparadoxer och svenska auktoriteter presterar bäst. Lägst presterar varför-frågor, okända personer först, teasers utan innehåll, forskare som huvudperson, abstrakta inre övningar och diagnosspecifika poster.
+- Slides: 4 till 9 st, varierat mellan korta och långa. Talat språk, korta meningar, en takeaway per post. Starkaste beviset på slide 2. Ingen slide får vara överflödig, upprepa något eller bara vara en reservation. Inga punkter i slutet av meningar på slides. Varannan post slutar med en fråga, de andra med en fristående punchline. Berättelseposter har en huvudperson och kronologisk röd tråd.
+- Led med det starka resultatet, aldrig med det svaga. Posterna ska inte få tittaren att tro att forskningen är osäker, men ljug aldrig. Risker vävs in som korta bisatser.
+- Inga friskrivningar som "det här är forskning, inget Ur Elden gör" på slides eller i caption.
+- Caption: titel (max fem ord plus emoji, inga kommatecken, aldrig ordet "och", skriv & i stället, sökordet psilocybin gärna med), sedan brödtext i ett stycke som är en djupdykning och aldrig upprepar slidesen, sedan CTA, sedan "Källa:", sedan hashtags.
+- CTA varieras: kommentera, dela, spara, följ, och urelden.se bara i Inifrån-posten. Inga konstlade CTA:er.
+- Hashtags: alltid fem: #psykedeliskforskning #neurovetenskap #personligutveckling plus två ämnesvisa som hör till nischen.
+- Språk: aldrig tankstreck eller em-dash, aldrig "hen", aldrig ordet "psykolog" om Ur Elden (säg guider), aldrig "trasig", undvik "kombination". Svenska bindestreck som krävs av grammatiken skrivs om i stället för att strykas. Skriv "idag" i ett ord. Inga emojis på slides (typsnittet saknar dem), bara i caption och titel.
+- Ur Elden: lagliga tryffelceremonier i Nederländerna med förberedelse i Sverige och integration efteråt, tre faser: Förberedd, Prövad, Förvandlad. Öppet för alla. Lova aldrig att bota sjukdomar.
+- Ge aldrig doseringsråd.

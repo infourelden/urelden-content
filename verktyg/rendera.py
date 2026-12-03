@@ -1,0 +1,23 @@
+"""Renderar en dags poster. Körs från repots rot:
+   python3 verktyg/rendera.py slides/<datum>/posts.json
+posts.json: lista av {"id", "slides": [...], "title", "caption"}. Markera ord med *ord* eller *flera ord*, radbrytning med \n.
+Väljer en slumpad, oanvänd bakgrund per post och skriver slides/<datum>/<id>/01.jpg ...
+"""
+import sys, os, json, random
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from notes_render import slide, W, H
+from PIL import Image, ImageOps
+pj = sys.argv[1]; d = os.path.dirname(pj)
+posts = json.load(open(pj)); state = json.load(open("state.json"))
+taken = set(state["anvanda"]) | set(state["reserverade"].values())
+pool = sorted(f for f in os.listdir("bakgrunder") if f not in taken)
+if len(pool) < len(posts): sys.exit(f"FÖR FÅ BAKGRUNDER KVAR: {len(pool)}")
+for p, bgf in zip(posts, random.sample(pool, len(posts))):
+    bg = ImageOps.fit(Image.open(f"bakgrunder/{bgf}").convert("RGB"), (W, H), Image.LANCZOS)
+    out = f"{d}/{p['id']}"; os.makedirs(out, exist_ok=True)
+    for i, t in enumerate(p["slides"], 1):
+        slide(bg, t, i, len(p["slides"]), i == 1, "corner").save(f"{out}/{i:02d}.jpg", quality=95, subsampling=0)
+    p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
+json.dump(posts, open(pj, "w"), indent=2, ensure_ascii=False)
+json.dump(state, open("state.json", "w"), indent=2, ensure_ascii=False)
+print(f"Klart. Bakgrunder kvar efter detta: {len(pool) - len(posts)}")

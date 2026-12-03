@@ -1,0 +1,31 @@
+# Ämnen som redan publicerats (upprepa inte)
+
+- FDA och Compass COMP360 ansökan (nov 2026)
+- Griffiths 2008, mystisk upplevelse och betydelse efter ett år
+- Johns Hopkins cancer och dödsångest 2016 samt svenska CAPSI-studien
+- Alkoholberoende, Bogenschutz JAMA Psychiatry 2022
+- Tullverket, svenskar som beställer tryfflar för självmedicinering
+- Nutt Lancet 2010, drogrankningen alkohol mot svamp
+- Oregon, verkliga användare JAMA Network Open 2026
+- Psilocybin mot escitalopram, NEJM 2021
+- Australien tillåter psilocybin 2023
+- Snedtrippar, Carbonaro 2016
+- Norrsken Mind och svensk finansiering
+- Helus Pharma tilläggsbehandling
+- New Mexico, statlig fond och första patienter dec 2026
+- Mikrodosering, Szigeti eLife 2021
+- Elias Fries namngav toppslätskivlingen
+- Rökavvänjning, Johnson 2014
+- Personlighet och öppenhet, MacLean 2011
+- Default mode network, Siegel Nature 2024
+- Watts 2017 intervjuer, kontakt och acceptans
+- Tvångssyndrom, Moreno 2006 och Yale
+- Good Friday Experiment, Pahnke
+- PsiDeR King's College, Nature Medicine 2026
+- Nederländska lagen 2008, svamp förbjuden men tryffel laglig
+- Hofmann, Wasson och María Sabina
+- Karolinska PSIPET, JAMA Network Open maj 2026
+- Danmarks LSD-behandling 1959 till 1973 och skadeståndslagen 1986
+- Vad psilocybin är, psilocin och fosfatgruppen
+- Intentioner före upplevelsen, Haijen 2018
+- Tidigare (oktober till november 2026): fas 3 med över 1000 deltagare, antisälj, Tjeckien, Parkinson, ego death, María Sabina, nationella enkäten, litium, Ram Dass och Harvard, 316 tryffelbeslag, avundsjuka, vikingamyten, 200 svenska läkare, toppslätskivling i svensk natur, fem betydelsefulla dagar, anorexistudien i Lund
