@@ -4,21 +4,28 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 
 ## Fasta uppgifter
 - TikTok-konto: @urelden.se
-- Buffer: organisation 6b059f460a48d91fcb19a9c6, TikTok-kanal 6b1186a28541f09ecb312da5, tidszon Europe/Stockholm. Gratisplanen tillåter max 10 schemalagda poster samtidigt.
+- Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Zernio används för att TikTok då lägger på musik automatiskt (autoAddMusic), vilket Toni kräver på varje post. Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
 - Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
 - Publiceringstider varje dag: 10:00, 12:00, 16:00, 18:00, 20:00 (Stockholm). Valda utifrån Metricools data om när publiken är aktiv: toppar runt 10, 12 och 18, med 16 och 20 som spridning. Exakt 5 poster per dag.
 - Bildadress för Buffer: https://raw.githubusercontent.com/infourelden/urelden-content/main/<sökväg>
 
 ## Steg för steg
 1. Klona eller uppdatera repot infourelden/urelden-content och arbeta i dess rot. Installera Pillow vid behov (`pip install pillow --break-system-packages`).
-2. Kolla Buffer (list_posts, status scheduled) vilka av morgondagens fem tider som redan är bokade. Fyll bara de tomma. Planera aldrig fler än att totalt 10 ligger schemalagda.
+2. Kolla i Zernio (posts_list med status scheduled) vilka av morgondagens fem tider som redan är bokade. Fyll bara de tomma.
 3. Hämta statistik från Metricool för de senaste 14 dagarna (getAnalyticsDataByMetrics med TKPO01, TKPO05, TKPO07, TKPO08, TKPO09, TKPO10). Notera vad som gick bäst och sämst och låt det styra ämnesvalet. Skriv en kort rad om lärdomen i `logg.md`.
 4. Läs `amnen.md` så att inget ämne upprepas. Välj nya ämnen enligt reglerna nedan.
 5. Researcha varje post i originalkällor (studien, myndigheten, lagtexten) med WebSearch och WebFetch. Inga siffror från minnet. Faktakontrollen skrivs aldrig ut i posterna.
 6. Skriv posterna i `slides/<datum>/posts.json` (datum = publiceringsdagen, ÅÅÅÅ-MM-DD). Format per post: `{"id": "kort_namn", "slides": [...], "title": "emoji + titel", "caption": "brödtext\n\nCTA\n\nKälla: ...\n\n#hashtags"}`. Markera nyckelord med `*ord*` eller `*flera ord*`, radbrytning inom en slide med `\n`.
 7. Rendera: `python3 verktyg/rendera.py slides/<datum>/posts.json`. Titta på minst första och sista sliden i varje post (Read på jpg) och kontrollera att texten ryms och kortet är centrerat.
 8. Commit och push (`git -c push.negotiate=true push origin HEAD:main`). Kontrollera att en bild-URL svarar 200.
-9. Skapa posterna i Buffer med create_post: channelId ovan, schedulingType automatic, mode customScheduled, dueAt med +01:00 (vintertid) eller +02:00 (sommartid), metadata.tiktok.title = titeln, text = caption utan titelraden där VARJE blankrad mellan blocken (brödtext, CTA, Källa, hashtags) skrivs som en rad med bara tecknet ⠀ (U+2800), alltså "\n⠀\n" i stället för "\n\n". Annars slår TikTok ihop allt till ett stycke. Det här är viktigt för Toni, assets = alla slides i ordning som bild-URL:er med altText "Slide N".
+9. Skapa posterna i Zernio: hitta verktyget med search_tools och kör `posts_create_post` via call_tool med:
+   - `content`: titeln (emoji + titel, max 90 tecken). TikTok visar den som rubrik.
+   - `media_items`: alla slides i ordning, `{"type":"image","url":"<raw-URL>"}`.
+   - `platforms`: `[{"platform":"tiktok","accountId":"6b118d0f942eac9e092f97b5"}]`
+   - `scheduled_for`: t.ex. `2026-12-04T10:00:00+01:00`, och `timezone`: `Europe/Stockholm`
+   - `tiktok_settings`: `{"privacyLevel":"PUBLIC_TO_EVERYONE","allowComment":true,"mediaType":"photo","photoCoverIndex":0,"autoAddMusic":true,"contentPreviewConfirmed":true,"expressConsentGiven":true,"description":"<caption>"}`. autoAddMusic ska ALLTID vara true.
+   - `description` = captionen utan titelraden, där VARJE blankrad mellan blocken (brödtext, CTA, Källa, hashtags) skrivs som en rad med bara tecknet ⠀ (U+2800), alltså "\n⠀\n" i stället för "\n\n". Annars slår TikTok ihop allt till ett stycke. Det här är viktigt för Toni.
+   - `external_id`: `<datum>/<id>` och `idempotency_key`: `urelden-<datum>-<id>` så att en omkörning inte dubbelpostar.
 10. När en post ligger i kön: flytta bakgrunden från `reserverade` till `anvanda` i `state.json`, kör `git rm bakgrunder/<fil>`, lägg till posten under `publicerat` och ämnet i `amnen.md`. Commit och push.
 11. Om färre än 25 bakgrunder återstår i `bakgrunder/`, säg det till Toni i slutrapporten.
 12. Första dagen i varje månad: om repot närmar sig 1 GB, säg till Toni att historiken bör rensas. Rensa den aldrig själv utan hans ja.
