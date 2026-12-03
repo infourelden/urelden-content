@@ -24,7 +24,8 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
    - `platforms`: `[{"platform":"tiktok","accountId":"6b118d0f942eac9e092f97b5"}]`
    - `scheduled_for`: t.ex. `2026-12-04T10:00:00+01:00`, och `timezone`: `Europe/Stockholm`
    - `tiktok_settings`: `{"privacyLevel":"PUBLIC_TO_EVERYONE","allowComment":true,"mediaType":"photo","photoCoverIndex":0,"autoAddMusic":true,"contentPreviewConfirmed":true,"expressConsentGiven":true,"description":"<caption>"}`. autoAddMusic ska ALLTID vara true.
-   - `description` = captionen utan titelraden, där VARJE blankrad mellan blocken (brödtext, CTA, Källa, hashtags) skrivs som en rad med bara tecknet ⠀ (U+2800), alltså "\n⠀\n" i stället för "\n\n". Annars slår TikTok ihop allt till ett stycke. Det här är viktigt för Toni.
+   - `description` = captionen utan titelraden. Mellan blocken (brödtext, CTA, Källa, hashtags) ska det vara ett tomt stycke. TikToks API tar bort vanliga radbrytningar (\n och \r\n), så skriv i stället två tecken U+2028 (LINE SEPARATOR) mellan blocken, alltså "\u2028\u2028" där det annars skulle stå "\n\n". Testat 2026-12-03 och bekräftat av Toni att det ger styckesavstånd i appen. Använd aldrig \n eller ⠀ i description. Det här är viktigt för Toni.
+   - Bygg strängen i Python, till exempel `desc = "\u2028\u2028".join(block)` och skicka den med `json.dumps(..., ensure_ascii=True)`, så att tecknet inte försvinner på vägen.
    - `external_id`: `<datum>/<id>` och `idempotency_key`: `urelden-<datum>-<id>` så att en omkörning inte dubbelpostar.
 10. När en post ligger i kön: flytta bakgrunden från `reserverade` till `anvanda` i `state.json`, kör `git rm bakgrunder/<fil>`, lägg till posten under `publicerat` och ämnet i `amnen.md`. Commit och push.
 11. Om färre än 25 bakgrunder återstår i `bakgrunder/`, säg det till Toni i slutrapporten.
