@@ -1,11 +1,10 @@
 {
-  "reserverade": {
-    "slides/2026-12-03-extra/p6_cellgifter": "ryan-stone-baj_eEZ8Ggw-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
-    "cristina-gottardi-0Gi-uFR9RGQ-unsplash.jpg"
+    "cristina-gottardi-0Gi-uFR9RGQ-unsplash.jpg",
+    "ryan-stone-baj_eEZ8Ggw-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -25,6 +24,12 @@
       "id": "p5_intention",
       "buffer": "6b1188b60e91d24230d9bc68",
       "tid": "16:21 (direkt)"
+    },
+    {
+      "datum": "2026-12-03",
+      "id": "p6_cellgifter",
+      "zernio": "6b118eaec16080be4a5b10d2",
+      "tid": "16:45 (direkt)"
     }
   ]
 }

@@ -29,3 +29,4 @@
 - Vad psilocybin är, psilocin och fosfatgruppen
 - Intentioner före upplevelsen, Haijen 2018
 - Tidigare (oktober till november 2026): fas 3 med över 1000 deltagare, antisälj, Tjeckien, Parkinson, ego death, María Sabina, nationella enkäten, litium, Ram Dass och Harvard, 316 tryffelbeslag, avundsjuka, vikingamyten, 200 svenska läkare, toppslätskivling i svensk natur, fem betydelsefulla dagar, anorexistudien i Lund
+- Psilocybin skyddade nerverna mot cellgifter, MD Anderson Science sept 2026
