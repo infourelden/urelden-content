@@ -10,9 +10,14 @@ from PIL import Image, ImageOps
 pj = sys.argv[1]; d = os.path.dirname(pj)
 posts = json.load(open(pj)); state = json.load(open("state.json"))
 taken = set(state["anvanda"]) | set(state["reserverade"].values())
-pool = sorted(f for f in os.listdir("bakgrunder") if f not in taken)
+finns = set(os.listdir("bakgrunder"))
+# Bakgrunderna används i en kurerad ordning (bakgrundsordning.json): färgkapitel om 9 poster
+# som bildar band i TikTok-rutnätet, med en svampbild på plats 1, 5 och 9 i varje kapitel (diagonalt mönster).
+ordning = json.load(open("bakgrundsordning.json")) if os.path.exists("bakgrundsordning.json") else []
+pool = [f for f in ordning if f in finns and f not in taken]
+pool += sorted(f for f in finns if f not in taken and f not in pool)  # nya bilder hamnar sist
 if len(pool) < len(posts): sys.exit(f"FÖR FÅ BAKGRUNDER KVAR: {len(pool)}")
-for p, bgf in zip(posts, random.sample(pool, len(posts))):
+for p, bgf in zip(posts, pool[:len(posts)]):
     bg = ImageOps.fit(Image.open(f"bakgrunder/{bgf}").convert("RGB"), (W, H), Image.LANCZOS)
     out = f"{d}/{p['id']}"; os.makedirs(out, exist_ok=True)
     for i, t in enumerate(p["slides"], 1):

@@ -20,7 +20,7 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 4. Läs `amnen.md` så att inget ämne upprepas. Välj nya ämnen enligt reglerna nedan.
 5. Researcha varje post i originalkällor (studien, myndigheten, lagtexten) med WebSearch och WebFetch. Inga siffror från minnet. Faktakontrollen skrivs aldrig ut i posterna.
 6. Skriv posterna i `slides/<datum>/posts.json` (datum = publiceringsdagen, ÅÅÅÅ-MM-DD). Format per post: `{"id": "kort_namn", "slides": [...], "title": "emoji + titel", "caption": "brödtext\n\nCTA\n\nKälla: ...\n\n#hashtags"}`. Markera nyckelord med `*ord*` eller `*flera ord*`, radbrytning inom en slide med `\n`.
-7. Rendera: `python3 verktyg/rendera.py slides/<datum>/posts.json`. Titta på minst första och sista sliden i varje post (Read på jpg) och kontrollera att texten ryms och kortet är centrerat.
+7. Bakgrunder väljs automatiskt i ordning från `bakgrundsordning.json` (färgkapitel med svampbilder i diagonalt mönster för ett snyggt rutnät på profilen). Slumpa inte och ändra inte ordningen. Rendera: `python3 verktyg/rendera.py slides/<datum>/posts.json`. Titta på minst första och sista sliden i varje post (Read på jpg) och kontrollera att texten ryms och kortet är centrerat.
 8. Commit och push (`git -c push.negotiate=true push origin HEAD:main`). Kontrollera att en bild-URL svarar 200.
 9. Skapa posterna i Zernio: hitta verktyget med search_tools och kör `posts_create_post` via call_tool med:
    - `content`: titeln (emoji + titel, max 90 tecken). TikTok visar den som rubrik.
