@@ -30,3 +30,8 @@
 - Intentioner före upplevelsen, Haijen 2018
 - Tidigare (oktober till november 2026): fas 3 med över 1000 deltagare, antisälj, Tjeckien, Parkinson, ego death, María Sabina, nationella enkäten, litium, Ram Dass och Harvard, 316 tryffelbeslag, avundsjuka, vikingamyten, 200 svenska läkare, toppslätskivling i svensk natur, fem betydelsefulla dagar, anorexistudien i Lund
 - Psilocybin skyddade nerverna mot cellgifter, MD Anderson Science sept 2026
+- Magiska tryfflar är sklerotier, svampens överlevnadsklump (Drug Testing and Analysis 2013)
+- Usona söker FDA-godkännande för egentlig depression, två ansökningar hos FDA, DEA höjer kvoten (dec 2026)
+- Akutvård efter svamp 0,2 procent, Global Drug Survey 2017 (Kopra 2022)
+- Eget bruk kriminaliserat 1988, fängelse 1993 för urinprov (prop. 1992/93:142)
+- Inifrån: Förberedd, Prövad, Förvandlad, Johnson 2018 om oförberedda användare utan tillsyn

@@ -1,16 +1,15 @@
 {
-  "reserverade": {
-    "slides/2026-12-04/p1_tryffel": "vadym-alyekseyenko-RtrYynLQyJA-unsplash.jpg",
-    "slides/2026-12-04/p2_fdaracet": "camila-camacho-Ku8DoAaeyjc-unsplash.jpg",
-    "slides/2026-12-04/p3_akuten": "daniel-j-schwarz-l8BvDmt8Ac4-unsplash.jpg",
-    "slides/2026-12-04/p4_lagen1988": "ahmet-yuksek-EFEEVlzIWU8-unsplash.jpg",
-    "slides/2026-12-04/p5_tre_faser": "eugene-chystiakov-2xTlFn8SSoc-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
     "cristina-gottardi-0Gi-uFR9RGQ-unsplash.jpg",
-    "ryan-stone-baj_eEZ8Ggw-unsplash.jpg"
+    "ryan-stone-baj_eEZ8Ggw-unsplash.jpg",
+    "vadym-alyekseyenko-RtrYynLQyJA-unsplash.jpg",
+    "camila-camacho-Ku8DoAaeyjc-unsplash.jpg",
+    "daniel-j-schwarz-l8BvDmt8Ac4-unsplash.jpg",
+    "ahmet-yuksek-EFEEVlzIWU8-unsplash.jpg",
+    "eugene-chystiakov-2xTlFn8SSoc-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -36,6 +35,36 @@
       "id": "p6_cellgifter",
       "zernio": "6b118eaec16080be4a5b10d2",
       "tid": "16:45 (direkt)"
+    },
+    {
+      "datum": "2026-12-04",
+      "id": "p1_tryffel",
+      "zernio": "6b11d15ed8a894c2b715377f",
+      "tid": "07:30"
+    },
+    {
+      "datum": "2026-12-04",
+      "id": "p2_fdaracet",
+      "zernio": "6b11d17dc72f02cd4fe7618c",
+      "tid": "10:30"
+    },
+    {
+      "datum": "2026-12-04",
+      "id": "p3_akuten",
+      "zernio": "6b11d17ead266b4e4dad2e39",
+      "tid": "13:30"
+    },
+    {
+      "datum": "2026-12-04",
+      "id": "p4_lagen1988",
+      "zernio": "6b11d191d8a894c2b7153835",
+      "tid": "16:30"
+    },
+    {
+      "datum": "2026-12-04",
+      "id": "p5_tre_faser",
+      "zernio": "6b11d192d8a894c2b7153849",
+      "tid": "19:30"
     }
   ]
 }
