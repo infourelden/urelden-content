@@ -35,3 +35,8 @@
 - Akutvård efter svamp 0,2 procent, Global Drug Survey 2017 (Kopra 2022)
 - Eget bruk kriminaliserat 1988, fängelse 1993 för urinprov (prop. 1992/93:142)
 - Inifrån: Förberedd, Prövad, Förvandlad, Johnson 2018 om oförberedda användare utan tillsyn
+- Studieexplosionen, 47 till 194 registrerade studier och 300 pågående (Läkemedelsvärlden nov 2026)
+- Nya kopplingar i hjärnan inom 24 timmar, Baker & Zuo Nature Neuroscience okt 2026
+- Inifrån: communitas och gemenskap på retreater, Kettner 2021, Sveriges strategi mot ensamhet
+- Psykosmyten, Krebs & Johansen PLoS ONE 2013 (130 152 svar)
+- FN:s konvention 1971 omfattar inte svampen, INCB 2001, svensk förordning nämner toppslätskivlingen

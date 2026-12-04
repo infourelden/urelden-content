@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-05/p1_studieboom": "christian-spasov-JhT5z93iSOY-unsplash.jpg",
-    "slides/2026-12-05/p2_hjarnbygget": "oleksii-rozanov-_bN1UXyRSj0-unsplash.jpg",
-    "slides/2026-12-05/p3_gemenskapen": "september-5th-3WK6REM4z-E-unsplash.jpg",
-    "slides/2026-12-05/p4_psykosmyten": "matt-baron-thompson-EatJiL9HvtU-unsplash.jpg",
-    "slides/2026-12-05/p5_fn1971": "nathalie-schipper-kd0NEtYWgFA-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -15,7 +9,12 @@
     "camila-camacho-Ku8DoAaeyjc-unsplash.jpg",
     "daniel-j-schwarz-l8BvDmt8Ac4-unsplash.jpg",
     "ahmet-yuksek-EFEEVlzIWU8-unsplash.jpg",
-    "eugene-chystiakov-2xTlFn8SSoc-unsplash.jpg"
+    "eugene-chystiakov-2xTlFn8SSoc-unsplash.jpg",
+    "christian-spasov-JhT5z93iSOY-unsplash.jpg",
+    "oleksii-rozanov-_bN1UXyRSj0-unsplash.jpg",
+    "september-5th-3WK6REM4z-E-unsplash.jpg",
+    "matt-baron-thompson-EatJiL9HvtU-unsplash.jpg",
+    "nathalie-schipper-kd0NEtYWgFA-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -71,6 +70,36 @@
       "id": "p5_tre_faser",
       "zernio": "6b11d192d8a894c2b7153849",
       "tid": "19:30"
+    },
+    {
+      "datum": "2026-12-05",
+      "id": "p1_studieboom",
+      "zernio": "6b1322862ef1b9f78737f7b8",
+      "tid": "08:00"
+    },
+    {
+      "datum": "2026-12-05",
+      "id": "p2_hjarnbygget",
+      "zernio": "6b13229f86f968aee74c89e5",
+      "tid": "11:00"
+    },
+    {
+      "datum": "2026-12-05",
+      "id": "p3_gemenskapen",
+      "zernio": "6b1322a09271a35e27a98ebf",
+      "tid": "14:00"
+    },
+    {
+      "datum": "2026-12-05",
+      "id": "p4_psykosmyten",
+      "zernio": "6b1322c52ef1b9f78737f964",
+      "tid": "17:00"
+    },
+    {
+      "datum": "2026-12-05",
+      "id": "p5_fn1971",
+      "zernio": "6b1322c6125ce9d910d86ffa",
+      "tid": "20:00"
     }
   ]
 }
