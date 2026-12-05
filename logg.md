@@ -7,3 +7,9 @@
 - 2026-12-04 (kväll): Senaste 14 dagarna (Metricool): bäst nederländska tryffellagen 1562, Australien 948, Oregon 936, Karolinska PSIPET 926, personlighet 901. Lägst bortsett från färska poster: Norrsken 626, rökavvänjning 677, tvångssyndrom 686. Vad psilocybin är (psilocin) 489 efter ett dygn men flest sparningar och tre nya följare. Dagens poster (4 dec) ligger på 21 till 179 efter några timmar, för tidigt att bedöma. Lärdom: lag, länder och svenska institutioner bär fortsatt, diagnosnära studieposter tappar. Morgondagens batch: FN 1971 som lagparadox på kvällstid, svensk nyhet via Läkemedelsvärlden, myt om psykos.
 - Visningar per publiceringstid, 2026-12-03 (Metricool, tider från Zernio i svensk tid): 11:50 New Mexico 727; 16:07 Karolinska PSIPET 926; 17:19 intentioner 756; 18:31 Danmark 774; 19:40 cellgifter 746; 20:50 vad psilocybin är 489.
 - Schema A 2026-12-05: 08:00 studieexplosionen, 11:00 hjärnbygget, 14:00 Inifrån gemenskapen, 17:00 psykosmyten, 20:00 FN 1971.
+
+## 2026-12-05: räckviddsras och nytt beslut
+- 4 dec-posterna landade på 99 till 195 visningar efter ett dygn, mot 540 till 930 för 3 dec. För dig-andelen låg kvar över 95 procent men andelen nya tittare föll från cirka 30 procent till 0. Ingen avstängning (Zernio: kontot friskt).
+- Troliga orsaker: frekvenshopp (cirka 2 per dag till 9 den 3 dec, sedan 5) och svagare, längre hooks med okända namn.
+- Beslut med Toni: nivå 3 (12:00, 17:30, 20:00) i minst 7 dagar, hårdare hookregler, inga raderingar. Trappa upp enligt PIPELINE.md.
+- 5 dec: 08:00 studieboom ute. Psykosmyten 17:30 och hjärnbygget 20:00 idag, gemenskapen och FN 1971 flyttade till 6 dec 12:00 och 17:30. Alla fyra fick nya, kortare hooks.

@@ -6,16 +6,21 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 - TikTok-konto: @urelden.se
 - Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Zernio används för att TikTok då lägger på musik automatiskt (autoAddMusic), vilket Toni kräver på varje post. Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
 - Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
-- Publiceringstider: vi UTFORSKAR vilka tider målgruppen är vaken och aktiv. Fem poster per dag, jämnt utspridda över dagen, enligt tre scheman som roteras dag för dag (räkna (dagens nummer i året) modulo 3 för publiceringsdagen):
-  - 0 = schema A: 08:00, 11:00, 14:00, 17:00, 20:00
-  - 1 = schema B: 09:00, 12:00, 15:00, 18:00, 21:00
-  - 2 = schema C: 07:30, 10:30, 13:30, 16:30, 19:30
-  Använd `python3 -c "import datetime;d=datetime.date(ÅÅÅÅ,MM,DD);print(d.timetuple().tm_yday%3)"` för publiceringsdagen. Varje kväll: hämta visningar per post från Metricool, notera publiceringstimmen och skriv en rad i `logg.md` (tid, titel, visningar efter cirka ett dygn). Efter tre veckor (från 2026-12-04): räkna ut snittvisningar per timme, föreslå för Toni ett fast schema med de fem bästa timmarna och vänta på hans ja innan du byter.
+- Publiceringsfrekvens (beslut med Toni 2026-12-05, efter att räckvidden rasade när kontot gick från cirka 2 till 5 till 9 poster om dagen): frekvensen styrs av `frekvens.json` (`{"niva": 3, "sedan": "ÅÅÅÅ-MM-DD"}`). Nivåer och tider (svensk tid):
+  - nivå 3: 12:00, 17:30, 20:00
+  - nivå 4: 12:00, 15:00, 17:30, 20:00
+  - nivå 5: 09:00, 12:00, 15:00, 17:30, 20:00
+  Tidsrotationen (schema A, B, C) är pausad tills kontot ligger stabilt på nivå 5.
+- Upp- och nedtrappning (kolla varje kväll): räkna snittvisningar efter cirka ett dygn för posterna de tre senaste publiceringsdagarna, och andelen nya tittare (Zernio analytics_get_analytics, `audienceTypes.newViewer`).
+  - Upp ett steg (max 5) när minst 7 dagar gått sedan `sedan` OCH snittet är minst 400 visningar OCH nya tittare är över 0. Skriv ny nivå och dagens datum i `frekvens.json` och berätta det i rapporten.
+  - Ner ett steg (min 3) om snittet de tre senaste dagarna ligger under 150. Skriv det i `frekvens.json` och rapporten.
+  - Varje kväll: skriv en rad per post i `logg.md` (datum, tid, titel, visningar efter cirka ett dygn, andel nya tittare, andel För dig).
+- Radera eller lägg aldrig om publicerade poster. Om något är fel i en publicerad post: berätta för Toni, gör ingenting själv.
 - Bildadress för Buffer: https://raw.githubusercontent.com/infourelden/urelden-content/main/<sökväg>
 
 ## Steg för steg
 1. Klona eller uppdatera repot infourelden/urelden-content och arbeta i dess rot. Installera Pillow vid behov (`pip install pillow --break-system-packages`).
-2. Räkna ut morgondagens schema (A, B eller C ovan) och kolla i Zernio (posts_list med status scheduled) vilka av de fem tiderna som redan är bokade. Fyll bara de tomma.
+2. Läs `frekvens.json` och avgör först om nivån ska ändras (se ovan). Ta fram morgondagens tider för nivån och kolla i Zernio (posts_list med status scheduled) vilka som redan är bokade, även poster som flyttats dit från en tidigare dag. Skriv bara så många nya poster som behövs för att fylla de tomma tiderna. Är alla bokade, skriv inga nya.
 3. Hämta statistik från Metricool för de senaste 14 dagarna (getAnalyticsDataByMetrics med TKPO01, TKPO05, TKPO07, TKPO08, TKPO09, TKPO10). Notera vad som gick bäst och sämst och låt det styra ämnesvalet. Skriv en kort rad om lärdomen i `logg.md`.
 4. Läs `amnen.md` så att inget ämne upprepas. Välj nya ämnen enligt reglerna nedan.
 5. Researcha varje post i originalkällor (studien, myndigheten, lagtexten) med WebSearch och WebFetch. Inga siffror från minnet. Faktakontrollen skrivs aldrig ut i posterna.
@@ -34,14 +39,15 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 10. När en post ligger i kön: flytta bakgrunden från `reserverade` till `anvanda` i `state.json`, kör `git rm bakgrunder/<fil>`, lägg till posten under `publicerat` och ämnet i `amnen.md`. Commit och push.
 11. Om färre än 25 bakgrunder återstår i `bakgrunder/`, säg det till Toni i slutrapporten.
 12. Första dagen i varje månad: om repot närmar sig 1 GB, säg till Toni att historiken bör rensas. Rensa den aldrig själv utan hans ja.
-13. Avsluta med en kort rapport till Toni: vilka fem poster som ligger i kön med tid och titel, en mening om vad statistiken visar, och eventuella problem.
+13. Avsluta med en kort rapport till Toni: vilka poster som ligger i kön med tid och titel, aktuell frekvensnivå, en mening om vad statistiken visar, och eventuella problem.
 
 Om något steg misslyckas (Buffer, GitHub, Metricool): publicera ingenting halvfärdigt, beskriv felet i rapporten.
 
 ## Innehållsregler (Sverigeformeln)
 - Kanalen är Sveriges största info- och nyhetskanal om psilocybin. Den är en tratt till Ur Eldens retreats men får inte vara säljande i varje post.
-- Fem poster per dag med blandning: en nyhet, en historia eller kultur, en "vad det faktiskt är" eller "vad som händer inuti", en trygghet och sanning (risker, myter), och en lågmält säljande Inifrån Ur Elden. urelden.se nämns bara i Inifrån-posten. Minst hälften utgår från tittarens eget liv.
-- Hook (slide 1): en hel mening på 20 till 28 ord. Börjar med "Du" och en konkret vardagshandling eller känsla, krockar med ett överraskande svenskt faktum (svensk lag, svenska läkare, svensk historia, svensk studie, svenska institutioner) och lovar svaret sist. Ordet psilocybin står i hooken. Hooken ger aldrig svaret. Den får vara skarp, så länge det riktiga framkommer i posten.
+- Fem kategorier som roteras så att alla förekommer jämnt över dagarna (kolla de senaste dagarna i `amnen.md`): en nyhet, en historia eller kultur, en "vad det faktiskt är" eller "vad som händer inuti", en trygghet och sanning (risker, myter), och en lågmält säljande Inifrån Ur Elden. Inifrån högst en gång per dag och högst var femte post. urelden.se nämns bara i Inifrån-posten. Minst hälften utgår från tittarens eget liv.
+- Hook (slide 1): MAX 25 ord, gärna två korta meningar. Mening ett börjar med "Du" och en vardaglig tro, handling eller känsla som tittaren känner igen. Mening två krockar med ett konkret, överraskande faktum (gärna svenskt). Ordet psilocybin står i hooken. Hooken ger aldrig hela svaret men måste innehålla en konkret detalj (en siffra, ett tydligt påstående), inte bara "forskare såg något". Inga namn som en vanlig svensk inte känner igen i hooken: inga forskare, inga tidskrifter (Nature, PLoS), inga organisationer som Usona, Norrsken eller INCB. Kända namn som Karolinska, FN, Läkemedelsverket och Sverige går bra. Hooken får vara skarp, så länge det riktiga framkommer i posten.
+- HOOKKONTROLL före rendering (obligatorisk): räkna orden i varje hook med Python (ta bort *). Över 25 ord, okänt namn, saknad konkret detalj eller ingen tydlig krock betyder att hooken skrivs om. Läs dem högt i huvudet: skulle du sluta scrolla? Om inte, skriv om. Exempel på bra hooks: "Du har säkert hört att *psilocybin* kan göra dig psykotisk för livet. Forskare gick igenom 130 000 människors svar och såg inget sådant samband" och "Du tror säkert att FN förbjöd svamparna med *psilocybin.* Det gjorde de aldrig, och ändå nämner svensk lag svampen vid namn". Kontots bästa poster hittills (900+ visningar) var Karolinska-studien, Danmark-skandalen och intention.
 - Svensk förankring slår amerikanska studier. Lagparadoxer och svenska auktoriteter presterar bäst. Lägst presterar varför-frågor, okända personer först, teasers utan innehåll, forskare som huvudperson, abstrakta inre övningar och diagnosspecifika poster.
 - Slides: 4 till 9 st, varierat mellan korta och långa. Talat språk, korta meningar, en takeaway per post. Starkaste beviset på slide 2. Ingen slide får vara överflödig, upprepa något eller bara vara en reservation. Inga punkter i slutet av meningar på slides. Varannan post slutar med en fråga, de andra med en fristående punchline. Berättelseposter har en huvudperson och kronologisk röd tråd.
 - Led med det starka resultatet, aldrig med det svaga. Posterna ska inte få tittaren att tro att forskningen är osäker, men ljug aldrig. Risker vävs in som korta bisatser.

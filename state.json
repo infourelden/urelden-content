@@ -81,25 +81,25 @@
       "datum": "2026-12-05",
       "id": "p2_hjarnbygget",
       "zernio": "6b13229f86f968aee74c89e5",
-      "tid": "11:00"
+      "tid": "20:00 (flyttad från 11:00)"
     },
     {
       "datum": "2026-12-05",
       "id": "p3_gemenskapen",
       "zernio": "6b1322a09271a35e27a98ebf",
-      "tid": "14:00"
+      "tid": "2026-12-06 12:00 (flyttad)"
     },
     {
       "datum": "2026-12-05",
       "id": "p4_psykosmyten",
       "zernio": "6b1322c52ef1b9f78737f964",
-      "tid": "17:00"
+      "tid": "17:30 (flyttad från 17:00)"
     },
     {
       "datum": "2026-12-05",
       "id": "p5_fn1971",
       "zernio": "6b1322c6125ce9d910d86ffa",
-      "tid": "20:00"
+      "tid": "2026-12-06 17:30 (flyttad)"
     }
   ]
 }
