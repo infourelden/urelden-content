@@ -7,9 +7,9 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 - Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Zernio används för att TikTok då lägger på musik automatiskt (autoAddMusic), vilket Toni kräver på varje post. Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
 - Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
 - Publiceringsfrekvens (beslut med Toni 2026-12-05, efter att räckvidden rasade när kontot gick från cirka 2 till 5 till 9 poster om dagen): frekvensen styrs av `frekvens.json` (`{"niva": 3, "sedan": "ÅÅÅÅ-MM-DD"}`). Nivåer och tider (svensk tid):
-  - nivå 3: 12:00, 17:30, 20:00
-  - nivå 4: 12:00, 15:00, 17:30, 20:00
-  - nivå 5: 09:00, 12:00, 15:00, 17:30, 20:00
+  - nivå 3: 11:00, 17:30, 20:00
+  - nivå 4: 11:00, 15:00, 17:30, 20:00
+  - nivå 5: 09:00, 11:00, 15:00, 17:30, 20:00
   Tidsrotationen (schema A, B, C) är pausad tills kontot ligger stabilt på nivå 5.
 - Upp- och nedtrappning (kolla varje kväll): räkna snittvisningar efter cirka ett dygn för posterna de tre senaste publiceringsdagarna, och andelen nya tittare (Zernio analytics_get_analytics, `audienceTypes.newViewer`).
   - Upp ett steg (max 5) när minst 7 dagar gått sedan `sedan` OCH snittet är minst 400 visningar OCH nya tittare är över 0. Skriv ny nivå och dagens datum i `frekvens.json` och berätta det i rapporten.
