@@ -16,3 +16,11 @@
 - Följare 2026-12-04: 101 (Zernio). Följare per post: 3 dec gav 7 (Karolinska 3, psilocin 3, intention 1), 4 dec gav 0 enligt postdata. Toni upplever ändå fler följare efter 4 dec, troligen via profilbesök. Från och med nu loggas följarantalet varje kväll.
 - Loggan ändrad så att den är exakt som på urelden.se: Fraunces 400, spärrning 0.18em, vanligt mellanslag, flamman i samma färg som texten och på baslinjen.
 - 2026-12-05: Toni vill hellre ha 11:00 än 12:00 som förmiddagstid. Ändrat på alla nivåer.
+
+## 2026-12-05 (kväll)
+- Visningar per post 2026-12-04 (Zernio, cirka 1,5 dygn): 07:30 tryffeln är en sklerotie 202 (nya tittare 0 %, För dig 97 %); 10:30 FDA-racet 117 (0 %, 96 %); 13:30 akuten 152 (0 %, 98 %); 16:30 lagen 1988 176 (0 %, 95 %); 19:30 Inifrån tre faser 129 (0 %, 95 %). Följare per post: 0 på alla.
+- 2026-12-05 08:00 studieexplosionen: 733 efter cirka 14 timmar (nya tittare 0 %, För dig 98 %, 2 kommentarer, 2 sparningar, 0 följare). Psykosmyten 17:30 och hjärnbygget 20:00 var inte synkade än.
+- Följare 2026-12-05: 102 (+1 sedan 4 dec).
+- Lärdom (Metricool 14 dagar): tryffellagen 1562 leder fortsatt, sedan Australien 948, Oregon 936, Karolinska 926. Första posten på nivå 3 med kortare hook landade på 733, i nivå med 3 dec och fyra gånger snittet för 4 dec, men andelen nya tittare står kvar på 0. Svensk förankring fortsätter, därför en svensk studie från Lunds universitet till 6 dec kl 20:00.
+- Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, under 7 dagar, snittet över 150).
+- 2026-12-06: 11:00 Inifrån gemenskapen och 17:30 FN 1971 (båda flyttade från 5 dec), 20:00 Lundstudien om livets topplista (ny).
