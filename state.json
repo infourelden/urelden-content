@@ -1,7 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-06/p3_lundstudien": "tianhao-zhang-fXQal15pQJw-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -16,7 +14,8 @@
     "oleksii-rozanov-_bN1UXyRSj0-unsplash.jpg",
     "september-5th-3WK6REM4z-E-unsplash.jpg",
     "matt-baron-thompson-EatJiL9HvtU-unsplash.jpg",
-    "nathalie-schipper-kd0NEtYWgFA-unsplash.jpg"
+    "nathalie-schipper-kd0NEtYWgFA-unsplash.jpg",
+    "tianhao-zhang-fXQal15pQJw-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -102,6 +101,12 @@
       "id": "p5_fn1971",
       "zernio": "6b1322c6125ce9d910d86ffa",
       "tid": "2026-12-06 17:30 (flyttad)"
+    },
+    {
+      "datum": "2026-12-06",
+      "id": "p3_lundstudien",
+      "zernio": "6b14729cee265b65571d6dee",
+      "tid": "20:00"
     }
   ]
 }

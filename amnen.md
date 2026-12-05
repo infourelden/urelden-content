@@ -40,3 +40,4 @@
 - Inifrån: communitas och gemenskap på retreater, Kettner 2021, Sveriges strategi mot ensamhet
 - Psykosmyten, Krebs & Johansen PLoS ONE 2013 (130 152 svar)
 - FN:s konvention 1971 omfattar inte svampen, INCB 2001, svensk förordning nämner toppslätskivlingen
+- Lundstudien om svenska användare: 58 procent satte upplevelsen bland livets fem viktigaste (Kajonius m.fl., Journal of Psychoactive Drugs 2025)
