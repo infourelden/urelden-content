@@ -99,3 +99,62 @@ def slide(bg, text, idx, total, hook, placement="card"):
     return img.convert("RGB")
 
 
+
+
+CHIP_RED = (214, 48, 39)
+
+
+def hook_slide(bg, hook, total):
+    """Första sliden i ny design (beslut med Toni 2026-12-05).
+    hook = {"stampel": "MYT", "rubrik": "...", "under": "...", "siffra": "130 000" (valfri)}
+    Stor fet rubrik, mindre grå undertext, röd stämpel överst och skarpare bakgrund.
+    Med "siffra" visas en stor siffra ovanför rubriken (variant C, bara när siffran är postens kärna)."""
+    img = dark(bg, 0.15).convert("RGBA")
+    x0, x1 = 90, W - 90
+    stat = hook.get("siffra")
+    fh = vfont(TT, 84, wght=800); fs = vfont(TT, 50, wght=500); statf = vfont(TT, 190, wght=900)
+    hl = wrap(hook["rubrik"], fh, W - 260); sl = wrap(hook["under"], fs, W - 260)
+    lhh = int(fh.size * 1.18); lhs = int(fs.size * 1.34)
+    h_stat = int(statf.size * 1.05) if stat else 0
+    chip = hook.get("stampel")
+    header = 175 + (90 if chip else 0)
+    card_h = header + h_stat + len(hl) * lhh + 36 + len(sl) * lhs + 110
+    y0 = int(H / 2 - card_h / 2)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
+    cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, CARD_ALPHA))
+    img = Image.alpha_composite(img, cl)
+    d = ImageDraw.Draw(img)
+    small = vfont(TT, 34, wght=500)
+    d.text((x0 + 44, y0 + 40), "‹ Anteckningar", font=small, fill=(227, 160, 8))
+    d.text((x1 - 44 - small.getlength("Klar"), y0 + 40), "Klar", font=vfont(TT, 34, wght=700), fill=(227, 160, 8))
+    d.text((x0 + 44, y0 + 98), f"1/{total}", font=vfont(TT, 28, wght=500), fill=(150, 150, 150))
+    lh_logo = 30
+    logo(d, img, x1 - 40 - logo_width(lh_logo), y0 + card_h - 40 - lh_logo, lh_logo, (120, 110, 95), FL_DARK)
+    y = y0 + 175
+    if chip:
+        cf = vfont(TT, 40, wght=800); tw = cf.getlength(chip)
+        d.rounded_rectangle([x0 + 44, y - 14, x0 + 44 + tw + 44, y + 56], 18, fill=CHIP_RED)
+        d.text((x0 + 66, y - 4), chip, font=cf, fill=(255, 255, 255)); y += 90
+    if stat:
+        d.text((x0 + 40, y - 20), stat, font=statf, fill=(20, 20, 20))
+        sw = statf.getlength(stat)
+        d.rectangle([x0 + 44, y + h_stat - 48, x0 + 44 + sw, y + h_stat - 22], fill=(255, 214, 10))
+        y += h_stat
+
+    def lines_(lines, f, y, lh, color):
+        sp = f.getlength(" ")
+        for line in lines:
+            x = x0 + 44
+            for w, hl_ in line:
+                ww = f.getlength(w)
+                if hl_:
+                    d.rectangle([x - 4, y + f.size * 0.45, x + ww + 4, y + f.size * 1.08], fill=(255, 214, 10))
+                d.text((x, y), w, font=f, fill=color); x += ww + sp
+            y += lh
+        return y
+    y = lines_(hl, fh, y, lhh, (20, 20, 20)) + 36
+    lines_(sl, fs, y, lhs, (85, 80, 72))
+    return img.convert("RGB")
