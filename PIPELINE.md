@@ -15,6 +15,7 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
   - Upp ett steg (max 5) när minst 7 dagar gått sedan `sedan` OCH snittet är minst 400 visningar OCH nya tittare är över 0. Skriv ny nivå och dagens datum i `frekvens.json` och berätta det i rapporten.
   - Ner ett steg (min 3) om snittet de tre senaste dagarna ligger under 150. Skriv det i `frekvens.json` och rapporten.
   - Varje kväll: skriv en rad per post i `logg.md` (datum, tid, titel, visningar efter cirka ett dygn, andel nya tittare, andel För dig).
+  - Varje kväll: logga också kontots totala följarantal (Zernio accounts_get_follower_stats) och följare per post (`follows` i analytics_get_analytics). Följare och profilbesök väger tyngre än visningar, eftersom målet är människor som stannar kvar och går vidare till Signal-gruppen. Om en post ger få visningar men många följare, skriv det i rapporten och låt det styra ämnesvalet.
 - Radera eller lägg aldrig om publicerade poster. Om något är fel i en publicerad post: berätta för Toni, gör ingenting själv.
 - Bildadress för Buffer: https://raw.githubusercontent.com/infourelden/urelden-content/main/<sökväg>
 

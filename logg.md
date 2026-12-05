@@ -13,3 +13,5 @@
 - Troliga orsaker: frekvenshopp (cirka 2 per dag till 9 den 3 dec, sedan 5) och svagare, längre hooks med okända namn.
 - Beslut med Toni: nivå 3 (12:00, 17:30, 20:00) i minst 7 dagar, hårdare hookregler, inga raderingar. Trappa upp enligt PIPELINE.md.
 - 5 dec: 08:00 studieboom ute. Psykosmyten 17:30 och hjärnbygget 20:00 idag, gemenskapen och FN 1971 flyttade till 6 dec 12:00 och 17:30. Alla fyra fick nya, kortare hooks.
+- Följare 2026-12-04: 101 (Zernio). Följare per post: 3 dec gav 7 (Karolinska 3, psilocin 3, intention 1), 4 dec gav 0 enligt postdata. Toni upplever ändå fler följare efter 4 dec, troligen via profilbesök. Från och med nu loggas följarantalet varje kväll.
+- Loggan ändrad så att den är exakt som på urelden.se: Fraunces 400, spärrning 0.18em, vanligt mellanslag, flamman i samma färg som texten och på baslinjen.
