@@ -38,7 +38,7 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
    - Bygg strängen i Python, till exempel `desc = "\u2028\u2028".join(block)` och skicka den med `json.dumps(..., ensure_ascii=True)`, så att tecknet inte försvinner på vägen.
    - `external_id`: `<datum>/<id>` och `idempotency_key`: `urelden-<datum>-<id>` så att en omkörning inte dubbelpostar.
 10. När en post ligger i kön: flytta bakgrunden från `reserverade` till `anvanda` i `state.json`, kör `git rm bakgrunder/<fil>`, lägg till posten under `publicerat` och ämnet i `amnen.md`. Commit och push.
-11. Om färre än 25 bakgrunder återstår i `bakgrunder/`, säg det till Toni i slutrapporten.
+11. Om färre än 25 bakgrunder återstår i `bakgrunder/`, säg det till Toni i slutrapporten. Påminn honom samtidigt om att nästa omgång bilder ska innehålla breda landskapsfoton (horisont, sjö, trädrad, helst minst 4320 pixlar breda eller panoramor) för panoramakarusellen.
 12. Första dagen i varje månad: om repot närmar sig 1 GB, säg till Toni att historiken bör rensas. Rensa den aldrig själv utan hans ja.
 13. Avsluta med en kort rapport till Toni: vilka poster som ligger i kön med tid och titel, aktuell frekvensnivå, en mening om vad statistiken visar, och eventuella problem.
 
@@ -66,3 +66,6 @@ Om något steg misslyckas (Buffer, GitHub, Metricool): publicera ingenting halvf
 - Ur Elden: lagliga tryffelceremonier i Nederländerna med förberedelse i Sverige och integration efteråt, tre faser: Förberedd, Prövad, Förvandlad. Öppet för alla. Lova aldrig att bota sjukdomar.
 - ALDRIG utbildning eller vårdkoppling (beslut med Toni 2026-12-05): skriv aldrig, varken rakt ut eller underförstått, att psilocybin ska ges av utbildad personal, läkare eller vårdpersonal, och jämför aldrig med narkosläkare, sjukhus eller klinik. Ur Eldens guider har lång erfarenhet men är inte utbildade, och verksamheten bygger på förtroende. Ett sådant påstående får det att låta som att bara utbildade borde göra det, och det slår mot Ur Elden. Om en studie eller myndighet nämner utbildad personal, skriv det inte på slides och dra aldrig den slutsatsen i captionen. Lyft i stället erfarenhet, förberedelse, trygghet i rummet, guider som finns där hela vägen och integration efteråt. Påstå heller aldrig motsatsen. Det här gäller alla poster, inte bara Inifrån. (Fel som hände: posten "Förberedd Prövad Förvandlad" 4 dec, slide 3, "Ämnet ska ges av utbildad personal, ungefär som när en narkosläkare söver dig".)
 - Ge aldrig doseringsråd.
+
+## Planerat: panoramakarusell (beslut med Toni 2026-12-06)
+Ett enda brett foto delas över alla slides så att bilden fortsätter sömlöst när man swipear. Startas först när de nuvarande bakgrunderna är slut och Toni har lagt in nya, breda bilder. Används då på poster med 4 till 5 slides när fotot passar. Mockup och kod finns i `verktyg/framtida/panorama_och_penna_mockup.py`. Bygg inte in det i den dagliga körningen förrän Toni har lagt in de nya bilderna.
