@@ -27,3 +27,12 @@
 - 2026-12-06: kortets opacitet ändrad till 100 % på första sliden och 90 % på resten (förut 87,5 % överallt).
 - 2026-12-06 20:08: Toni ändrade resten av sliderna till 85 % (första sliden kvar på 100 %).
 - 2026-12-06 20:30: slide 2 och framåt har nu frostat glas (blurrad bakgrund, 72 % vit slöja, ljus kant, ljusreflex) i stället för matt vitt.
+
+## 2026-12-06 (kväll)
+- Visningar per post 2026-12-05 (Zernio, cirka 1,5 dygn): 08:00 studieexplosionen 763 (nya tittare 0 %, För dig 98 %); 17:30 psykosmyten 760 (0 %, 99 %); 20:00 hjärnbygget 799 (0 %, 99 %). Följare per post: 0 på alla tre.
+- 2026-12-06 (tidigt): 11:00 Inifrån gemenskapen 730 efter cirka 8 timmar (0 %, 99 %, 0 följare); 17:30 FN 1971 554 efter cirka 2,5 timmar (0 %, 99 %, 1 följare); 20:00 Lundstudien ännu inte synkad.
+- Följare 2026-12-06: 103 (+1 sedan 5 dec).
+- Lärdom (Metricool 14 dagar, synkat till 4 dec): tryffellagen 1562 leder, sedan Australien 948, Oregon 936, Karolinska 926. Nivå 3 med korta Du-hooks håller nu stabilt 730 till 800 per post (5 dec snitt 774, mot 171 den 4 dec), men andelen nya tittare står kvar på 0 % sedan 4 dec. Räckvidden når alltså befintlig publik igen men inte nya. Morgondagen testar därför bredare ämnen som kan delas utanför nischen: veteraner i USA, en historia om svamp i naturen och en myt om dödlig dos jämfört med alkohol.
+- Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, under 7 dagar; snittet de tre senaste dagarna långt över 150).
+- 2026-12-07: 11:00 veteranerna (nyhet), 17:30 frukosten 1799 (historia), 20:00 dödlig dos (myt).
+- Renderaren: en markering som följs av komma mitt i en rad (`*ord*,`) stängs inte och färgar resten av raden. Lägg skiljetecknet innanför stjärnorna (`*ord,*`).

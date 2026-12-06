@@ -41,3 +41,6 @@
 - Psykosmyten, Krebs & Johansen PLoS ONE 2013 (130 152 svar)
 - FN:s konvention 1971 omfattar inte svampen, INCB 2001, svensk förordning nämner toppslätskivlingen
 - Lundstudien om svenska användare: 58 procent satte upplevelsen bland livets fem viktigaste (Kajonius m.fl., Journal of Psychoactive Drugs 2025)
+- USA:s veteranmyndighet: 21 studier, 10 utvalda platser, 180 000 veteraner kan vara aktuella (kongressförhör 18 nov 2026)
+- Första medicinska beskrivningen av ett svamprus, familjen i Green Park London 1799 (Brande), toppslätskivling
+- Dödlig dos mot vanlig dos, psilocybin 1000 mot alkohol 10 (Gable, Addiction 2004)

@@ -1,9 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-07/p1_veteranerna": "lukasz-szmigiel-ky0z5M7PPV8-unsplash.jpg",
-    "slides/2026-12-07/p2_frukosten1799": "ethan-zheng-0tRGeqvBxZo-unsplash.jpg",
-    "slides/2026-12-07/p3_dodligados": "ian-talmacs-Jl0nOD9CC_I-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -19,7 +15,10 @@
     "september-5th-3WK6REM4z-E-unsplash.jpg",
     "matt-baron-thompson-EatJiL9HvtU-unsplash.jpg",
     "nathalie-schipper-kd0NEtYWgFA-unsplash.jpg",
-    "tianhao-zhang-fXQal15pQJw-unsplash.jpg"
+    "tianhao-zhang-fXQal15pQJw-unsplash.jpg",
+    "lukasz-szmigiel-ky0z5M7PPV8-unsplash.jpg",
+    "ethan-zheng-0tRGeqvBxZo-unsplash.jpg",
+    "ian-talmacs-Jl0nOD9CC_I-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -110,6 +109,24 @@
       "datum": "2026-12-06",
       "id": "p3_lundstudien",
       "zernio": "6b14729cee265b65571d6dee",
+      "tid": "20:00"
+    },
+    {
+      "datum": "2026-12-07",
+      "id": "p1_veteranerna",
+      "zernio": "6b15c480832a4bdf0a9bfd3e",
+      "tid": "11:00"
+    },
+    {
+      "datum": "2026-12-07",
+      "id": "p2_frukosten1799",
+      "zernio": "6b15c48115d4f224dd676522",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-07",
+      "id": "p3_dodligados",
+      "zernio": "6b15c482e543eb93b866c72f",
       "tid": "20:00"
     }
   ]
