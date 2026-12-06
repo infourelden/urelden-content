@@ -8,7 +8,7 @@ FL_DARK = Image.open(os.path.join(HERE, "flame_19140d.png")).convert("RGBA")
 FL_CREAM = Image.open(os.path.join(HERE, "flame_f3ebd9.png")).convert("RGBA")
 DARK = (25, 20, 13)
 CREAM = (243, 235, 217)
-CARD_ALPHA = round(255 * 0.90)   # slide 2 och framåt: 90 % (beslut med Toni 2026-12-06)
+CARD_ALPHA = round(255 * 0.85)   # slide 2 och framåt: 85 % (beslut med Toni 2026-12-06)
 HOOK_ALPHA = 255                  # första sliden: 100 %, ser ut som en äkta skärmdump från Anteckningar
 
 
