@@ -3,6 +3,7 @@ import sys, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from designs5 import *
+from PIL import ImageEnhance
 
 FL_DARK = Image.open(os.path.join(HERE, "flame_19140d.png")).convert("RGBA")
 FL_CREAM = Image.open(os.path.join(HERE, "flame_f3ebd9.png")).convert("RGBA")
@@ -50,6 +51,29 @@ def logo(d, img, x, y, h, color, flame):
     return logo_width(h)
 
 
+GLASS_VEIL = 0.72   # slide 2 och framåt: frostat glas med 72 % vit slöja (beslut med Toni 2026-12-06)
+
+
+def glass_card(img, box, veil=GLASS_VEIL, r=46):
+    """Frostat glas: bakgrunden bakom kortet blurras kraftigt och får mer färg och ljus,
+    en vit slöja läggs över, en svag ljusreflex uppifrån och en tunn ljus kant."""
+    x0, y0, x1, y1 = box
+    W_, H_ = img.size
+    mask = Image.new("L", (W_, H_), 0); ImageDraw.Draw(mask).rounded_rectangle(box, r, fill=255)
+    back = img.convert("RGB").filter(ImageFilter.GaussianBlur(34))
+    back = ImageEnhance.Color(back).enhance(1.5); back = ImageEnhance.Brightness(back).enhance(1.35)
+    glass = Image.blend(back, Image.new("RGB", (W_, H_), (252, 251, 247)), veil)
+    grad = Image.new("L", (1, H_), 0)
+    for y in range(H_):
+        t = (y - y0) / max(1, (y1 - y0))
+        grad.putpixel((0, y), int(max(0, 0.30 * (1 - t) * 255)) if 0 <= t <= 1 else 0)
+    glass = Image.composite(Image.new("RGB", (W_, H_), (255, 255, 255)), glass, grad.resize((W_, H_)))
+    out = img.convert("RGB").copy(); out.paste(glass, (0, 0), mask)
+    edge = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    ImageDraw.Draw(edge).rounded_rectangle(box, r, outline=(255, 255, 255, 170), width=3)
+    return Image.alpha_composite(out.convert("RGBA"), edge)
+
+
 def slide(bg, text, idx, total, hook, placement="card"):
     img = dark(bg.filter(ImageFilter.GaussianBlur(3)), 0.25).convert("RGBA")
     f = vfont(TT, 64 if hook else 56, wght=600)
@@ -64,11 +88,14 @@ def slide(bg, text, idx, total, hook, placement="card"):
     x0, x1 = 90, W - 90
     y0 = int(H / 2 - card_h / 2)
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140))
+    ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140 if idx == 1 else 110))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
-    cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA if idx == 1 else CARD_ALPHA))
-    img = Image.alpha_composite(img, cl)
+    if idx == 1:
+        cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA))
+        img = Image.alpha_composite(img, cl)
+    else:
+        img = glass_card(img, (x0, y0, x1, y0 + card_h))
     d = ImageDraw.Draw(img)
     small = vfont(TT, 34, wght=500)
     d.text((x0 + 44, y0 + 40), "‹ Anteckningar", font=small, fill=(227, 160, 8))

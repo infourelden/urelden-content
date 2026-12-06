@@ -26,3 +26,4 @@
 - 2026-12-06: 11:00 Inifrån gemenskapen och 17:30 FN 1971 (båda flyttade från 5 dec), 20:00 Lundstudien om livets topplista (ny).
 - 2026-12-06: kortets opacitet ändrad till 100 % på första sliden och 90 % på resten (förut 87,5 % överallt).
 - 2026-12-06 20:08: Toni ändrade resten av sliderna till 85 % (första sliden kvar på 100 %).
+- 2026-12-06 20:30: slide 2 och framåt har nu frostat glas (blurrad bakgrund, 72 % vit slöja, ljus kant, ljusreflex) i stället för matt vitt.
