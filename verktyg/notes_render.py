@@ -8,7 +8,8 @@ FL_DARK = Image.open(os.path.join(HERE, "flame_19140d.png")).convert("RGBA")
 FL_CREAM = Image.open(os.path.join(HERE, "flame_f3ebd9.png")).convert("RGBA")
 DARK = (25, 20, 13)
 CREAM = (243, 235, 217)
-CARD_ALPHA = round(255 * 0.875)
+CARD_ALPHA = round(255 * 0.90)   # slide 2 och framåt: 90 % (beslut med Toni 2026-12-06)
+HOOK_ALPHA = 255                  # första sliden: 100 %, ser ut som en äkta skärmdump från Anteckningar
 
 
 FL_DARK_C = FL_DARK.crop(FL_DARK.getbbox())
@@ -66,7 +67,7 @@ def slide(bg, text, idx, total, hook, placement="card"):
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
     cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, CARD_ALPHA))
+    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA if idx == 1 else CARD_ALPHA))
     img = Image.alpha_composite(img, cl)
     d = ImageDraw.Draw(img)
     small = vfont(TT, 34, wght=500)
@@ -127,7 +128,7 @@ def hook_slide(bg, hook, total):
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
     cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, CARD_ALPHA))
+    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA))
     img = Image.alpha_composite(img, cl)
     d = ImageDraw.Draw(img)
     small = vfont(TT, 34, wght=500)

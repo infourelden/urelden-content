@@ -24,3 +24,4 @@
 - Lärdom (Metricool 14 dagar): tryffellagen 1562 leder fortsatt, sedan Australien 948, Oregon 936, Karolinska 926. Första posten på nivå 3 med kortare hook landade på 733, i nivå med 3 dec och fyra gånger snittet för 4 dec, men andelen nya tittare står kvar på 0. Svensk förankring fortsätter, därför en svensk studie från Lunds universitet till 6 dec kl 20:00.
 - Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, under 7 dagar, snittet över 150).
 - 2026-12-06: 11:00 Inifrån gemenskapen och 17:30 FN 1971 (båda flyttade från 5 dec), 20:00 Lundstudien om livets topplista (ny).
+- 2026-12-06: kortets opacitet ändrad till 100 % på första sliden och 90 % på resten (förut 87,5 % överallt).
