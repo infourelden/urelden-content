@@ -6,6 +6,7 @@ Väljer en slumpad, oanvänd bakgrund per post och skriver slides/<datum>/<id>/0
 import sys, os, json, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from notes_render import slide, hook_slide, W, H
+from format_render import quiz_slides, upplev_slides
 from PIL import Image, ImageOps
 pj = sys.argv[1]; d = os.path.dirname(pj)
 posts = json.load(open(pj)); state = json.load(open("state.json"))
@@ -20,6 +21,15 @@ if len(pool) < len(posts): sys.exit(f"FÖR FÅ BAKGRUNDER KVAR: {len(pool)}")
 for p, bgf in zip(posts, pool[:len(posts)]):
     bg = ImageOps.fit(Image.open(f"bakgrunder/{bgf}").convert("RGB"), (W, H), Image.LANCZOS)
     out = f"{d}/{p['id']}"; os.makedirs(out, exist_ok=True)
+    fmt = p.get("format")
+    if fmt in ("quiz", "upplev"):                         # interaktiva format, se PIPELINE.md
+        ims = quiz_slides(bg, p) if fmt == "quiz" else upplev_slides(bg, p)
+        p["slides"] = [p["hook"]["rubrik"] + ". " + p["hook"]["under"]] + (
+            [x for r in p["rundor"] for x in (r["pastaende"], r["svar"] + ": " + r["forklaring"])] if fmt == "quiz" else list(p["steg"])) + [p["avslut"]]
+        for i, im in enumerate(ims, 1):
+            im.save(f"{out}/{i:02d}.jpg", quality=95, subsampling=0)
+        p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
+        continue
     for i, t in enumerate(p["slides"], 1):
         if i == 1 and p.get("hook"):
             im = hook_slide(bg, p["hook"], len(p["slides"]))   # ny förstaslide: stämpel + rubrik + undertext

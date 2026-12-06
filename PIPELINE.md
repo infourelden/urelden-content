@@ -44,6 +44,19 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 
 Om något steg misslyckas (Buffer, GitHub, Metricool): publicera ingenting halvfärdigt, beskriv felet i rapporten.
 
+## Interaktiva format (beslut med Toni 2026-12-06)
+Två format som får tittaren att göra något, inte bara läsa. Renderaren sköter designen när posten har `"format": "quiz"` eller `"format": "upplev"`. Fältet `slides` fylls i automatiskt.
+- Veckoschema (publiceringsdagens veckodag): tisdag och fredag är en av dagens poster ett QUIZ, publicerat 17:30. Söndag är en av dagens poster en UPPLEV, publicerad 20:00. Övriga poster som vanligt.
+- QUIZ (myt eller fakta), format: `{"id", "format": "quiz", "hook": {"stampel": "QUIZ", "rubrik": "Myt eller fakta? 5 påståenden om *psilocybin*", "under": "Gissa innan du swipear och räkna dina rätt"}, "rundor": [{"pastaende": "...", "svar": "MYT" eller "FAKTA", "forklaring": "..."}], "avslut": "Hur många fick du rätt?\n*Skriv 3/5 i kommentarerna*\nUtmana någon som tror att den kan allt om svamp", "title", "caption"}`.
+  - 5 rundor. Blanda MYT och FAKTA, minst 2 av varje och inte i ett förutsägbart mönster.
+  - Påstående max 12 ord, förklaring max 16 ord med ett markerat nyckelord. Varje påstående faktakollas i originalkälla, och alla källor står på Källa-raden i captionen.
+  - Rubriken kan varieras med tema, till exempel "Myt eller fakta? 5 påståenden om svensk lag". Inga påståenden om dosering, köp eller var man får tag i något.
+- UPPLEV (guidad mikroövning), format: `{"id", "format": "upplev", "hook": {"stampel": "UPPLEV", "rubrik": "Gör den här med mig. Den tar *40 sekunder*", "under": "..."}, "steg": ["...", "..."], "avslut": "Vilket *ord* beskriver vad du kände?\nSkriv det i kommentarerna", "title", "caption"}`.
+  - 3 till 4 steg. Varje steg är en enkel handling och slutar med att man swipear när den är gjord. Bakgrunden går automatiskt från mörk till ljus.
+  - Bara trygga övningar för alla: lugn andning med längre utandning, uppmärksamhet i kroppen, sinnena, en fråga att stanna i. Aldrig hålla andan, snabbandning, fasta eller något som kan ge yrsel.
+  - Påstå aldrig något om hur Ur Eldens förberedelse eller ceremonier går till utöver de tre faserna. Sådana formuleringar ska Toni godkänna först.
+  - Captionen förklarar kort varför övningen fungerar, med källa. UPPLEV räknas som dagens Inifrån-post och får ha urelden.se som CTA.
+
 ## Innehållsregler (Sverigeformeln)
 - Kanalen är Sveriges största info- och nyhetskanal om psilocybin. Den är en tratt till Ur Eldens retreats men får inte vara säljande i varje post.
 - Fem kategorier som roteras så att alla förekommer jämnt över dagarna (kolla de senaste dagarna i `amnen.md`): en nyhet, en historia eller kultur, en "vad det faktiskt är" eller "vad som händer inuti", en trygghet och sanning (risker, myter), och en lågmält säljande Inifrån Ur Elden. Inifrån högst en gång per dag och högst var femte post. urelden.se nämns bara i Inifrån-posten. Minst hälften utgår från tittarens eget liv.
