@@ -36,3 +36,4 @@
 - Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, under 7 dagar; snittet de tre senaste dagarna långt över 150).
 - 2026-12-07: 11:00 veteranerna (nyhet), 17:30 frukosten 1799 (historia), 20:00 dödlig dos (myt).
 - Renderaren: en markering som följs av komma mitt i en rad (`*ord*,`) stängs inte och färgar resten av raden. Lägg skiljetecknet innanför stjärnorna (`*ord,*`).
+- 2026-12-06 22:06: Toni såg att #psilocybin inte är klickbar i TikTok, alltså blockerad. Alla substans- och svamphashtags förbjudna i PIPELINE. Morgondagens tre poster uppdaterade i Zernio utan #psilocybin och #magiskasvampar.
