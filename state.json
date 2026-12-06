@@ -1,5 +1,9 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-07/p1_veteranerna": "lukasz-szmigiel-ky0z5M7PPV8-unsplash.jpg",
+    "slides/2026-12-07/p2_frukosten1799": "ethan-zheng-0tRGeqvBxZo-unsplash.jpg",
+    "slides/2026-12-07/p3_dodligados": "ian-talmacs-Jl0nOD9CC_I-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
