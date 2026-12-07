@@ -39,3 +39,14 @@
 - 2026-12-06 22:06: Toni såg att #psilocybin inte är klickbar i TikTok, alltså blockerad. Alla substans- och svamphashtags förbjudna i PIPELINE. Morgondagens tre poster uppdaterade i Zernio utan #psilocybin och #magiskasvampar.
 - 2026-12-06 22:09: Rättelse: #psilocybin är inte blockerad i appen (Toni testade med en egen post). Den länkas bara inte när den skickas via API:t. Regeln att utesluta den står kvar.
 - 2026-12-07 13:20: Toni såg pixliga kanter. Rundade former (kort, glaskant, stämplar, knappar) ritas nu i 4x och skalas ner (kantutjämning), JPEG-kvalitet 97. Dagens 17:30- och 20:00-poster omrenderade.
+
+## Designlogg (för att kunna jämföra resultat per version)
+- V1, till och med 5 dec 08:00: ett kort med lång hook i löptext, kort 87,5 %, gamla loggan.
+- V2, från 5 dec 17:30: stämpel + rubrik + undertext på första sliden, loggan exakt som urelden.se, kort 87,5 %.
+- V3, från 7 dec 11:00: första sliden 100 % vit, resten frostat glas 72 %.
+- V3b, från 7 dec 17:30: samma som V3 plus kantutjämning och JPEG 97.
+
+## 2026-12-07: samlad analys (Metricool + Zernio)
+- Följare enligt Metricool: 86 (23 nov), 90 (26 nov), 91 (28 nov), 94 (1 dec), 101 (3 dec), 107 (6 dec). Zernio visade 103, Metricool är mer aktuell.
+- Följare per visning: cirka 0,06 % 23 nov till 1 dec, 0,09 % 1 till 3 dec, 0,12 % 3 till 6 dec. Konverteringen till följare har ungefär fördubblats sedan Anteckningar-designen centrerades och V2 kom, men det går inte att skilja från andra ändringar.
+- Visningar: baslinjen 23 nov till 3 dec är cirka 700 till 800 per post (topp tryffellagen 1726). 4 dec rasade till cirka 170 (frekvenshoppet). V2-posterna 5 till 6 dec: 771, 811, 734, 1083, 147, alltså i nivå med baslinjen. Designen har inte märkbart ändrat visningarna, ämnet styr mest (lag och historia bäst, Lund-studien sämst).
