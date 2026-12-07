@@ -44,3 +44,6 @@
 - USA:s veteranmyndighet: 21 studier, 10 utvalda platser, 180 000 veteraner kan vara aktuella (kongressförhör 18 nov 2026)
 - Första medicinska beskrivningen av ett svamprus, familjen i Green Park London 1799 (Brande), toppslätskivling
 - Dödlig dos mot vanlig dos, psilocybin 1000 mot alkohol 10 (Gable, Addiction 2004)
+- Mörka magiska svampen Galerina indica, både psilocybin och amatoxiner (Kunik m.fl., Current Biology 11 nov 2026), gifthätting i Sverige
+- QUIZ myt eller fakta om svampen i Sverige: toppslätskivling vild, tryfflar från Nederländerna, eget bruk 1988, psilocin, tullbeslag 61 till 386
+- Inifrån: integration och övning efteråt, Griffiths m.fl. 2018 (meditation och andlig praktik, 75 deltagare, sex månader)

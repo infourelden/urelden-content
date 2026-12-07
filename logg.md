@@ -59,3 +59,12 @@
 - 2026-12-07 16:45: Ny regel: undertexten på första sliden ska skapa spänning och aldrig avslöja svaret. Dagens 20:00 (dödlig dos) fick ny undertext.
 - 2026-12-07 aktiva tider (Metricool, vecka 50, svensk tid): starkast 10:00, 18:00 och 12:00, sedan 16 till 17. 20:00 tydligt svagare än 18 till 19. Starkast onsdag och torsdag, svagast lördag och söndag. TikToks följargraf (Tonis skärmdump): flest aktiva följare 6 dec kl 18.
 - 2026-12-07 18:35: tiderna ändrade med Toni: nivå 3 är nu 10:00, 17:30, 19:00 (förut 11:00, 17:30, 20:00). Dagens 20:00-post flyttad till 19:00.
+
+## 2026-12-07 (kväll)
+- Visningar per post 2026-12-06 (Zernio, cirka 1,5 dygn): 11:00 Inifrån gemenskapen 735 (nya tittare 0 %, För dig 98 %, 0 följare); 17:30 FN 1971 1100 (0 %, 99 %, 1 följare, slutläst 20,7 %); 20:00 Lundstudien 147 (0 %, 95 %, 1 följare). Design V2 (gemenskapen, FN) och V2 (Lund).
+- Visningar 2026-12-07 (tidiga siffror kl 21): 11:00 veteranerna 645 efter cirka 10 h (0 %, 99 %, 0 följare, slutläst 3,0 %, V3); 17:30 frukosten 1799 649 efter cirka 4 h (0 %, 99,7 %, 1 följare, slutläst 23,5 %, V3b); 19:00 dödlig dos 413 efter cirka 2 h (0 %, 99,5 %, 0 följare, slutläst 8,7 %, V3b med ny icke avslöjande undertext).
+- Andelen nya tittare för 5 dec-posterna visar nu 42 %, 22 % och 30 % (loggades som 0 % kvällen 6 dec). Måttet verkar fyllas i av TikTok först efter ett par dygn, så 0 % på färska poster betyder inte att räckvidden saknar nya tittare.
+- Följare: 107 (Metricool 6 dec, Zernio 7 dec 13:05). Metricool har ännu ingen siffra för 7 dec.
+- Lärdom (Metricool 14 dagar): tryffellagen 1726 leder, sedan FN 1971 1083 (veckans bästa), Karolinska 951, Australien 950, Oregon 936. Lag och historia bär. Frukosten 1799 har 23,5 % slutläst efter 4 h mot V2-medianen 9,6 %, ett första tecken på att historia med icke avslöjande undertext håller kvar läsarna. Morgondagen: en färsk nyhet med svensk koppling (gifthätting), första QUIZ om svensk lag och svamp, och Inifrån om integration.
+- Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, under 7 dagar; snittet de tre senaste dagarna cirka 670, långt över 150).
+- 2026-12-08: 10:00 mörka magiska svampen (nyhet), 17:30 QUIZ myt eller fakta om svampen i Sverige, 19:00 Inifrån det som händer efteråt.
