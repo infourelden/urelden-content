@@ -1,9 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-08/p1_morkmagi": "ian-chen-FyBYjM0Lylg-unsplash.jpg",
-    "slides/2026-12-08/p2_quizsverige": "theo-riondet-pcLsk52p12U-unsplash.jpg",
-    "slides/2026-12-08/p3_efterat": "eliazar-martinez-_hhKMv-mkic-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -22,7 +18,10 @@
     "tianhao-zhang-fXQal15pQJw-unsplash.jpg",
     "lukasz-szmigiel-ky0z5M7PPV8-unsplash.jpg",
     "ethan-zheng-0tRGeqvBxZo-unsplash.jpg",
-    "ian-talmacs-Jl0nOD9CC_I-unsplash.jpg"
+    "ian-talmacs-Jl0nOD9CC_I-unsplash.jpg",
+    "ian-chen-FyBYjM0Lylg-unsplash.jpg",
+    "theo-riondet-pcLsk52p12U-unsplash.jpg",
+    "eliazar-martinez-_hhKMv-mkic-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -132,6 +131,24 @@
       "id": "p3_dodligados",
       "zernio": "6b15c482e543eb93b866c72f",
       "tid": "20:00"
+    },
+    {
+      "datum": "2026-12-08",
+      "id": "p1_morkmagi",
+      "zernio": "6b1715783b55be9857a549c3",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-08",
+      "id": "p2_quizsverige",
+      "zernio": "6b171599c03954bca2a03b15",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-08",
+      "id": "p3_efterat",
+      "zernio": "6b17159a3b55be9857a54a2e",
+      "tid": "19:00"
     }
   ]
 }
