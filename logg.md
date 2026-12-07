@@ -56,3 +56,4 @@
 - V2 (5 dec 17:30 till 6 dec, 5 poster): median 772 visningar, slutläst 9,6 %, tittartid 7,9 s, likes 8,2 per 1000, delning+sparning 3,1 per 1000, följ 0,56 per 1000.
 - V3 (7 dec 11:00, 1 post): 305 visningar efter cirka 5 h, slutläst 2,0 %, för tidigt.
 - Tolkning: samma räckvidd, men V2 läses mindre till slut och ger färre följare per visning. Trolig orsak: undertexten avslöjar svaret, så färre swipear vidare. Liten datamängd och ämnena skiljer sig. Tidigare påstående att följare per visning fördubblats tack vare designen var fel: ökningen 3 till 6 dec kom främst från V1-posterna den 3 dec (9 följare via poster).
+- 2026-12-07 16:45: Ny regel: undertexten på första sliden ska skapa spänning och aldrig avslöja svaret. Dagens 20:00 (dödlig dos) fick ny undertext.
