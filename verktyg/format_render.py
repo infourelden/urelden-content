@@ -21,9 +21,7 @@ def _frame(img, card_h, idx, total, white=False):
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140 if white else 110))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
     if white:
-        cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA))
-        img = Image.alpha_composite(img, cl)
+        aa_rrect(img, (x0, y0, x1, y0 + card_h), 46, fill=(252, 251, 247, HOOK_ALPHA))
     else:
         img = glass_card(img, (x0, y0, x1, y0 + card_h))
     d = ImageDraw.Draw(img); s = vfont(TT, 34, wght=500)
@@ -56,9 +54,9 @@ def _text(d, x, y, txt, f, col=(20, 20, 20), lh=1.3):
     return y
 
 
-def _pill(d, x, y, t):
+def _pill(img, d, x, y, t):
     f = vfont(TT, 42, wght=800); w = f.getlength(t) + 70
-    d.rounded_rectangle([x, y, x + w, y + 76], 38, outline=(40, 40, 40), width=4); d.text((x + 35, y + 14), t, font=f, fill=(40, 40, 40))
+    aa_rrect(img, (x, y, x + w, y + 76), 38, outline=(40, 40, 40), width=4); d.text((x + 35, y + 14), t, font=f, fill=(40, 40, 40))
     return w
 
 
@@ -68,7 +66,7 @@ def claim_slide(bg, idx, total, n, rounds, txt):
     img, d, x, y = _frame(_bg(bg), ch, idx, total)
     d.text((x, y), f"PÅSTÅENDE {n} AV {rounds}", font=big, fill=(227, 160, 8)); y += 70
     y = _text(d, x, y, txt, f, lh=1.25) + 40
-    w = _pill(d, x, y, "MYT"); _pill(d, x + w + 24, y, "FAKTA"); y += 116
+    w = _pill(img, d, x, y, "MYT"); _pill(img, d, x + w + 24, y, "FAKTA"); y += 116
     d.text((x, y), "Gissa innan du swipear", font=hint, fill=(110, 105, 98))
     return img.convert("RGB")
 
@@ -79,9 +77,11 @@ def answer_slide(bg, idx, total, txt, verdict, expl):
     ch = 175 + _h(txt, small) + 40 + 150 + 30 + _h(expl, f) + 110
     img, d, x, y = _frame(_bg(bg), ch, idx, total)
     y = _text(d, x, y, txt, small, (120, 115, 108)) + 40
-    st = Image.new("RGBA", (560, 180), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sf = vfont(TT, 110, wght=900)
-    tw = sf.getlength(verdict); sd.rounded_rectangle([8, 8, tw + 60, 160], 22, outline=col, width=10); sd.text((34, 14), verdict, font=sf, fill=col)
-    st = st.rotate(-6, expand=True, resample=Image.BICUBIC); img.alpha_composite(st, (int(x - 6), int(y - 14)))
+    k = SS                                   # stämpeln ritas i 4x och skalas ner för mjuka kanter
+    st = Image.new("RGBA", (560 * k, 180 * k), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sf = vfont(TT, 110 * k, wght=900)
+    tw = sf.getlength(verdict); sd.rounded_rectangle([8 * k, 8 * k, tw + 60 * k, 160 * k], 22 * k, outline=col, width=10 * k); sd.text((34 * k, 14 * k), verdict, font=sf, fill=col)
+    st = st.rotate(-6, expand=True, resample=Image.BICUBIC); st = st.resize((st.width // k, st.height // k), Image.LANCZOS)
+    img.alpha_composite(st, (int(x - 6), int(y - 14)))
     d = ImageDraw.Draw(img); _text(d, x, y + 180, expl, f)
     return img.convert("RGB")
 

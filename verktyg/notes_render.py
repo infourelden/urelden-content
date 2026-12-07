@@ -12,6 +12,37 @@ CREAM = (243, 235, 217)
 CARD_ALPHA = round(255 * 0.85)   # slide 2 och framåt: 85 % (beslut med Toni 2026-12-06)
 HOOK_ALPHA = 255                  # första sliden: 100 %, ser ut som en äkta skärmdump från Anteckningar
 
+# Kantutjämning (beslut efter Tonis kvalitetskontroll 2026-12-07): rundade former ritas i 4x upplösning
+# och skalas ner, så att kanterna blir mjuka i stället för trappstegiga.
+SS = 4
+
+
+def aa_mask(size, box, r, width=0):
+    import math
+    x0, y0, x1, y1 = box
+    bx0, by0 = int(math.floor(x0)) - 4, int(math.floor(y0)) - 4
+    bx1, by1 = int(math.ceil(x1)) + 4, int(math.ceil(y1)) + 4
+    w, h = bx1 - bx0, by1 - by0
+    m = Image.new("L", (w * SS, h * SS), 0); dd = ImageDraw.Draw(m)
+    rb = [(x0 - bx0) * SS, (y0 - by0) * SS, (x1 - bx0) * SS, (y1 - by0) * SS]
+    if width:
+        dd.rounded_rectangle(rb, r * SS, outline=255, width=int(round(width * SS)))
+    else:
+        dd.rounded_rectangle(rb, r * SS, fill=255)
+    full = Image.new("L", size, 0); full.paste(m.resize((w, h), Image.LANCZOS), (bx0, by0))
+    return full
+
+
+def aa_rrect(img, box, r, fill=None, outline=None, width=0):
+    """Rundad rektangel med mjuka kanter, ritas direkt på en RGBA-bild."""
+    col = fill if fill is not None else outline
+    a = col[3] if len(col) == 4 else 255
+    m = aa_mask(img.size, box, r, width if outline is not None else 0)
+    if a < 255: m = m.point(lambda v: v * a // 255)
+    layer = Image.new("RGBA", img.size, tuple(col[:3]) + (0,)); layer.putalpha(m)
+    img.alpha_composite(layer)
+
+
 
 FL_DARK_C = FL_DARK.crop(FL_DARK.getbbox())
 FL_CREAM_C = FL_CREAM.crop(FL_CREAM.getbbox())
@@ -59,7 +90,7 @@ def glass_card(img, box, veil=GLASS_VEIL, r=46):
     en vit slöja läggs över, en svag ljusreflex uppifrån och en tunn ljus kant."""
     x0, y0, x1, y1 = box
     W_, H_ = img.size
-    mask = Image.new("L", (W_, H_), 0); ImageDraw.Draw(mask).rounded_rectangle(box, r, fill=255)
+    mask = aa_mask((W_, H_), box, r)
     back = img.convert("RGB").filter(ImageFilter.GaussianBlur(34))
     back = ImageEnhance.Color(back).enhance(1.5); back = ImageEnhance.Brightness(back).enhance(1.35)
     glass = Image.blend(back, Image.new("RGB", (W_, H_), (252, 251, 247)), veil)
@@ -69,9 +100,9 @@ def glass_card(img, box, veil=GLASS_VEIL, r=46):
         grad.putpixel((0, y), int(max(0, 0.30 * (1 - t) * 255)) if 0 <= t <= 1 else 0)
     glass = Image.composite(Image.new("RGB", (W_, H_), (255, 255, 255)), glass, grad.resize((W_, H_)))
     out = img.convert("RGB").copy(); out.paste(glass, (0, 0), mask)
-    edge = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    ImageDraw.Draw(edge).rounded_rectangle(box, r, outline=(255, 255, 255, 170), width=3)
-    return Image.alpha_composite(out.convert("RGBA"), edge)
+    out = out.convert("RGBA")
+    aa_rrect(out, box, r, outline=(255, 255, 255, 170), width=3)
+    return out
 
 
 def slide(bg, text, idx, total, hook, placement="card"):
@@ -91,9 +122,7 @@ def slide(bg, text, idx, total, hook, placement="card"):
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140 if idx == 1 else 110))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
     if idx == 1:
-        cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA))
-        img = Image.alpha_composite(img, cl)
+        aa_rrect(img, (x0, y0, x1, y0 + card_h), 46, fill=(252, 251, 247, HOOK_ALPHA))
     else:
         img = glass_card(img, (x0, y0, x1, y0 + card_h))
     d = ImageDraw.Draw(img)
@@ -154,9 +183,7 @@ def hook_slide(bg, hook, total):
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle([x0, y0 + 18, x1, y0 + card_h + 18], 46, fill=(0, 0, 0, 140))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
-    cl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(cl).rounded_rectangle([x0, y0, x1, y0 + card_h], 46, fill=(252, 251, 247, HOOK_ALPHA))
-    img = Image.alpha_composite(img, cl)
+    aa_rrect(img, (x0, y0, x1, y0 + card_h), 46, fill=(252, 251, 247, HOOK_ALPHA))
     d = ImageDraw.Draw(img)
     small = vfont(TT, 34, wght=500)
     d.text((x0 + 44, y0 + 40), "‹ Anteckningar", font=small, fill=(227, 160, 8))
@@ -167,7 +194,7 @@ def hook_slide(bg, hook, total):
     y = y0 + 175
     if chip:
         cf = vfont(TT, 40, wght=800); tw = cf.getlength(chip)
-        d.rounded_rectangle([x0 + 44, y - 14, x0 + 44 + tw + 44, y + 56], 18, fill=CHIP_RED)
+        aa_rrect(img, (x0 + 44, y - 14, x0 + 44 + tw + 44, y + 56), 18, fill=CHIP_RED)
         d.text((x0 + 66, y - 4), chip, font=cf, fill=(255, 255, 255)); y += 90
     if stat:
         d.text((x0 + 40, y - 20), stat, font=statf, fill=(20, 20, 20))

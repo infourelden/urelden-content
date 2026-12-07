@@ -38,3 +38,4 @@
 - Renderaren: en markering som följs av komma mitt i en rad (`*ord*,`) stängs inte och färgar resten av raden. Lägg skiljetecknet innanför stjärnorna (`*ord,*`).
 - 2026-12-06 22:06: Toni såg att #psilocybin inte är klickbar i TikTok, alltså blockerad. Alla substans- och svamphashtags förbjudna i PIPELINE. Morgondagens tre poster uppdaterade i Zernio utan #psilocybin och #magiskasvampar.
 - 2026-12-06 22:09: Rättelse: #psilocybin är inte blockerad i appen (Toni testade med en egen post). Den länkas bara inte när den skickas via API:t. Regeln att utesluta den står kvar.
+- 2026-12-07 13:20: Toni såg pixliga kanter. Rundade former (kort, glaskant, stämplar, knappar) ritas nu i 4x och skalas ner (kantutjämning), JPEG-kvalitet 97. Dagens 17:30- och 20:00-poster omrenderade.

@@ -27,7 +27,7 @@ for p, bgf in zip(posts, pool[:len(posts)]):
         p["slides"] = [p["hook"]["rubrik"] + ". " + p["hook"]["under"]] + (
             [x for r in p["rundor"] for x in (r["pastaende"], r["svar"] + ": " + r["forklaring"])] if fmt == "quiz" else list(p["steg"])) + [p["avslut"]]
         for i, im in enumerate(ims, 1):
-            im.save(f"{out}/{i:02d}.jpg", quality=95, subsampling=0)
+            im.save(f"{out}/{i:02d}.jpg", quality=97, subsampling=0)
         p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
         continue
     for i, t in enumerate(p["slides"], 1):
@@ -35,7 +35,7 @@ for p, bgf in zip(posts, pool[:len(posts)]):
             im = hook_slide(bg, p["hook"], len(p["slides"]))   # ny förstaslide: stämpel + rubrik + undertext
         else:
             im = slide(bg, t, i, len(p["slides"]), i == 1, "corner")
-        im.save(f"{out}/{i:02d}.jpg", quality=95, subsampling=0)
+        im.save(f"{out}/{i:02d}.jpg", quality=97, subsampling=0)
     p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
 json.dump(posts, open(pj, "w"), indent=2, ensure_ascii=False)
 json.dump(state, open("state.json", "w"), indent=2, ensure_ascii=False)
