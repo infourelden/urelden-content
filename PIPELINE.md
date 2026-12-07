@@ -6,10 +6,10 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 - TikTok-konto: @urelden.se
 - Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Zernio används för att TikTok då lägger på musik automatiskt (autoAddMusic), vilket Toni kräver på varje post. Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
 - Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
-- Publiceringsfrekvens (beslut med Toni 2026-12-05, efter att räckvidden rasade när kontot gick från cirka 2 till 5 till 9 poster om dagen): frekvensen styrs av `frekvens.json` (`{"niva": 3, "sedan": "ÅÅÅÅ-MM-DD"}`). Nivåer och tider (svensk tid):
-  - nivå 3: 11:00, 17:30, 20:00
-  - nivå 4: 11:00, 15:00, 17:30, 20:00
-  - nivå 5: 09:00, 11:00, 15:00, 17:30, 20:00
+- Publiceringsfrekvens (tider ändrade med Toni 2026-12-07 efter Metricools aktiva tider: toppar 10, 12 och 18; beslut om nivåer 2026-12-05, efter att räckvidden rasade när kontot gick från cirka 2 till 5 till 9 poster om dagen): frekvensen styrs av `frekvens.json` (`{"niva": 3, "sedan": "ÅÅÅÅ-MM-DD"}`). Nivåer och tider (svensk tid):
+  - nivå 3: 10:00, 17:30, 19:00
+  - nivå 4: 10:00, 15:00, 17:30, 19:00
+  - nivå 5: 10:00, 12:00, 15:00, 17:30, 19:00
   Tidsrotationen (schema A, B, C) är pausad tills kontot ligger stabilt på nivå 5.
 - Upp- och nedtrappning (kolla varje kväll): räkna snittvisningar efter cirka ett dygn för posterna de tre senaste publiceringsdagarna, och andelen nya tittare (Zernio analytics_get_analytics, `audienceTypes.newViewer`).
   - Upp ett steg (max 5) när minst 7 dagar gått sedan `sedan` OCH snittet är minst 400 visningar OCH nya tittare är över 0. Skriv ny nivå och dagens datum i `frekvens.json` och berätta det i rapporten.
@@ -47,7 +47,7 @@ Om något steg misslyckas (Buffer, GitHub, Metricool): publicera ingenting halvf
 
 ## Interaktiva format (beslut med Toni 2026-12-06)
 Två format som får tittaren att göra något, inte bara läsa. Renderaren sköter designen när posten har `"format": "quiz"` eller `"format": "upplev"`. Fältet `slides` fylls i automatiskt.
-- Veckoschema (publiceringsdagens veckodag): tisdag och fredag är en av dagens poster ett QUIZ, publicerat 17:30. Söndag är en av dagens poster en UPPLEV, publicerad 20:00. Övriga poster som vanligt.
+- Veckoschema (publiceringsdagens veckodag): tisdag och fredag är en av dagens poster ett QUIZ, publicerat 17:30. Söndag är en av dagens poster en UPPLEV, publicerad 19:00. Övriga poster som vanligt.
 - QUIZ (myt eller fakta), format: `{"id", "format": "quiz", "hook": {"stampel": "QUIZ", "rubrik": "Myt eller fakta? 5 påståenden om *psilocybin*", "under": "Gissa innan du swipear och räkna dina rätt"}, "rundor": [{"pastaende": "...", "svar": "MYT" eller "FAKTA", "forklaring": "..."}], "avslut": "Hur många fick du rätt?\n*Skriv 3/5 i kommentarerna*\nUtmana någon som tror att den kan allt om svamp", "title", "caption"}`.
   - 5 rundor. Blanda MYT och FAKTA, minst 2 av varje och inte i ett förutsägbart mönster.
   - Påstående max 12 ord, förklaring max 16 ord med ett markerat nyckelord. Varje påstående faktakollas i originalkälla, och alla källor står på Källa-raden i captionen.
