@@ -50,3 +50,9 @@
 - Följare enligt Metricool: 86 (23 nov), 90 (26 nov), 91 (28 nov), 94 (1 dec), 101 (3 dec), 107 (6 dec). Zernio visade 103, Metricool är mer aktuell.
 - Följare per visning: cirka 0,06 % 23 nov till 1 dec, 0,09 % 1 till 3 dec, 0,12 % 3 till 6 dec. Konverteringen till följare har ungefär fördubblats sedan Anteckningar-designen centrerades och V2 kom, men det går inte att skilja från andra ändringar.
 - Visningar: baslinjen 23 nov till 3 dec är cirka 700 till 800 per post (topp tryffellagen 1726). 4 dec rasade till cirka 170 (frekvenshoppet). V2-posterna 5 till 6 dec: 771, 811, 734, 1083, 147, alltså i nivå med baslinjen. Designen har inte märkbart ändrat visningarna, ämnet styr mest (lag och historia bäst, Lund-studien sämst).
+
+## 2026-12-07 16:30: jämförelse V1 mot V2 (Zernio, per post)
+- V1 (3 dec + 5 dec 08:00, 7 poster): median 762 visningar, slutläst 12,8 %, tittartid 11,1 s, likes 11,0 per 1000, delning+sparning 3,1 per 1000, följ 1,66 per 1000.
+- V2 (5 dec 17:30 till 6 dec, 5 poster): median 772 visningar, slutläst 9,6 %, tittartid 7,9 s, likes 8,2 per 1000, delning+sparning 3,1 per 1000, följ 0,56 per 1000.
+- V3 (7 dec 11:00, 1 post): 305 visningar efter cirka 5 h, slutläst 2,0 %, för tidigt.
+- Tolkning: samma räckvidd, men V2 läses mindre till slut och ger färre följare per visning. Trolig orsak: undertexten avslöjar svaret, så färre swipear vidare. Liten datamängd och ämnena skiljer sig. Tidigare påstående att följare per visning fördubblats tack vare designen var fel: ökningen 3 till 6 dec kom främst från V1-posterna den 3 dec (9 följare via poster).
