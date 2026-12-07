@@ -57,3 +57,4 @@
 - V3 (7 dec 11:00, 1 post): 305 visningar efter cirka 5 h, slutläst 2,0 %, för tidigt.
 - Tolkning: samma räckvidd, men V2 läses mindre till slut och ger färre följare per visning. Trolig orsak: undertexten avslöjar svaret, så färre swipear vidare. Liten datamängd och ämnena skiljer sig. Tidigare påstående att följare per visning fördubblats tack vare designen var fel: ökningen 3 till 6 dec kom främst från V1-posterna den 3 dec (9 följare via poster).
 - 2026-12-07 16:45: Ny regel: undertexten på första sliden ska skapa spänning och aldrig avslöja svaret. Dagens 20:00 (dödlig dos) fick ny undertext.
+- 2026-12-07 aktiva tider (Metricool, vecka 50, svensk tid): starkast 10:00, 18:00 och 12:00, sedan 16 till 17. 20:00 tydligt svagare än 18 till 19. Starkast onsdag och torsdag, svagast lördag och söndag. TikToks följargraf (Tonis skärmdump): flest aktiva följare 6 dec kl 18.
