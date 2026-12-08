@@ -68,3 +68,12 @@
 - Lärdom (Metricool 14 dagar): tryffellagen 1726 leder, sedan FN 1971 1083 (veckans bästa), Karolinska 951, Australien 950, Oregon 936. Lag och historia bär. Frukosten 1799 har 23,5 % slutläst efter 4 h mot V2-medianen 9,6 %, ett första tecken på att historia med icke avslöjande undertext håller kvar läsarna. Morgondagen: en färsk nyhet med svensk koppling (gifthätting), första QUIZ om svensk lag och svamp, och Inifrån om integration.
 - Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, under 7 dagar; snittet de tre senaste dagarna cirka 670, långt över 150).
 - 2026-12-08: 10:00 mörka magiska svampen (nyhet), 17:30 QUIZ myt eller fakta om svampen i Sverige, 19:00 Inifrån det som händer efteråt.
+
+## 2026-12-08 (kväll)
+- Visningar per post 2026-12-07 (Zernio, cirka 1,5 dygn): 11:00 veteranerna 648 (nya tittare 0 %, För dig 99 %, 0 följare, slutläst 3,0 %, V3); 17:30 frukosten 1799 794 (0 %, 98 %, 1 följare, slutläst 22,8 %, 10 likes, V3b); 19:00 dödlig dos 737 (0 %, 99 %, 0 följare, slutläst 8,2 %, V3b). Snitt 726.
+- Visningar 2026-12-08 (tidiga siffror kl 20 svensk tid): 10:00 mörka magiska svampen 674 efter cirka 11 h (0 %, 99 %, 1 följare, 2 delningar, slutläst 14,7 %); 17:30 QUIZ svampen i Sverige 492 efter cirka 3,5 h (0 %, 99,8 %, 0 följare, slutläst 5,3 %, 1 sparning); 19:00 Inifrån efteråt 216 efter cirka 1 h (0 %, 99,5 %, 0 följare). Alla V3b.
+- Andelen nya tittare har nu fyllts i för 6 dec: gemenskapen 70 %, FN 1971 31 %, Lundstudien 15 %. Bekräftar att måttet kommer först efter ett par dygn.
+- Följare: 109 (Zernio 8 dec 13:01). Metricool har senast 107 (6 dec) och 0 nya följare 8 dec, ingen siffra för 7 dec.
+- Lärdom (Metricool 14 dagar, synkat till 7 dec): tryffellagen 1726 leder, sedan FN 1971 1083, Karolinska 951, Australien 950, Oregon 936. Lag, länder och historia bär fortsatt, och historieposten om frukosten 1799 har bäst slutläsning och engagemang i veckan (22,8 %, 10 likes, 2 kommentarer). Morgondagen bygger därför på det: ett land som sagt ja (Schweiz) mot svensk lag, en ny historiepost med en tydlig scen, och en hjärnpost som utgår från en vardagskänsla.
+- Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, bara 3 dagar av 7; snittet de tre senaste dagarna cirka 730, långt över 150).
+- 2026-12-09: 10:00 Schweiz säger ja (myt, lag och land), 17:30 aztekernas svampfest (historia), 19:00 larmcentralen i hjärnan (hjärnan). Inget QUIZ eller UPPLEV (onsdag).

@@ -47,3 +47,6 @@
 - Mörka magiska svampen Galerina indica, både psilocybin och amatoxiner (Kunik m.fl., Current Biology 11 nov 2026), gifthätting i Sverige
 - QUIZ myt eller fakta om svampen i Sverige: toppslätskivling vild, tryfflar från Nederländerna, eget bruk 1988, psilocin, tullbeslag 61 till 386
 - Inifrån: integration och övning efteråt, Griffiths m.fl. 2018 (meditation och andlig praktik, 75 deltagare, sex månader)
+- Schweiz begränsade medicinska användning: BAG-tillstånd sedan 2014, psilocybin sedan 2021, runt 1800 tillstånd till 2024, även 1988 till 1993 (Liechti, BAG 2025)
+- Aztekernas svampfest: Sahagún, Florentinska kodexen bok 9, köpmännen åt svamp med honung och såg syner
+- Amygdala och arga ansikten en vecka och en månad efter psilocybin (Barrett m.fl., Scientific Reports 2020)

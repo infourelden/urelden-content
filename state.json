@@ -1,9 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-09/p1_schweiz": "colfra-AqbQmV38WyI-unsplash.jpg",
-    "slides/2026-12-09/p2_svampfesten": "anton-atanasov-lnZYDfx7ixI-unsplash.jpg",
-    "slides/2026-12-09/p3_larmcentralen": "evan-klimchuk-sl2Gt0wvMww-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -25,7 +21,10 @@
     "ian-talmacs-Jl0nOD9CC_I-unsplash.jpg",
     "ian-chen-FyBYjM0Lylg-unsplash.jpg",
     "theo-riondet-pcLsk52p12U-unsplash.jpg",
-    "eliazar-martinez-_hhKMv-mkic-unsplash.jpg"
+    "eliazar-martinez-_hhKMv-mkic-unsplash.jpg",
+    "colfra-AqbQmV38WyI-unsplash.jpg",
+    "anton-atanasov-lnZYDfx7ixI-unsplash.jpg",
+    "evan-klimchuk-sl2Gt0wvMww-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -152,6 +151,24 @@
       "datum": "2026-12-08",
       "id": "p3_efterat",
       "zernio": "6b17159a3b55be9857a54a2e",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-09",
+      "id": "p1_schweiz",
+      "zernio": "6b18682fb458fd9e5fea7587",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-09",
+      "id": "p2_svampfesten",
+      "zernio": "6b186847b458fd9e5fea7622",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-09",
+      "id": "p3_larmcentralen",
+      "zernio": "6b186848199138650f6ffb6d",
       "tid": "19:00"
     }
   ]
