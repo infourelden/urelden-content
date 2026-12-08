@@ -1,5 +1,9 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-09/p1_schweiz": "colfra-AqbQmV38WyI-unsplash.jpg",
+    "slides/2026-12-09/p2_svampfesten": "anton-atanasov-lnZYDfx7ixI-unsplash.jpg",
+    "slides/2026-12-09/p3_larmcentralen": "evan-klimchuk-sl2Gt0wvMww-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
