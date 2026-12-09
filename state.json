@@ -1,5 +1,11 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-10/p1_tvatimmar": "fabrizio-conti-nlwJwmU2rFQ-unsplash.jpg",
+    "slides/2026-12-10/p2_sekunderna": "mihaly-koles-wEzd8tK262c-unsplash.jpg",
+    "slides/2026-12-10/p3_slappataget": "masood-aslami-j8kHwbD-pws-unsplash.jpg",
+    "slides/2026-12-10/p4_klippvaggen": "dave-hoefler-M50vhfv8eqg-unsplash.jpg",
+    "slides/2026-12-10/p5_ryggmargen": "gift-habeshaw-EqHKd6PbF44-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
