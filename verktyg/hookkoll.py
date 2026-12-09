@@ -62,17 +62,58 @@ def tidigare_hooks(egen_fil):
     return ut
 
 
+FYLLORD = {"säkert", "nog", "kanske", "också", "ju", "alltid", "aldrig"}
+
+
+def oppning(rub):
+    """De två första betydelsebärande orden, t.ex. "du tror" för både "Du tror att" och "Du tror säkert att"."""
+    w = [x.lower().strip(",.?!") for x in ren(rub).split()]
+    w = [x for x in w if x not in FYLLORD]
+    return " ".join(w[:2])
+
+
+def senaste_oppningar(egen_fil, antal=10):
+    """Öppningarna i de senast publicerade posterna före den här dagen, i ordning."""
+    ut = []
+    for f in sorted(glob.glob("slides/*/posts.json")):
+        if os.path.abspath(f) == os.path.abspath(egen_fil) or os.path.basename(os.path.dirname(f)).startswith("batch"):
+            continue
+        if os.path.basename(os.path.dirname(f)) > os.path.basename(os.path.dirname(os.path.abspath(egen_fil))):
+            continue
+        try:
+            for p in json.load(open(f)):
+                if p.get("hook"): ut.append((f, p["id"], oppning(p["hook"]["rubrik"])))
+        except Exception:
+            pass
+    return ut[-antal:]
+
+
 def kolla(pj):
     posts = json.load(open(pj)); fel = []; varn = []
     gamla = tidigare_hooks(pj)
+    # VARIATION (beslut med Toni 2026-12-09, efter tre "Du tror att" i rad): samma öppning får inte förekomma
+    # två gånger samma dag, och inte i någon av de tio senast publicerade posterna.
+    senaste = senaste_oppningar(pj)
+    sedda = {}
+    for p in posts:
+        h = p.get("hook")
+        if not h: continue
+        o = oppning(h.get("rubrik", ""))
+        if o in sedda:
+            fel.append(f"{p['id']}: börjar likadant som {sedda[o]} samma dag (\"{o}...\"), variera öppningen")
+        sedda.setdefault(o, p["id"])
+        for f, pid2, o2 in senaste:
+            if o2 == o:
+                fel.append(f"{p['id']}: börjar likadant som {pid2} i {f} (\"{o}...\"), en av de tio senaste posterna")
+                break
     for p in posts:
         h = p.get("hook"); pid = p.get("id", "?")
         if not h:
             fel.append(f"{pid}: saknar hook-objekt (stämpel, rubrik, undertext)"); continue
         rub, und = ren(h.get("rubrik", "")), ren(h.get("under", ""))
         hel = f"{rub} {und}".lower()
-        if not re.match(r"^(du|din|ditt|dina)\b", rub, re.I):
-            fel.append(f"{pid}: rubriken börjar inte med Du/Din: \"{rub}\"")
+        if not re.match(r"^((du|din|ditt|dina)\b|(har|vet|skulle|kan|vill|känner|minns|tror) du\b)", rub, re.I):
+            fel.append(f"{pid}: rubriken börjar inte med Du/Din eller en du-fråga: \"{rub}\"")
         if ord_(rub) > 12: fel.append(f"{pid}: rubriken har {ord_(rub)} ord (max 12)")
         if ord_(und) > 16: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 16)")
         if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
