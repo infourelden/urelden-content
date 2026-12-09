@@ -1,0 +1,105 @@
+"""Hookkontroll (beslut med Toni 2026-12-09): körs automatiskt av rendera.py innan något renderas.
+Stoppar en post vars första slide är en mall, en kopia, för lång eller saknar Du-öppning.
+Kan också köras fristående: python3 verktyg/hookkoll.py slides/<datum>/posts.json"""
+import sys, os, re, json, glob, difflib
+
+# Formuleringar som är mallar eller platta formatbeskrivningar. Får aldrig stå i en hook.
+FORBJUDNA = [
+    "myt eller fakta", "påståenden om", "gissa innan du swipear och räkna", "räkna dina rätt",
+    "gör den här med mig", "den tar 40 sekunder", "visste du att", "här är", "allt du behöver veta",
+    "i den här posten", "swipea för att", "lär dig mer",
+]
+# Exempel ur PIPELINE.md. De är förebilder, inte text att återanvända.
+EXEMPEL = [
+    "Du har säkert hört att psilocybin kan göra dig psykotisk för livet. Forskare gick igenom 130 000 människors svar och såg inget sådant samband",
+    "Du tror säkert att FN förbjöd svamparna med psilocybin. Det gjorde de aldrig, och ändå nämner svensk lag svampen vid namn",
+    "Du har hört alla de här om svamp. Två är rena lögner. Nummer 4 står i svensk lag, men nästan ingen vet om det",
+    "Du som plockar svamp varje höst. Klarar du alla fem? En av dem har lurat svenskar sedan 1800-talet",
+    "Forskare gick igenom 130 000 människors svar. Det de hittade förvånade dem",
+    "Alkohol kan döda vid tio gånger en vanlig dos. Gissa var gränsen går för psilocybin",
+    "1799 gjorde en pappa i London precis det. Det som hände sen skrevs in i läkarhistorien",
+    # Öppningar ur den låsta hookbanken från november (minnesfilen hook-och-titelbank-v17). Redan använda, får inspirera men inte kopieras.
+    "1963: sparkad. 2026: på FDA:s bord. Samma ämne, magiska",
+    "Laglig. Narkotika. Samma tryffel med magiska",
+    "Den här posten kostar oss kunder, men du behöver höra den innan magiska",
+    "Alla oroar sig för huvudet inför magiska. Fel organ",
+    "Du är inte ödmjuk. Du är rädd, och magiska vet skillnaden",
+    "316 beslag i fjol. Flera trodde att det var lagligt",
+    "Litium. Om du tar det ska du läsa det här innan du ens tänker på magiska",
+    "Pausa. Var i kroppen känns det när din vän lyckas? Det är där magiska börjar",
+    "Det här fick en Harvardprofessor sparken för att göra med magiska",
+    "Gör aldrig magiska om du inte kan svara på fråga fyra",
+    "Ingen säger det här högt om magiska, så vi gör det",
+    "Det ärligaste du känner är det du skäms mest för, och magiska hittar det först",
+    "Förbjudet sedan 1971. Om några veckor kan ämnet i magiska bli medicin i USA",
+    "Du är inte avundsjuk på din vän. Du är avundsjuk på ett liv du aldrig vågat, och magiska visar vilket",
+    "Harvard sparkade honom för magiska. Det värsta kom efteråt",
+]
+
+
+def ren(t):
+    return re.sub(r"\s+", " ", t.replace("*", "").replace("\n", " ")).strip()
+
+
+def ord_(t):
+    return len(ren(t).split())
+
+
+def tidigare_hooks(egen_fil):
+    ut = []
+    for f in glob.glob("slides/*/posts.json"):
+        if os.path.abspath(f) == os.path.abspath(egen_fil):
+            continue
+        try:
+            for p in json.load(open(f)):
+                h = p.get("hook")
+                if h:
+                    ut.append((f, ren(h["rubrik"] + " " + h["under"])))
+                elif p.get("slides"):
+                    ut.append((f, ren(p["slides"][0])))
+        except Exception:
+            pass
+    return ut
+
+
+def kolla(pj):
+    posts = json.load(open(pj)); fel = []; varn = []
+    gamla = tidigare_hooks(pj)
+    for p in posts:
+        h = p.get("hook"); pid = p.get("id", "?")
+        if not h:
+            fel.append(f"{pid}: saknar hook-objekt (stämpel, rubrik, undertext)"); continue
+        rub, und = ren(h.get("rubrik", "")), ren(h.get("under", ""))
+        hel = f"{rub} {und}".lower()
+        if not re.match(r"^(du|din|ditt|dina)\b", rub, re.I):
+            fel.append(f"{pid}: rubriken börjar inte med Du/Din: \"{rub}\"")
+        if ord_(rub) > 12: fel.append(f"{pid}: rubriken har {ord_(rub)} ord (max 12)")
+        if ord_(und) > 16: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 16)")
+        if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
+        for f in FORBJUDNA:
+            if f in hel: fel.append(f"{pid}: innehåller mallfrasen \"{f}\"")
+        for e in EXEMPEL:
+            r = difflib.SequenceMatcher(None, hel, e.lower()).ratio()
+            if r > 0.7: fel.append(f"{pid}: för lik ett exempel i PIPELINE.md ({r:.0%}), skriv en egen hook")
+        for f, g in gamla:
+            r = difflib.SequenceMatcher(None, hel, g.lower()).ratio()
+            if r > 0.65: fel.append(f"{pid}: för lik en tidigare hook i {f} ({r:.0%}): \"{g[:70]}\"")
+        # okända namn: versalord mitt i meningen som inte finns i listan över kända namn (bara varning)
+        kanda = {"Sverige", "Sveriges", "FN", "Karolinska", "Läkemedelsverket", "Holland", "Nederländerna", "Europa",
+                 "USA", "Tullverket", "Systembolaget", "Norge", "Danmark", "Finland", "London", "Stockholm", "Göteborg",
+                 "Malmö", "Uppsala", "Lund", "EU", "Amerika", "Mexiko", "Kanada", "Australien", "Tyskland", "Schweiz",
+                 "Spanien", "Gud", "Ur", "Elden"}
+        for mening in re.split(r"[.!?]\s+", f"{rub}. {und}"):
+            for w in mening.split()[1:]:
+                w2 = re.sub(r"[^\wåäöÅÄÖ-]", "", w)
+                if w2[:1].isupper() and w2 not in kanda and not w2.isdigit():
+                    varn.append(f"{pid}: \"{w2}\" kan vara ett okänt namn, kontrollera")
+    return fel, varn
+
+
+if __name__ == "__main__":
+    fel, varn = kolla(sys.argv[1])
+    for v in varn: print("VARNING", v)
+    for f in fel: print("FEL", f)
+    print("HOOKKONTROLL:", "GODKÄND" if not fel else f"STOPPAD ({len(fel)} fel)")
+    sys.exit(1 if fel else 0)

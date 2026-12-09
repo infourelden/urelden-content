@@ -9,6 +9,12 @@ from notes_render import slide, hook_slide, W, H
 from format_render import quiz_slides, upplev_slides
 from PIL import Image, ImageOps
 pj = sys.argv[1]; d = os.path.dirname(pj)
+from hookkoll import kolla                                 # stoppar mallar, kopior och för långa hooks
+_fel, _varn = kolla(pj)
+for _v in _varn: print("VARNING", _v)
+if _fel and "--tvinga" not in sys.argv:
+    for _f in _fel: print("FEL", _f)
+    sys.exit("HOOKKONTROLLEN STOPPADE RENDERINGEN. Skriv om hooksen och kör igen.")
 posts = json.load(open(pj)); state = json.load(open("state.json"))
 taken = set(state["anvanda"]) | set(state["reserverade"].values())
 finns = set(os.listdir("bakgrunder"))

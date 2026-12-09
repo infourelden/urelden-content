@@ -78,3 +78,4 @@
 - Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, bara 3 dagar av 7; snittet de tre senaste dagarna cirka 730, långt över 150).
 - 2026-12-09: 10:00 Schweiz säger ja (myt, lag och land), 17:30 aztekernas svampfest (historia), 19:00 larmcentralen i hjärnan (hjärnan). Inget QUIZ eller UPPLEV (onsdag).
 - 2026-12-09: Toni: quiz-hooken 8 dec var platt (formatet som rubrik). Ny regel: quiz-hooken följer samma hookregler som andra poster, med Du, utmaning och en konkret nyfiken undertext.
+- 2026-12-09: hookkoll.py byggd. rendera.py stoppar nu automatiskt hooks som saknar Du-öppning, är för långa, innehåller mallfraser, liknar exempel i PIPELINE eller hookbanken, eller liknar tidigare publicerade hooks. Testad: 8 dec-quizet hade stoppats.
