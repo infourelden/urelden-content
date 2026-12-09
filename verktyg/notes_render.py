@@ -101,7 +101,7 @@ def glass_card(img, box, veil=GLASS_VEIL, r=46):
     glass = Image.composite(Image.new("RGB", (W_, H_), (255, 255, 255)), glass, grad.resize((W_, H_)))
     out = img.convert("RGB").copy(); out.paste(glass, (0, 0), mask)
     out = out.convert("RGBA")
-    aa_rrect(out, box, r, outline=(255, 255, 255, 170), width=3)
+    # ingen vit kant (Toni 2026-12-09: den vita ramen ska inte finnas)
     return out
 
 
