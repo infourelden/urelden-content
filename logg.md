@@ -77,3 +77,4 @@
 - Lärdom (Metricool 14 dagar, synkat till 7 dec): tryffellagen 1726 leder, sedan FN 1971 1083, Karolinska 951, Australien 950, Oregon 936. Lag, länder och historia bär fortsatt, och historieposten om frukosten 1799 har bäst slutläsning och engagemang i veckan (22,8 %, 10 likes, 2 kommentarer). Morgondagen bygger därför på det: ett land som sagt ja (Schweiz) mot svensk lag, en ny historiepost med en tydlig scen, och en hjärnpost som utgår från en vardagskänsla.
 - Frekvens: nivå 3 ligger kvar (sedan 2026-12-05, bara 3 dagar av 7; snittet de tre senaste dagarna cirka 730, långt över 150).
 - 2026-12-09: 10:00 Schweiz säger ja (myt, lag och land), 17:30 aztekernas svampfest (historia), 19:00 larmcentralen i hjärnan (hjärnan). Inget QUIZ eller UPPLEV (onsdag).
+- 2026-12-09: Toni: quiz-hooken 8 dec var platt (formatet som rubrik). Ny regel: quiz-hooken följer samma hookregler som andra poster, med Du, utmaning och en konkret nyfiken undertext.
