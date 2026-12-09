@@ -80,3 +80,4 @@
 - 2026-12-09: Toni: quiz-hooken 8 dec var platt (formatet som rubrik). Ny regel: quiz-hooken följer samma hookregler som andra poster, med Du, utmaning och en konkret nyfiken undertext.
 - 2026-12-09: hookkoll.py byggd. rendera.py stoppar nu automatiskt hooks som saknar Du-öppning, är för långa, innehåller mallfraser, liknar exempel i PIPELINE eller hookbanken, eller liknar tidigare publicerade hooks. Testad: 8 dec-quizet hade stoppats.
 - 2026-12-09 10:40: Toni: den vita ramen runt glaskortet ska inte finnas. Borttagen ur renderaren. Dagens 17:30 och 19:00 omrenderade utan ram.
+- 2026-12-09 15:05: Toni: fem poster om dagen från och med 10 dec (nivå 5: 10:00, 12:00, 15:00, 17:30, 19:00).

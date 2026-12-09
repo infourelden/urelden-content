@@ -10,6 +10,7 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
   - nivå 3: 10:00, 17:30, 19:00
   - nivå 4: 10:00, 15:00, 17:30, 19:00
   - nivå 5: 10:00, 12:00, 15:00, 17:30, 19:00
+  Toni beslutade 2026-12-09 att gå direkt till nivå 5 (tre poster var för lite). Nedtrappningsregeln nedan gäller fortfarande som skydd.
   Tidsrotationen (schema A, B, C) är pausad tills kontot ligger stabilt på nivå 5.
 - Upp- och nedtrappning (kolla varje kväll): räkna snittvisningar efter cirka ett dygn för posterna de tre senaste publiceringsdagarna, och andelen nya tittare (Zernio analytics_get_analytics, `audienceTypes.newViewer`).
   - Upp ett steg (max 5) när minst 7 dagar gått sedan `sedan` OCH snittet är minst 400 visningar OCH nya tittare är över 0. Skriv ny nivå och dagens datum i `frekvens.json` och berätta det i rapporten.
