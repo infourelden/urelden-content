@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-10/p1_tvatimmar": "fabrizio-conti-nlwJwmU2rFQ-unsplash.jpg",
-    "slides/2026-12-10/p2_sekunderna": "mihaly-koles-wEzd8tK262c-unsplash.jpg",
-    "slides/2026-12-10/p3_slappataget": "masood-aslami-j8kHwbD-pws-unsplash.jpg",
-    "slides/2026-12-10/p4_klippvaggen": "dave-hoefler-M50vhfv8eqg-unsplash.jpg",
-    "slides/2026-12-10/p5_ryggmargen": "gift-habeshaw-EqHKd6PbF44-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -30,7 +24,12 @@
     "eliazar-martinez-_hhKMv-mkic-unsplash.jpg",
     "colfra-AqbQmV38WyI-unsplash.jpg",
     "anton-atanasov-lnZYDfx7ixI-unsplash.jpg",
-    "evan-klimchuk-sl2Gt0wvMww-unsplash.jpg"
+    "evan-klimchuk-sl2Gt0wvMww-unsplash.jpg",
+    "fabrizio-conti-nlwJwmU2rFQ-unsplash.jpg",
+    "mihaly-koles-wEzd8tK262c-unsplash.jpg",
+    "masood-aslami-j8kHwbD-pws-unsplash.jpg",
+    "dave-hoefler-M50vhfv8eqg-unsplash.jpg",
+    "gift-habeshaw-EqHKd6PbF44-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -175,6 +174,36 @@
       "datum": "2026-12-09",
       "id": "p3_larmcentralen",
       "zernio": "6b186848199138650f6ffb6d",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-10",
+      "id": "p1_tvatimmar",
+      "zernio": "6b19b9e386d52bd715160c73",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-10",
+      "id": "p2_sekunderna",
+      "zernio": "6b19ba11940c2280244e969f",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-10",
+      "id": "p3_slappataget",
+      "zernio": "6b19ba1286d52bd715160d5e",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-10",
+      "id": "p4_klippvaggen",
+      "zernio": "6b19ba14848f8cdc5c835631",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-10",
+      "id": "p5_ryggmargen",
+      "zernio": "6b19ba16848f8cdc5c835642",
       "tid": "19:00"
     }
   ]

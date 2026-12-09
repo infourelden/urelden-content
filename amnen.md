@@ -50,3 +50,8 @@
 - Schweiz begränsade medicinska användning: BAG-tillstånd sedan 2014, psilocybin sedan 2021, runt 1800 tillstånd till 2024, även 1988 till 1993 (Liechti, BAG 2025)
 - Aztekernas svampfest: Sahagún, Florentinska kodexen bok 9, köpmännen åt svamp med honung och såg syner
 - Amygdala och arga ansikten en vecka och en månad efter psilocybin (Barrett m.fl., Scientific Reports 2020)
+- AbbVies bretisilocin, fas 2 med 126 vuxna, hemgång efter två timmar, fas 3 före nyår (dec 2026), jämfört med psilocybin och Karolinska
+- Tidsuppfattning under psilocybin, intervall över 2,5 sekunder och takt över 2 sekunder (Wittmann m.fl., Journal of Psychopharmacology 2007)
+- Inifrån: att ge sig hän före upplevelsen, surrender och upptagenhet (Russ m.fl. 2019) och redo och kontakt 40 procent (Imperial Psychedelic Predictor Scale 2024)
+- Selva Pascuala, 6000 år gammal klippmålning i Spanien med 13 svampliknande figurer, Psilocybe hispanica (Akers m.fl., Economic Botany 2011)
+- Myten om att svampen lagras i ryggmärgen, psilocins halveringstid, flashbacks och HPPD (Otto 2025, Becker 2022)

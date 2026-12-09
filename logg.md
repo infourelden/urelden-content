@@ -82,3 +82,12 @@
 - 2026-12-09 10:40: Toni: den vita ramen runt glaskortet ska inte finnas. Borttagen ur renderaren. Dagens 17:30 och 19:00 omrenderade utan ram.
 - 2026-12-09 15:05: Toni: fem poster om dagen från och med 10 dec (nivå 5: 10:00, 12:00, 15:00, 17:30, 19:00).
 - 2026-12-09 18:55: Toni: tre poster i rad började med "Du tror att". hookkoll.py stoppar nu samma öppning två gånger samma dag och bland de tio senaste posterna. PIPELINE har en lista över olika sorters öppningar. Testad: 9 dec hade stoppats.
+
+## 2026-12-09 (kväll)
+- Visningar per post 2026-12-08 (Zernio, cirka 1,5 dygn): 10:00 mörka magiska svampen 714 (nya tittare 0 %, För dig 98 %, 1 följare, 2 delningar, slutläst 15,1 %); 17:30 QUIZ svampen i Sverige 711 (0 %, 98 %, 0 följare, slutläst 5,3 %); 19:00 Inifrån efteråt 686 (0 %, 99 %, 0 följare, slutläst 2,2 %). Snitt 704. Alla V3b.
+- Visningar 2026-12-09 (tidiga siffror kl 21): 10:00 Schweiz 572 efter cirka 12 h (0 %, 98 %, 0 följare, slutläst 10,0 %, 1 sparning); 17:30 aztekernas svampfest 355 efter cirka 5 h (0 %, 99,7 %, 0 följare, slutläst 6,2 %); 19:00 larmcentralen 133 efter cirka 3 h (0 %, 93 %, 0 följare). V3b utan vit ram (V3c).
+- Andelen nya tittare har nu fyllts i för 7 dec: veteranerna 38 %, frukosten 1799 37 %, dödlig dos 24 %.
+- Följare: 109 (Zernio 9 dec, oförändrat sedan 8 dec). Metricool har senast 107 (6 dec).
+- Lärdom (Metricool 14 dagar, synkat till 7 dec): tryffellagen 1726 leder, sedan FN 1971 1083 (Zernio 1182), Karolinska 951, Australien 950, Oregon 936. Snittet har legat stabilt runt 700 i tre dagar, men följarna står still och ingen post sedan frukosten 1799 har nått över 20 % slutläst. Morgondagen testar därför fem olika vinklar på nivå 5: en färsk nyhet, en hjärnpost om tidskänslan, Inifrån om att släppa taget, en ny historiepost med en bild man kan se framför sig och en myt som många har hört.
+- Frekvens: nivå 5 ligger kvar (sedan 2026-12-09; snittet de tre senaste dagarna cirka 600, långt över 150).
+- 2026-12-10: 10:00 två timmar och hemma (nyhet, AbbVie), 12:00 när sekunderna löses upp (hjärnan), 15:00 att våga släppa taget (Inifrån), 17:30 svamparna på klippväggen (historia), 19:00 myten om ryggmärgen (myt). Inget QUIZ eller UPPLEV (torsdag).
