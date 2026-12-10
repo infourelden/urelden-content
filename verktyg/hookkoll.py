@@ -123,6 +123,9 @@ def kolla(pj):
         if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
         for f in FORBJUDNA:
             if f in hel: fel.append(f"{pid}: innehåller mallfrasen \"{f}\"")
+        for t in (h.get("rubrik", ""), h.get("under", "")):
+            if t.count("*") % 2: fel.append(f"{pid}: udda antal * i \"{t}\", markeringen blir fel")
+            if re.search(r"\*[^*]+\*[.,!?:;]", t): fel.append(f"{pid}: skiljetecken efter avslutande * i \"{t}\", skriv *ord.* i stället för *ord*.")
         for f in PLATTA_OPPNINGAR:
             if rub.lower().startswith(f): fel.append(f"{pid}: platt scenöppning (\"{f}...\"), rubriken måste själv ha spänning")
         # SPÄNNING (2026-12-10): varje hook ska ha ett ärligt självbetyg på stoppkraft, minst 8 av 10, med motivering
