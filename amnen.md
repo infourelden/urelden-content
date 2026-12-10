@@ -55,3 +55,8 @@
 - Inifrån: att ge sig hän före upplevelsen, surrender och upptagenhet (Russ m.fl. 2019) och redo och kontakt 40 procent (Imperial Psychedelic Predictor Scale 2024)
 - Selva Pascuala, 6000 år gammal klippmålning i Spanien med 13 svampliknande figurer, Psilocybe hispanica (Akers m.fl., Economic Botany 2011)
 - Myten om att svampen lagras i ryggmärgen, psilocins halveringstid, flashbacks och HPPD (Otto 2025, Becker 2022)
+- Compass prissätter psilocybin som Spravato, 50 000 till 60 000 dollar per år, runt 200 000 kronor per dos (Evercore ISI HealthCONx 1 dec 2026)
+- Huxleys död 22 november 1963 med LSD, samma dag som Kennedy, och psilocybin mot dödsångest hos cancerpatienter (Griffiths 2016, Ross/Agin-Liebes 2020)
+- Varför svampen gör psilocybin: försvar mot insekter och gener som hoppat i gödsel (Reynolds 2018), Psilocybe 67 miljoner år (Bradshaw PNAS 2024)
+- QUIZ tre myter om svamp: Nutt-rankningen (svamp 6 poäng), blå färg inget bevis (Lenz 2019), Karolinska, Tjeckien från 1 jan 2026, beroenderisk (Johnson 2018)
+- Inifrån: den svåraste resan, 84 procent hade nytta, 39 procent bland livets fem svåraste, risk utan trygghet och stöd (Carbonaro 2016)

@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-11/p1_prislappen": "alex-dekker-QoaVcGS2U5g-unsplash.jpg",
-    "slides/2026-12-11/p2_dodsbadden": "jovan-vasiljevic-hPL5zQxbfsg-unsplash.jpg",
-    "slides/2026-12-11/p3_insektsvapnet": "katelyn-g-xbjRMi7oQC0-unsplash.jpg",
-    "slides/2026-12-11/p4_quizmyter": "dave-hoefler-zmqih9IUWws-unsplash.jpg",
-    "slides/2026-12-11/p5_svarasteresan": "davide-pietralunga-ie687sFO69k-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -35,7 +29,12 @@
     "mihaly-koles-wEzd8tK262c-unsplash.jpg",
     "masood-aslami-j8kHwbD-pws-unsplash.jpg",
     "dave-hoefler-M50vhfv8eqg-unsplash.jpg",
-    "gift-habeshaw-EqHKd6PbF44-unsplash.jpg"
+    "gift-habeshaw-EqHKd6PbF44-unsplash.jpg",
+    "alex-dekker-QoaVcGS2U5g-unsplash.jpg",
+    "jovan-vasiljevic-hPL5zQxbfsg-unsplash.jpg",
+    "katelyn-g-xbjRMi7oQC0-unsplash.jpg",
+    "dave-hoefler-zmqih9IUWws-unsplash.jpg",
+    "davide-pietralunga-ie687sFO69k-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -210,6 +209,36 @@
       "datum": "2026-12-10",
       "id": "p5_ryggmargen",
       "zernio": "6b19ba16848f8cdc5c835642",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-11",
+      "id": "p1_prislappen",
+      "zernio": "6b1b0a9b0934bf9bdb4a0786",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-11",
+      "id": "p2_dodsbadden",
+      "zernio": "6b1b0ace0b754f7bc17f4c0d",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-11",
+      "id": "p3_insektsvapnet",
+      "zernio": "6b1b0ad0699d970b1ee0b8f9",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-11",
+      "id": "p4_quizmyter",
+      "zernio": "6b1b0ad10b754f7bc17f4c1d",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-11",
+      "id": "p5_svarasteresan",
+      "zernio": "6b1b0ad2699d970b1ee0b910",
       "tid": "19:00"
     }
   ]
