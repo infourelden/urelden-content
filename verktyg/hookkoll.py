@@ -62,6 +62,10 @@ def tidigare_hooks(egen_fil):
     return ut
 
 
+# Platta scenöppningar som bara beskriver något neutralt (Toni 2026-12-10: "för torra, ingen intrig, ingen polarisering").
+PLATTA_OPPNINGAR = ["du ser en", "du ser ett", "du såg", "du läste", "du har läst", "du gick", "du sitter", "du står",
+                    "du hör", "du kollar", "du tittar", "du minns", "vet du hur länge", "vet du vad"]
+
 FYLLORD = {"säkert", "nog", "kanske", "också", "ju", "alltid", "aldrig"}
 
 
@@ -119,6 +123,14 @@ def kolla(pj):
         if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
         for f in FORBJUDNA:
             if f in hel: fel.append(f"{pid}: innehåller mallfrasen \"{f}\"")
+        for f in PLATTA_OPPNINGAR:
+            if rub.lower().startswith(f): fel.append(f"{pid}: platt scenöppning (\"{f}...\"), rubriken måste själv ha spänning")
+        # SPÄNNING (2026-12-10): varje hook ska ha ett ärligt självbetyg på stoppkraft, minst 8 av 10, med motivering
+        hb = p.get("hookbetyg") or {}
+        if not isinstance(hb.get("stopp"), (int, float)) or not hb.get("varfor"):
+            fel.append(f"{pid}: saknar hookbetyg {{\"stopp\": 1-10, \"varfor\": \"...\"}}")
+        elif hb["stopp"] < 8:
+            fel.append(f"{pid}: hookbetyget är {hb['stopp']}/10, skriv om tills den är minst 8")
         for e in EXEMPEL:
             r = difflib.SequenceMatcher(None, hel, e.lower()).ratio()
             if r > 0.7: fel.append(f"{pid}: för lik ett exempel i PIPELINE.md ({r:.0%}), skriv en egen hook")
