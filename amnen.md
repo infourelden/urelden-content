@@ -60,3 +60,8 @@
 - Varför svampen gör psilocybin: försvar mot insekter och gener som hoppat i gödsel (Reynolds 2018), Psilocybe 67 miljoner år (Bradshaw PNAS 2024)
 - QUIZ tre myter om svamp: Nutt-rankningen (svamp 6 poäng), blå färg inget bevis (Lenz 2019), Karolinska, Tjeckien från 1 jan 2026, beroenderisk (Johnson 2018)
 - Inifrån: den svåraste resan, 84 procent hade nytta, 39 procent bland livets fem svåraste, risk utan trygghet och stöd (Carbonaro 2016)
+- Musiken förutsade förbättringen vid depression, inte styrkan i upplevelsen (Kaelen m.fl., Psychopharmacology 2018), Oregon föreslår livemusik och andningsövningar under sessioner (OHA 1 dec 2026)
+- Concord Prison Experiment 1961 till 1963, Learys 32 mot 56 procent, Doblins uppföljning 1998 (34 mot 32 procent, stöd efter frigivningen saknades)
+- Känslomässigt genombrott förutsade ökat välmående, 379 deltagare, Emotional Breakthrough Inventory (Roseman m.fl., Journal of Psychopharmacology 2019)
+- Myten om tomten och flugsvampen: röd flugsvamp innehåller muscimol och ibotensyra, inte psilocybin (Frandy, Hutton, Giftinformationscentralen, FDA 2024)
+- Inifrån: nyårslöften, närmandemål 59 mot undvikandemål 47 procent (Oscarsson m.fl., PLOS ONE 2020, Stockholms universitet), intention och fasen Förberedd

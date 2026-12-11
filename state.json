@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-12/p1_spellistan": "lou-lou-b-photo-rkll8hlO5HM-unsplash.jpg",
-    "slides/2026-12-12/p2_fangarna": "sandip-karangiya-xxWaAxjNaug-unsplash.jpg",
-    "slides/2026-12-12/p3_bitaihop": "mohamadsadegh-darvishamiri-JcyoPUFOHqI-unsplash.jpg",
-    "slides/2026-12-12/p4_tomten": "joshua-woroniecki-NEL0uD_hoag-unsplash.jpg",
-    "slides/2026-12-12/p5_nyarslofte": "ananthu-selvam-VGpSDfsiM-o-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -40,7 +34,12 @@
     "jovan-vasiljevic-hPL5zQxbfsg-unsplash.jpg",
     "katelyn-g-xbjRMi7oQC0-unsplash.jpg",
     "dave-hoefler-zmqih9IUWws-unsplash.jpg",
-    "davide-pietralunga-ie687sFO69k-unsplash.jpg"
+    "davide-pietralunga-ie687sFO69k-unsplash.jpg",
+    "lou-lou-b-photo-rkll8hlO5HM-unsplash.jpg",
+    "sandip-karangiya-xxWaAxjNaug-unsplash.jpg",
+    "mohamadsadegh-darvishamiri-JcyoPUFOHqI-unsplash.jpg",
+    "joshua-woroniecki-NEL0uD_hoag-unsplash.jpg",
+    "ananthu-selvam-VGpSDfsiM-o-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -245,6 +244,36 @@
       "datum": "2026-12-11",
       "id": "p5_svarasteresan",
       "zernio": "6b1b0ad2699d970b1ee0b910",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-12",
+      "id": "p1_spellistan",
+      "zernio": "6b1c5c3bfb19d66422f1ceb1",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-12",
+      "id": "p2_fangarna",
+      "zernio": "6b1c5c5cfb19d66422f1cf49",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-12",
+      "id": "p3_bitaihop",
+      "zernio": "6b1c5c5dfb19d66422f1cf57",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-12",
+      "id": "p4_tomten",
+      "zernio": "6b1c5c7b0e2cbec17b9838bc",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-12",
+      "id": "p5_nyarslofte",
+      "zernio": "6b1c5c7db7f23361b1b82def",
       "tid": "19:00"
     }
   ]
