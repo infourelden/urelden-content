@@ -1,5 +1,11 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-13/p1_kraftverken": "katelyn-g-caxAVyMfnJc-unsplash.jpg",
+    "slides/2026-12-13/p2_rosapillren": "wolfgang-vrede-pEWKwUsRQpk-unsplash.jpg",
+    "slides/2026-12-13/p3_hjarnansgang": "christina-zhang-8pnCZvcAc0g-unsplash.jpg",
+    "slides/2026-12-13/p4_minikapseln": "adrian-hartanto-ssREvkm4GMw-unsplash.jpg",
+    "slides/2026-12-13/p5_utandningen": "juho-luomala-XB9l_Wwrl0I-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
