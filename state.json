@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-13/p1_kraftverken": "katelyn-g-caxAVyMfnJc-unsplash.jpg",
-    "slides/2026-12-13/p2_rosapillren": "wolfgang-vrede-pEWKwUsRQpk-unsplash.jpg",
-    "slides/2026-12-13/p3_hjarnansgang": "christina-zhang-8pnCZvcAc0g-unsplash.jpg",
-    "slides/2026-12-13/p4_minikapseln": "adrian-hartanto-ssREvkm4GMw-unsplash.jpg",
-    "slides/2026-12-13/p5_utandningen": "juho-luomala-XB9l_Wwrl0I-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -45,7 +39,12 @@
     "sandip-karangiya-xxWaAxjNaug-unsplash.jpg",
     "mohamadsadegh-darvishamiri-JcyoPUFOHqI-unsplash.jpg",
     "joshua-woroniecki-NEL0uD_hoag-unsplash.jpg",
-    "ananthu-selvam-VGpSDfsiM-o-unsplash.jpg"
+    "ananthu-selvam-VGpSDfsiM-o-unsplash.jpg",
+    "katelyn-g-caxAVyMfnJc-unsplash.jpg",
+    "wolfgang-vrede-pEWKwUsRQpk-unsplash.jpg",
+    "christina-zhang-8pnCZvcAc0g-unsplash.jpg",
+    "adrian-hartanto-ssREvkm4GMw-unsplash.jpg",
+    "juho-luomala-XB9l_Wwrl0I-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -280,6 +279,36 @@
       "datum": "2026-12-12",
       "id": "p5_nyarslofte",
       "zernio": "6b1c5c7db7f23361b1b82def",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-13",
+      "id": "p1_kraftverken",
+      "zernio": "6b1dace983a76ecba6ee804a",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-13",
+      "id": "p2_rosapillren",
+      "zernio": "6b1dad20b64a4350b91ba82a",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-13",
+      "id": "p3_hjarnansgang",
+      "zernio": "6b1dad2183a76ecba6ee8108",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-13",
+      "id": "p4_minikapseln",
+      "zernio": "6b1dad2283a76ecba6ee8117",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-13",
+      "id": "p5_utandningen",
+      "zernio": "6b1dad23e3d31585b3c53ca9",
       "tid": "19:00"
     }
   ]

@@ -65,3 +65,8 @@
 - Känslomässigt genombrott förutsade ökat välmående, 379 deltagare, Emotional Breakthrough Inventory (Roseman m.fl., Journal of Psychopharmacology 2019)
 - Myten om tomten och flugsvampen: röd flugsvamp innehåller muscimol och ibotensyra, inte psilocybin (Frandy, Hutton, Giftinformationscentralen, FDA 2024)
 - Inifrån: nyårslöften, närmandemål 59 mot undvikandemål 47 procent (Oscarsson m.fl., PLOS ONE 2020, Stockholms universitet), intention och fasen Förberedd
+- Psilocybin laddar upp mitokondrierna i pannloben hos möss, komplex I, II och IV upp 30 till 37 procent efter ett dygn, borta efter tre dygn, GDF15 upp 36 procent (Kapri, Picard, Bagot, Journal of Psychopharmacology 4 dec 2026)
+- Indocybin: Hofmann, 32 torkade svampar och den aztekiska prästen, vita kristaller 1958, Sandoz rosa piller 1960, tillbakadraget, förbud i USA 1968 och 1970 (Hofmann, Bulletin on Narcotics 1971; Time 1958)
+- Hjärnans gäng bryts upp: 374 starka kopplingar under psilocybin, 29 delade med placebo, 217 mellan grupper (Petri m.fl., Journal of the Royal Society Interface 2014)
+- Myten om mikrodosering: 191 deltagare med självblindning, ingen skillnad mot tomma kapslar, förväntan bar effekten (Szigeti m.fl., eLife 2021), LSD som annan substans
+- UPPLEV: cyklisk suck med lång utandning slog mindfulnessmeditation på humöret, fem minuter om dagen i en månad (Balban, Spiegel, Huberman m.fl., Cell Reports Medicine 2023), fasen Förberedd
