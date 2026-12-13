@@ -123,6 +123,14 @@ def kolla(pj):
         if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
         for f in FORBJUDNA:
             if f in hel: fel.append(f"{pid}: innehåller mallfrasen \"{f}\"")
+        # ÄMNE (Toni 2026-12-13, efter en UPPLEV om andning utan koppling till psykedelika): varje post ska handla om
+        # det kanalen står för. Hook och slides måste nämna psykedelika, svampen eller ceremonin, inte bara captionen.
+        amnestext = " ".join([h.get("rubrik", ""), h.get("under", "")] + list(p.get("slides", [])[1:]) + list(p.get("steg", []))
+                             + [r.get("pastaende", "") + " " + r.get("forklaring", "") for r in p.get("rundor", [])]).lower()
+        AMNESORD = ["psilocyb", "psilocin", "psykedel", "svamp", "tryffel", "ceremoni", "lsd", "dmt", "ayahuasca", "mdma",
+                    "meskalin", "toppslätskivling", "flugsvamp", "trip", "resan", "retreat", "ketamin", "peyote", "sklerot"]
+        if not any(w in amnestext for w in AMNESORD):
+            fel.append(f"{pid}: handlar inte om psykedelika, svampen eller ceremonin i hook och slides, kanalens ämne saknas")
         for t in (h.get("rubrik", ""), h.get("under", "")):
             if t.count("*") % 2: fel.append(f"{pid}: udda antal * i \"{t}\", markeringen blir fel")
             if re.search(r"\*[^*]+\*[.,!?:;]", t): fel.append(f"{pid}: skiljetecken efter avslutande * i \"{t}\", skriv *ord.* i stället för *ord*.")
