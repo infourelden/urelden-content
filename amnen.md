@@ -70,3 +70,8 @@
 - Hjärnans gäng bryts upp: 374 starka kopplingar under psilocybin, 29 delade med placebo, 217 mellan grupper (Petri m.fl., Journal of the Royal Society Interface 2014)
 - Myten om mikrodosering: 191 deltagare med självblindning, ingen skillnad mot tomma kapslar, förväntan bar effekten (Szigeti m.fl., eLife 2021), LSD som annan substans
 - UPPLEV: cyklisk suck med lång utandning slog mindfulnessmeditation på humöret, fem minuter om dagen i en månad (Balban, Spiegel, Huberman m.fl., Cell Reports Medicine 2023), fasen Förberedd
+- Eli Lillys DMT-film VLS-01, fas 2 Elumina med 156 vuxna, MADRS 14,6 mot 8,5 efter 29 dagar, kvar dag 99 (Lilly Innovation Day 7 dec 2026), DMT som annan substans
+- CIA och svampen: MKUltra subprojekt 58, James Moore på Wassons resa 1956, Geschickter Fund, Hofmann hann före (Marks 1979)
+- Naturkänsla efter psykedeliska upplevelser: 654 deltagare, upp efter två veckor och två år (Kettner m.fl. IJERPH 2019), sju patienter, mindre auktoritära (Lyons & Carhart-Harris 2018)
+- Släkten och risken: bipolär sjukdom i släkten och psykotiska symtom efter psykedelika (Simonsson, Karolinska: JAD 2024, Psychopharmacology 2023, tvillingstudien JAMA Psychiatry 2024)
+- Inifrån: kritisk period öppnas igen hos möss, psilocybin två veckor, LSD tre, ketamin två dygn (Nardou & Dölen, Nature 2023), integration och fasen Förvandlad

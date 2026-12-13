@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-14/p1_dmtfilmen": "ranurte-2Dac1sk1YuM-unsplash.jpg",
-    "slides/2026-12-14/p2_spionen": "casey-horner-Cv4Mz62cJTY-unsplash.jpg",
-    "slides/2026-12-14/p3_skogen": "gavin-spear-wlXN8kRyD7M-unsplash.jpg",
-    "slides/2026-12-14/p4_slakten": "todd-trapani-6fzpsJ8d0pI-unsplash.jpg",
-    "slides/2026-12-14/p5_veckorna": "katelyn-g-0p7EcSwMRzY-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -50,7 +44,12 @@
     "wolfgang-vrede-pEWKwUsRQpk-unsplash.jpg",
     "christina-zhang-8pnCZvcAc0g-unsplash.jpg",
     "adrian-hartanto-ssREvkm4GMw-unsplash.jpg",
-    "juho-luomala-XB9l_Wwrl0I-unsplash.jpg"
+    "juho-luomala-XB9l_Wwrl0I-unsplash.jpg",
+    "ranurte-2Dac1sk1YuM-unsplash.jpg",
+    "casey-horner-Cv4Mz62cJTY-unsplash.jpg",
+    "gavin-spear-wlXN8kRyD7M-unsplash.jpg",
+    "todd-trapani-6fzpsJ8d0pI-unsplash.jpg",
+    "katelyn-g-0p7EcSwMRzY-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -315,6 +314,36 @@
       "datum": "2026-12-13",
       "id": "p5_utandningen",
       "zernio": "6b1dad23e3d31585b3c53ca9",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-14",
+      "id": "p1_dmtfilmen",
+      "zernio": "6b1eff27321a13f1f6fcce30",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-14",
+      "id": "p2_spionen",
+      "zernio": "6b1eff5a02fbcbe64e05cb74",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-14",
+      "id": "p3_skogen",
+      "zernio": "6b1eff5c2c904315600c8b8e",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-14",
+      "id": "p4_slakten",
+      "zernio": "6b1eff5dd09f92ac6a8bf7f1",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-14",
+      "id": "p5_veckorna",
+      "zernio": "6b1eff5f5298871b1cb9d2b1",
       "tid": "19:00"
     }
   ]
