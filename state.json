@@ -381,5 +381,16 @@
       "zernio": "6b20521dbc0766b1e145e343",
       "tid": "19:00"
     }
-  ]
+  ],
+  "serier": {
+    "NYHET": 8,
+    "FORSKNING": 4,
+    "MYT": 6,
+    "HISTORIA": 9,
+    "SVERIGE": 3,
+    "QUIZ": 3,
+    "INIFRÅN": 6,
+    "HJÄRNAN": 4,
+    "UPPLEV": 1
+  }
 }

@@ -131,6 +131,21 @@ def kolla(pj):
                     "meskalin", "toppslätskivling", "flugsvamp", "trip", "resan", "retreat", "ketamin", "peyote", "sklerot"]
         if not any(w in amnestext for w in AMNESORD):
             fel.append(f"{pid}: handlar inte om psykedelika, svampen eller ceremonin i hook och slides, kanalens ämne saknas")
+        # BROMSORD (2026-12-14): ord som gav floppar på cirka 150 visningar
+        for w in ["dos", "doser", "dosen", "droger", "drog", "drogen", "dålig tripp", "bad trip", "recept"]:
+            if re.search(r"(?<![\wåäö])" + w + r"(?![\wåäö])", hel): fel.append(f"{pid}: hooken innehåller bromsordet \"{w}\"")
+        # LÄNGD OCH SLUTFRÅGA (2026-12-14): vanliga poster 5 till 6 slides, sista sliden en fråga
+        fmt = p.get("format")
+        if fmt == "quiz":
+            if len(p.get("rundor", [])) > 3: fel.append(f"{pid}: quizet har {len(p['rundor'])} rundor (max 3)")
+        elif fmt == "upplev":
+            if len(p.get("steg", [])) > 3: fel.append(f"{pid}: upplev har {len(p['steg'])} steg (max 3)")
+        else:
+            n = len(p.get("slides", []))
+            if not 5 <= n <= 6: fel.append(f"{pid}: {n} slides (ska vara 5 till 6)")
+            if n and "?" not in ren(p["slides"][-1])[-3:]: fel.append(f"{pid}: sista sliden är ingen fråga till tittaren")
+        # SERIENUMMER (2026-12-14): stämpeln ska ha löpnummer, till exempel "MYT #4"
+        if not re.search(r"#\d+$", h.get("stampel", "")): fel.append(f"{pid}: stämpeln saknar serienummer (t.ex. \"MYT #4\")")
         for t in (h.get("rubrik", ""), h.get("under", "")):
             if t.count("*") % 2: fel.append(f"{pid}: udda antal * i \"{t}\", markeringen blir fel")
             if re.search(r"\*[^*]+\*[.,!?:;]", t): fel.append(f"{pid}: skiljetecken efter avslutande * i \"{t}\", skriv *ord.* i stället för *ord*.")
