@@ -1,5 +1,11 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-15/p1_svenskarna": "tamas-tuzes-katai-ihf4_DSM9JQ-unsplash.jpg",
+    "slides/2026-12-15/p2_nunnorna": "danial-soheyli-blfpKC3gHFE-unsplash.jpg",
+    "slides/2026-12-15/p3_minnena": "michelangelo-amoruso-manzari-QfqHsb7Zc2U-unsplash.jpg",
+    "slides/2026-12-15/p4_quizsvampen": "danique-dohmen-eNtcBFlPXIQ-unsplash.jpg",
+    "slides/2026-12-15/p5_rummet": "azim-khan-ronnie-9NQcRGH5rmg-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
