@@ -75,3 +75,8 @@
 - Naturkänsla efter psykedeliska upplevelser: 654 deltagare, upp efter två veckor och två år (Kettner m.fl. IJERPH 2019), sju patienter, mindre auktoritära (Lyons & Carhart-Harris 2018)
 - Släkten och risken: bipolär sjukdom i släkten och psykotiska symtom efter psykedelika (Simonsson, Karolinska: JAD 2024, Psychopharmacology 2023, tvillingstudien JAMA Psychiatry 2024)
 - Inifrån: kritisk period öppnas igen hos möss, psilocybin två veckor, LSD tre, ketamin två dygn (Nardou & Dölen, Nature 2023), integration och fasen Förvandlad
+- Svenskar i Compass fas 3 COMP006: fyra svenska platser (Lund, Helsingborg, Solna, Stockholm), avslutad i Sverige 14 sep 2026, cirka 570 deltagare, MADRS 3,8 poäng vecka 6, FDA-ansökan komplett 9 nov (CTIS dec 2026)
+- Nunnorna och skogshuggarna som dansade av svamp i bergen vid Kyoto, maitake och waraitake, Konjaku monogatari (Sanford, Economic Botany 1972)
+- Levande minnen under psilocybin, syn- och sinnesområden aktiveras, samband med välmående efter två veckor (Carhart-Harris m.fl., British Journal of Psychiatry 2012)
+- QUIZ den förbjudna svampen: flugsvamp och muscimol, Elias Fries, jäst som gör psilocybin (Milne, DTU 2020), Galerina indica, Psilocybe cirka 65 miljoner år (Bradshaw PNAS 2024)
+- Inifrån: set and setting, 23 studier, 409 tillfällen, PET-miljö gav mer ångest, absorption gav mystiska upplevelser (Studerus m.fl., PLoS ONE 2012), fasen Förberedd

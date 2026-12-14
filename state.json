@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-15/p1_svenskarna": "tamas-tuzes-katai-ihf4_DSM9JQ-unsplash.jpg",
-    "slides/2026-12-15/p2_nunnorna": "danial-soheyli-blfpKC3gHFE-unsplash.jpg",
-    "slides/2026-12-15/p3_minnena": "michelangelo-amoruso-manzari-QfqHsb7Zc2U-unsplash.jpg",
-    "slides/2026-12-15/p4_quizsvampen": "danique-dohmen-eNtcBFlPXIQ-unsplash.jpg",
-    "slides/2026-12-15/p5_rummet": "azim-khan-ronnie-9NQcRGH5rmg-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -55,7 +49,12 @@
     "casey-horner-Cv4Mz62cJTY-unsplash.jpg",
     "gavin-spear-wlXN8kRyD7M-unsplash.jpg",
     "todd-trapani-6fzpsJ8d0pI-unsplash.jpg",
-    "katelyn-g-0p7EcSwMRzY-unsplash.jpg"
+    "katelyn-g-0p7EcSwMRzY-unsplash.jpg",
+    "tamas-tuzes-katai-ihf4_DSM9JQ-unsplash.jpg",
+    "danial-soheyli-blfpKC3gHFE-unsplash.jpg",
+    "michelangelo-amoruso-manzari-QfqHsb7Zc2U-unsplash.jpg",
+    "danique-dohmen-eNtcBFlPXIQ-unsplash.jpg",
+    "azim-khan-ronnie-9NQcRGH5rmg-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -350,6 +349,36 @@
       "datum": "2026-12-14",
       "id": "p5_veckorna",
       "zernio": "6b1eff5f5298871b1cb9d2b1",
+      "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-15",
+      "id": "p1_svenskarna",
+      "zernio": "6b2051d68fccce78a1461294",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-15",
+      "id": "p2_nunnorna",
+      "zernio": "6b2051f9dbca0e4be5a60828",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-15",
+      "id": "p3_minnena",
+      "zernio": "6b2051faafea48357977f30c",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-15",
+      "id": "p4_quizsvampen",
+      "zernio": "6b20521b1a0f0866e9cd154c",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-15",
+      "id": "p5_rummet",
+      "zernio": "6b20521dbc0766b1e145e343",
       "tid": "19:00"
     }
   ]
