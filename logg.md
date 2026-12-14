@@ -142,3 +142,11 @@
 - Bästa tider (Metricool, vecka 14 till 20 dec, Europe/Stockholm): starkast kl 10, 18 och 12. Starkast onsdag och torsdag, svagast lördag och söndag. Våra tider 10:00 och 12:00 ligger på topparna, 17:30 och 19:00 ligger runt toppen kl 18, 15:00 är medel. Posterna 10 till 13 dec presterar jämnt över alla tider (600 till 790), så ingen tid ligger klart fel.
 - Frekvens: nivå 5 ligger kvar (max; snittet för 12 till 13 dec är cirka 700, långt över 150).
 - 2026-12-15: 10:00 svenskarna som testade psilocybin (nyhet, Sverige), 12:00 nunnorna som dansade av svamp (historia), 15:00 minnen i full färg (hjärnan), 17:30 QUIZ den förbjudna svampen (tisdag), 19:00 rummet före svampen (Inifrån). Inget med annan substans.
+
+## 2026-12-14: samlad analys 3 till 14 dec (50 poster, Zernio)
+- Taket: nästan varje post landar på 600 till 800 visningar oavsett ämne, tid, format och design. Bara FN 1971 (1187) gick över 1000. TikTok testar varje post på cirka 700 personer men ger ingen andra våg, eftersom signalerna är svaga: 229 likes, 21 kommentarer, 17 delningar, 34 sparningar och 17 följare på 31 400 visningar.
+- Fem om dagen fungerar: 10 till 14 dec ligger på samma nivå per post som tre om dagen, alltså cirka 50 % mer räckvidd per dag. Kraschen 4 dec var tempo plus gamla hooks.
+- Floppar (cirka 150): 4 dec (tempo), Lund-studien, prislappen, svåraste resan. Gemensamt: ord om dos, droger eller dålig tripp i hooken, eller smala studier.
+- Tider (mogna poster): 17:30 bäst (snitt 785), 15:00 bra (731), 10:00 och 19:00 svagast (cirka 540 till 560, dragna av floppar).
+- Läsdjupet sjunker: slutläst cirka 14 % 3 dec, 4 till 9 % senaste dagarna. Längst läst: mekanism (psilocin 31 %), människoberättelser (Huxleys dödsbädd 29 %, 5 kommentarer), svensk lag och historia (frukosten 1799 23 %, FN 1971 21 %).
+- Följare: 101 (3 dec) till 112 (14 dec), cirka en om dagen. Konverteringen (0,05 % per visning) är flaskhalsen.
