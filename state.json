@@ -1,5 +1,11 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-16/p1_britterna": "mehmet-ali-turan-HA9QGroD0oE-unsplash.jpg",
+    "slides/2026-12-16/p2_spiralerna": "ahmet-yuksek-edw_zCMCrVo-unsplash.jpg",
+    "slides/2026-12-16/p3_hjartat": "ahmet-yuksek-spIYLKp1SOQ-unsplash.jpg",
+    "slides/2026-12-16/p4_lund": "aldo-houtkamp-ToAky2Cc3iI-unsplash.jpg",
+    "slides/2026-12-16/p5_dagenefter": "eduard-mTjKaUgq-Fk-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
