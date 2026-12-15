@@ -80,3 +80,8 @@
 - Levande minnen under psilocybin, syn- och sinnesområden aktiveras, samband med välmående efter två veckor (Carhart-Harris m.fl., British Journal of Psychiatry 2012)
 - QUIZ den förbjudna svampen: flugsvamp och muscimol, Elias Fries, jäst som gör psilocybin (Milne, DTU 2020), Galerina indica, Psilocybe cirka 65 miljoner år (Bradshaw PNAS 2024)
 - Inifrån: set and setting, 23 studier, 409 tillfällen, PET-miljö gav mer ångest, absorption gav mystiska upplevelser (Studerus m.fl., PLoS ONE 2012), fasen Förberedd
+- Rekord för psykedelika i England och Wales: 1,5 procent av vuxna, runt 489 000, svamp bland 16 till 24 år 0,9 till 2,5 procent, lika vanligt som ecstasy bland vuxna (ONS 9 dec 2026)
+- Varför alla ser samma mönster: Klüvers fyra formkonstanter 1928, kartan mellan näthinna och syncentrum (Ermentrout & Cowan 1979, Bressloff m.fl. 2001)
+- Hjärtat och psykedelika: 375 000 svar, hjärtsjukdom 2,3 mot 4,5 procent, 23 procent lägre odds, diabetes 12 procent (Simonsson & Osika, Karolinska, Scientific Reports 2021)
+- Det glömda rummet i Lund: Lennart Kaij, LSD mot tvångssyndrom på sextiotalet, Powick 1962, eget rum 1965, slut 1967 utan utvärdering (Ahnlund, Läkartidningen 2024), LSD som annan substans
+- Inifrån: dagen efter resan, efterglöden och huvudvärk, 48 studier och 1 774 deltagare (Evens m.fl., Ther Adv Psychopharmacol 2023), fasen Förberedd

@@ -1,11 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-16/p1_britterna": "mehmet-ali-turan-HA9QGroD0oE-unsplash.jpg",
-    "slides/2026-12-16/p2_spiralerna": "ahmet-yuksek-edw_zCMCrVo-unsplash.jpg",
-    "slides/2026-12-16/p3_hjartat": "ahmet-yuksek-spIYLKp1SOQ-unsplash.jpg",
-    "slides/2026-12-16/p4_lund": "aldo-houtkamp-ToAky2Cc3iI-unsplash.jpg",
-    "slides/2026-12-16/p5_dagenefter": "eduard-mTjKaUgq-Fk-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -60,7 +54,12 @@
     "danial-soheyli-blfpKC3gHFE-unsplash.jpg",
     "michelangelo-amoruso-manzari-QfqHsb7Zc2U-unsplash.jpg",
     "danique-dohmen-eNtcBFlPXIQ-unsplash.jpg",
-    "azim-khan-ronnie-9NQcRGH5rmg-unsplash.jpg"
+    "azim-khan-ronnie-9NQcRGH5rmg-unsplash.jpg",
+    "mehmet-ali-turan-HA9QGroD0oE-unsplash.jpg",
+    "ahmet-yuksek-edw_zCMCrVo-unsplash.jpg",
+    "ahmet-yuksek-spIYLKp1SOQ-unsplash.jpg",
+    "aldo-houtkamp-ToAky2Cc3iI-unsplash.jpg",
+    "eduard-mTjKaUgq-Fk-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -386,17 +385,47 @@
       "id": "p5_rummet",
       "zernio": "6b20521dbc0766b1e145e343",
       "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-16",
+      "id": "p1_britterna",
+      "zernio": "6b21a2cb33bf99831ab876f3",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-16",
+      "id": "p2_spiralerna",
+      "zernio": "6b21a2dc19002ad4887c2206",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-16",
+      "id": "p3_hjartat",
+      "zernio": "6b21a2eb19002ad4887c225b",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-16",
+      "id": "p4_lund",
+      "zernio": "6b21a2faf5e9e5daa7242e22",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-16",
+      "id": "p5_dagenefter",
+      "zernio": "6b21a30ae04d204a5efde158",
+      "tid": "19:00"
     }
   ],
   "serier": {
-    "NYHET": 8,
+    "NYHET": 9,
     "FORSKNING": 4,
-    "MYT": 6,
-    "HISTORIA": 9,
+    "MYT": 7,
+    "HISTORIA": 10,
     "SVERIGE": 3,
     "QUIZ": 3,
-    "INIFRÅN": 6,
-    "HJÄRNAN": 4,
+    "INIFRÅN": 7,
+    "HJÄRNAN": 5,
     "UPPLEV": 1
   }
 }
