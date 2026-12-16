@@ -16,6 +16,10 @@ SEPIA = (70, 58, 44)
 LM = "/usr/share/texmf/fonts/opentype/public/lm/"
 MONO = LM + "lmmono10-regular.otf"
 STILAR = ("bild", "omslag", "arkiv", "siffra", "fraga")
+# SÄKER YTA (Toni 2026-12-16, skärmdumpar): TikTok beskär cirka 170 px upptill och nedtill, sökfältet täcker
+# till y 265, bildräknaren "1/6" ligger uppe till höger (x>940, y 300-355) och ikonerna till höger (x>950, y>1230).
+# Allt viktigt ska ligga inom x 80-920 och y 290-1470. Egna sidnummer visas inte, TikTok visar redan 1/6.
+TOP, BOTTOM, RIGHT = 290, 1470, 920
 
 
 def tt(size, w=700, wdth=100):
@@ -142,12 +146,12 @@ def sidnr(d, nr, tot, col, x=80, y=175):
 def bild_hook(bg, h):
     img = ImageEnhance.Brightness(bg).enhance(0.8).convert("RGBA")
     img = grad(img, 250, 1500, 40, 210)
-    f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], 900, 4, 124, 84)
-    lines = wrap(h["rubrik"], f, 900)
+    f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], 840, 4, 124, 84)
+    lines = wrap(h["rubrik"], f, 840)
     lh = int(f.size * 1.11)
     uf = tt(46, 500)
-    ulines = wrap(h.get("under", ""), uf, 880) if h.get("under") else []
-    y = 1440 - lh * len(lines) - 60 * len(ulines) - 40
+    ulines = wrap(h.get("under", ""), uf, 840) if h.get("under") else []
+    y = BOTTOM - 20 - lh * len(lines) - 60 * len(ulines) - 40
     d = ImageDraw.Draw(img)
     d.text((80, y - 78), h["stampel"], font=tt(36, 800), fill=(255, 255, 255))
     d.line([(80, y - 24), (180, y - 24)], fill=RED, width=6)
@@ -155,14 +159,14 @@ def bild_hook(bg, h):
     d = ImageDraw.Draw(img); y += 30
     for l in ulines:
         d.text((80, y), plain(l), font=uf, fill=(255, 255, 255)); y += 60
-    logo(d, img, 80, 175, 34, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, TOP, 34, (255, 255, 255), FL_CREAM)
     return img
 
 
 def bild_slide(bg, text, nr, tot):
     img = ImageEnhance.Brightness(bg).enhance(0.62).filter(ImageFilter.GaussianBlur(3)).convert("RGBA")
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), 900, 1150, 64, 1.5, 0.66)
-    y = (H - th) / 2 - 80
+    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), 840, 1000, 64, 1.5, 0.66)
+    y = (TOP + 80 + BOTTOM - th) / 2
     for b in blocks:
         for line in b:
             lw = f.getlength(plain(line))
@@ -171,8 +175,7 @@ def bild_slide(bg, text, nr, tot):
             y += lh
         y += int(f.size * 0.66)
     d = ImageDraw.Draw(img)
-    sidnr(d, nr, tot, (255, 255, 255))
-    logo(d, img, W - 80 - logo_width(30), 175, 30, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, TOP, 30, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -182,28 +185,28 @@ MANADER = ["JANUARI", "FEBRUARI", "MARS", "APRIL", "MAJ", "JUNI", "JULI", "AUGUS
 
 def omslag_hook(bg, h, datum):
     img = ImageEnhance.Contrast(ImageEnhance.Brightness(bg).enhance(0.85)).enhance(1.1).convert("RGBA")
-    img = grad(img, 0, 560, 200, 0)
+    img = grad(img, 0, 720, 210, 0)
     img = grad(img, 900, 1560, 0, 225)
     d = ImageDraw.Draw(img)
     mf = fr(146, 600); tr = 14; txt = "UR ELDEN"
     tw = sum(mf.getlength(c) + tr for c in txt) - tr
     x = (W - tw) / 2
     for c in txt:
-        d.text((x, 205), c, font=mf, fill=CREAM); x += mf.getlength(c) + tr
-    d.line([(80, 400), (W - 80, 400)], fill=CREAM, width=2)
+        d.text((x, 360), c, font=mf, fill=CREAM); x += mf.getlength(c) + tr
+    d.line([(80, 555), (W - 80, 555)], fill=CREAM, width=2)
     sf = tt(30, 700)
     serie, _, nr = h["stampel"].rpartition("#")
-    d.text((80, 414), f"{serie.strip()} · NR {nr.strip()}", font=sf, fill=CREAM)
+    d.text((80, 569), f"{serie.strip()} · NR {nr.strip()}", font=sf, fill=CREAM)
     y_, m_, _ = datum.split("-")
     s2 = f"{MANADER[int(m_) - 1]} {y_}"
-    d.text((W - 80 - sf.getlength(s2), 414), s2, font=sf, fill=CREAM)
+    d.text((W - 80 - sf.getlength(s2), 569), s2, font=sf, fill=CREAM)
     lines = h["rubrik"].replace("*", "").split("\n")
     sz = 168
-    while max(fr(sz, 600, True).getlength(l) for l in lines) > 920: sz -= 6
+    while max(fr(sz, 600, True).getlength(l) for l in lines) > RIGHT - 90: sz -= 6
     hf = fr(sz, 600, True)
     cf = tt(46, 600)
-    clines = wrap(h.get("under", ""), cf, 880)
-    y = 1470 - sz * len(lines) - 60 * len(clines) - 26
+    clines = wrap(h.get("under", ""), cf, RIGHT - 80)
+    y = BOTTOM - 20 - sz * len(lines) - 60 * len(clines) - 26
     for l in lines:
         d.text((76, y), l, font=hf, fill=CREAM); y += sz
     y += 26
@@ -219,15 +222,14 @@ def omslag_slide(bg, h, text, nr, tot):
     d = ImageDraw.Draw(img)
     sf = tt(30, 700)
     serie, _, n = h["stampel"].rpartition("#")
-    d.text((80, 170), f"{serie.strip()} · NR {n.strip()}", font=sf, fill=INK)
-    d.text((W - 80 - sf.getlength(f"{nr}/{tot}"), 170), f"{nr}/{tot}", font=sf, fill=INK)
-    d.line([(80, 216), (W - 80, 216)], fill=INK, width=2)
-    y = 280
+    d.text((80, TOP + 10), f"{serie.strip()} · NR {n.strip()}", font=sf, fill=INK)
+    d.line([(80, TOP + 56), (RIGHT - 20, TOP + 56)], fill=INK, width=2)
+    y0 = TOP + 120; y = y0
     if text.startswith("["):                                 # [1962] ger ett stort tal överst
         big, text = text[1:].split("]", 1); text = text.strip()
-        d.text((70, 250), big, font=fr(300, 700), fill=RED); y = 640
-    f, lh, blocks, th = paras_fit(text, lambda s: fr(s, 450), 900, H - 460 - 80 - y, 76, 1.3, 0.55)
-    if y == 280: y = max(280, (280 + H - 460 - th) / 2 - 40)
+        d.text((70, y0 - 30), big, font=fr(260, 700), fill=RED); y = y0 + 320
+    f, lh, blocks, th = paras_fit(text, lambda s: fr(s, 450), RIGHT - 80, H - 460 - 60 - y, 76, 1.3, 0.55)
+    if y == y0: y = max(y0, (y0 + H - 460 - th) / 2 - 30)
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, INK, lh, ("marker", (255, 214, 92))) + int(f.size * 0.55)
     return img
@@ -273,7 +275,7 @@ def polaroid(img, bg, x, y, w, ang):
     img.alpha_composite(sh.rotate(ang, expand=True, resample=Image.BICUBIC), (x, y))
 
 
-def arkiv_header(d, h, size=42, y=260):
+def arkiv_header(d, h, size=42, y=TOP + 20):
     mf = mono(size)
     for l in ["UR ELDENS ARKIV", f"PLATS: {h['plats'].upper()}", f"ÅR: {h['ar']}"]:
         d.text((80, y), l, font=mf, fill=SEPIA); y += int(size * 1.1)
@@ -289,7 +291,7 @@ def typed(img, rad, dolt, y, size, reveal):
         if w == "\x00":
             lines.append(cur); break
         t = (cur + " " + w).strip()
-        if tf.getlength(t) > 900: lines.append(cur); cur = w
+        if tf.getlength(t) > RIGHT - 80: lines.append(cur); cur = w
         else: cur = t
     lh = int(size * 1.4)
     for i, l in enumerate(lines):
@@ -297,7 +299,7 @@ def typed(img, rad, dolt, y, size, reveal):
         if i < len(lines) - 1: y += lh
     x = 80 + tf.getlength(lines[-1] + " ")
     dw = tf.getlength(dolt)
-    if x + dw > 1000: y += lh; x = 80
+    if x + dw > RIGHT: y += lh; x = 80
     if reveal:
         aa_rrect(img, (x - 8, y + size * 0.3, x + dw + 8, y + size * 1.15), 5, fill=(255, 214, 92, 255))
         ImageDraw.Draw(img).text((x, y), dolt, font=tf, fill=(40, 32, 24))
@@ -308,32 +310,30 @@ def typed(img, rad, dolt, y, size, reveal):
 
 def arkiv_hook(bg, h):
     img = paper_bg()
-    polaroid(img, bg, 560, 210, 400, -6)
+    polaroid(img, bg, 540, TOP + 80, 340, -6)
     arkiv_header(ImageDraw.Draw(img), h)
-    f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], 920, 3, 112, 80)
-    y = draw_lines(img, wrap(h["rubrik"], f, 920), f, 80, 800, INK, int(f.size * 1.04))
+    f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], RIGHT - 80, 3, 112, 80)
+    y = draw_lines(img, wrap(h["rubrik"], f, RIGHT - 80), f, 80, 820, INK, int(f.size * 1.04))
     y = typed(img, h["rad"], h["dolt"], y + 50, 50, False)
-    stamp(img, h["stampeltext"], 640, max(1430, y + 140), ang=-9, size=84)
-    logo(ImageDraw.Draw(img), img, 80, 1560, 30, SEPIA, FL_DARK)
+    stamp(img, h["stampeltext"], 520, min(BOTTOM - 70, y + 130), ang=-9, size=80)
     return img
 
 
 def arkiv_slide(bg, h, text, nr, tot, reveal=False):
     img = paper_bg()
     d = ImageDraw.Draw(img)
-    d.text((80, 260), f"UR ELDENS ARKIV · {h['plats'].upper()} · {h['ar']}", font=mono(36), fill=SEPIA)
-    d.text((W - 80 - tt(34, 700).getlength(f"{nr}/{tot}"), 258), f"{nr}/{tot}", font=tt(34, 700), fill=SEPIA)
-    y = 420
+    d.text((80, TOP + 20), f"UR ELDENS ARKIV · {h['plats'].upper()} · {h['ar']}", font=mono(36), fill=SEPIA)
+    y = TOP + 140
     if reveal:
         y = typed(img, h["rad"], h["dolt"], y, 54, True) + 80
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 600), 900, 1500 - y - (420 if reveal else 0), 60 if reveal else 72, 1.36, 0.55)
-    if not reveal: y = max(420, (420 + 1500 - th) / 2 - 60)
+    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 600), RIGHT - 80, BOTTOM - y - (380 if reveal else 0), 60 if reveal else 72, 1.36, 0.55)
+    if not reveal: y = max(TOP + 140, (TOP + 140 + BOTTOM - th) / 2 - 40)
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, INK, lh, ("marker", (255, 214, 92))) + int(f.size * 0.55)
     if reveal:
-        polaroid(img, bg, 520, max(y + 20, 1120), 400, 5)
-        stamp(img, "ÖPPNAT", 290, max(y + 20, 1120) + 270, ang=-7, size=72)
-    logo(ImageDraw.Draw(img), img, 80, 1600, 28, SEPIA, FL_DARK)
+        py = min(max(y + 20, 1000), BOTTOM - 420)
+        polaroid(img, bg, 540, py, 300, 5)
+        stamp(img, "ÖPPNAT", 300, py + 220, ang=-7, size=72)
     return img
 
 
@@ -344,17 +344,17 @@ def svart():
 
 def siffra_hook(bg, h):
     img = svart(); d = ImageDraw.Draw(img)
-    d.text((80, 520), h["stampel"], font=tt(36, 800), fill=EMBER)
+    d.text((80, 500), h["stampel"], font=tt(36, 800), fill=EMBER)
     sz = 380
-    while tt(sz, 900, 85).getlength(h["siffra"]) > 940: sz -= 10
-    d.text((62, 540 + (380 - sz) * 0.6), h["siffra"], font=tt(sz, 900, 85), fill=CREAM)
+    while tt(sz, 900, 85).getlength(h["siffra"]) > RIGHT - 70: sz -= 10
+    d.text((62, 520 + (380 - sz) * 0.6), h["siffra"], font=tt(sz, 900, 85), fill=CREAM)
     lf = tt(66, 800)
-    y = draw_lines(img, wrap(h["rubrik"], lf, 900), lf, 80, 1010, (255, 255, 255), 80, ("text", EMBER))
+    y = draw_lines(img, wrap(h["rubrik"], lf, RIGHT - 80), lf, 80, 990, (255, 255, 255), 80, ("text", EMBER))
     d = ImageDraw.Draw(img); y += 26
     uf = tt(46, 500)
-    for l in wrap(h.get("under", ""), uf, 900):
+    for l in wrap(h.get("under", ""), uf, RIGHT - 80):
         d.text((80, y), plain(l), font=uf, fill=(170, 160, 148)); y += 60
-    logo(d, img, 80, 175, 34, CREAM, FL_CREAM)
+    logo(d, img, 80, TOP, 34, CREAM, FL_CREAM)
     return img
 
 
@@ -362,23 +362,22 @@ def siffra_slide(bg, text, nr, tot):
     img = svart()
     img.alpha_composite(ImageOps.fit(bg, (W, 700), Image.LANCZOS).convert("RGBA"), (0, 0))
     img = grad(img, 340, 700, 0, 255, (13, 11, 9))
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), 900, 1560 - 760, 62, 1.36, 0.65)
+    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), RIGHT - 80, BOTTOM - 760, 62, 1.36, 0.65)
     y = 760
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("text", EMBER)) + int(f.size * 0.65)
     d = ImageDraw.Draw(img)
-    sidnr(d, nr, tot, CREAM)
-    logo(d, img, W - 80 - logo_width(30), 175, 30, CREAM, FL_CREAM)
+    logo(d, img, 80, TOP, 30, CREAM, FL_CREAM)
     return img
 
 
 # ================= E: FRÅGAN =================
-def bubble(img, text, y, right, f, maxw=760):
+def bubble(img, text, y, right, f, maxw=700):
     lines = wrap(text, f, maxw)
     lh = int(f.size * 1.3)
     tw = max(f.getlength(plain(l)) for l in lines)
     bw, bh = tw + 64, lh * len(lines) + 40
-    x = W - 70 - bw if right else 70
+    x = RIGHT - bw if right else 80
     aa_rrect(img, (x, y, x + bw, y + bh), 42, fill=(EMBER if right else (58, 58, 60)) + (255,))
     draw_lines(img, lines, f, x + 32, y + 18, (255, 255, 255), lh, ("text", (60, 22, 6) if right else GOLD))
     return y + bh + 22
@@ -389,19 +388,20 @@ def chat_bg(bg):
 
 
 def chat_head(img, sub):
-    aa_rrect(img, (W / 2 - 46, 200, W / 2 + 46, 292), 46, fill=CREAM + (255,))
+    cx = 500
+    aa_rrect(img, (cx - 46, TOP + 20, cx + 46, TOP + 112), 46, fill=CREAM + (255,))
     fl = FL_DARK.crop(FL_DARK.getbbox()); fl = fl.resize((int(46 * fl.width / fl.height), 46))
-    img.alpha_composite(fl, (int(W / 2 - fl.width / 2), 222))
+    img.alpha_composite(fl, (int(cx - fl.width / 2), TOP + 42))
     d = ImageDraw.Draw(img)
     hf, sf = tt(40, 800), tt(30, 500)
-    d.text(((W - hf.getlength("Fråga Ur Elden")) / 2, 310), "Fråga Ur Elden", font=hf, fill=(255, 255, 255))
-    d.text(((W - sf.getlength(sub)) / 2, 362), sub, font=sf, fill=(200, 200, 200))
+    d.text((cx - hf.getlength("Fråga Ur Elden") / 2, TOP + 130), "Fråga Ur Elden", font=hf, fill=(255, 255, 255))
+    d.text((cx - sf.getlength(sub) / 2, TOP + 182), sub, font=sf, fill=(200, 200, 200))
 
 
 def dots(img, y):
-    aa_rrect(img, (W - 70 - 170, y, W - 70, y + 92), 42, fill=EMBER + (255,))
+    aa_rrect(img, (RIGHT - 170, y, RIGHT, y + 92), 42, fill=EMBER + (255,))
     for i in range(3):
-        cx = W - 70 - 130 + i * 45
+        cx = RIGHT - 130 + i * 45
         aa_rrect(img, (cx - 12, y + 34, cx + 12, y + 58), 12, fill=(255, 255, 255, 255 - i * 60))
 
 
@@ -409,7 +409,7 @@ def fraga_hook(bg, h):
     img = chat_bg(bg)
     chat_head(img, h.get("etikett", "Du frågar, vi svarar"))
     f = tt(62, 650)
-    y = bubble(img, h["fraga"], 600, False, f) + 30
+    y = bubble(img, h["fraga"], TOP + 300, False, f) + 30
     for a in h["svar"]:
         y = bubble(img, a, y, True, f)
     dots(img, y)
@@ -422,16 +422,15 @@ def fraga_slide(bg, h, text, nr, tot, sista):
     paras = text.split("\n")
     f = tt(62, 650)
     while True:
-        tot_h = sum(len(wrap(p, f, 760)) * int(f.size * 1.3) + 62 for p in paras)
-        if tot_h < 1050 or f.size <= 46: break
+        tot_h = sum(len(wrap(p, f, 700)) * int(f.size * 1.3) + 62 for p in paras)
+        if tot_h < BOTTOM - TOP - 420 or f.size <= 46: break
         f = tt(f.size - 2, 650)
-    y = 560
+    y = TOP + 300
     for i, p in enumerate(paras):
         fraga = sista and i == len(paras) - 1           # slutfrågan till tittaren i grå bubbla
         y = bubble(img, p, y, not fraga, f)
     if not sista: dots(img, y)
-    else: ImageDraw.Draw(img).text((70, y + 10), "Svara i kommentarerna", font=tt(40, 600), fill=(210, 210, 210))
-    sidnr(ImageDraw.Draw(img), nr, tot, (220, 220, 220), x=80, y=175)
+    else: ImageDraw.Draw(img).text((80, y + 10), "Svara i kommentarerna", font=tt(40, 600), fill=(210, 210, 210))
     return img
 
 
