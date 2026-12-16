@@ -174,3 +174,8 @@
 - Designlogg: V4 från 2026-12-16 12:00. Stilar bild, omslag, arkiv, siffra och fraga (verktyg/stilar.py). Hooken max 8 ord, Du-öppning inget krav längre.
 - Dagens fyra återstående poster gjordes om och bytte bilder i Zernio: 12:00 spiralerna (bild), 15:00 hjärtat (omslag), 17:30 Lund (arkiv), 19:00 dagen efter (fraga). 10:00 britterna hade redan gått ut i V3c.
 - Jämför från och med nu V4 mot V3c per post: följare per 1000 visningar, slutläst, kommentarer och delningar per 1000. Visningar per post väntas inte ändras mycket, det är andra vågen och följen som ska upp.
+
+## 2026-12-16 15:15: V4.1, säker yta
+- Toni raderade 12:00 spiralerna (90 visningar på 3 h) och 15:00 hjärtat efter skärmdumpar: omslagets "UR ELDEN" låg under sökfältet och 1/6, "psykedelika" gick in under ikonerna, rubrik och sidnummer på innehållsslides låg under sökfältet, loggan syntes inte.
+- Rättat i stilar.py: allt inom x 80-920, y 290-1470, inga egna sidnummer, chattbubblor slutar vid x 920. Nytt verktyg verktyg/sakerhetskoll.py ritar TikToks gränssnitt ovanpå.
+- Upplagda igen: hjärtat 16:00 (6b229cb517eecc6c56d375e0), spiralerna 20:30 (6b229cb702f368cc90791664). Lund 17:30 och dagen efter 19:00 fick de rättade bilderna.

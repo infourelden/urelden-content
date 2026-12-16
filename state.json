@@ -395,14 +395,16 @@
     {
       "datum": "2026-12-16",
       "id": "p2_spiralerna",
-      "zernio": "6b21a2dc19002ad4887c2206",
-      "tid": "12:00"
+      "zernio": "6b229cb702f368cc90791664",
+      "tid": "20:30",
+      "ersatter": "6b21a2dc19002ad4887c2206 (raderad av Toni)"
     },
     {
       "datum": "2026-12-16",
       "id": "p3_hjartat",
-      "zernio": "6b21a2eb19002ad4887c225b",
-      "tid": "15:00"
+      "zernio": "6b229cb517eecc6c56d375e0",
+      "tid": "16:00",
+      "ersatter": "6b21a2eb19002ad4887c225b (raderad av Toni)"
     },
     {
       "datum": "2026-12-16",
