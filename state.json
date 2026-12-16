@@ -1,10 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-17/p1_pentagon": "jan-kopriva-kIODpfhdZz8-unsplash.jpg",
-    "slides/2026-12-17/p2_laset": "kayle-kaupanger-ZzH5ZpnEEBA-unsplash.jpg",
-    "slides/2026-12-17/p3_ateisterna": "fidel-fernando-LIn8CZRVcJQ-unsplash.jpg",
-    "slides/2026-12-17/p5_aret1997": "bruno-kelzer-75-aDN68ZJE-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -64,7 +59,11 @@
     "ahmet-yuksek-edw_zCMCrVo-unsplash.jpg",
     "ahmet-yuksek-spIYLKp1SOQ-unsplash.jpg",
     "aldo-houtkamp-ToAky2Cc3iI-unsplash.jpg",
-    "eduard-mTjKaUgq-Fk-unsplash.jpg"
+    "eduard-mTjKaUgq-Fk-unsplash.jpg",
+    "jan-kopriva-kIODpfhdZz8-unsplash.jpg",
+    "kayle-kaupanger-ZzH5ZpnEEBA-unsplash.jpg",
+    "fidel-fernando-LIn8CZRVcJQ-unsplash.jpg",
+    "bruno-kelzer-75-aDN68ZJE-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -422,17 +421,41 @@
       "id": "p5_dagenefter",
       "zernio": "6b21a30ae04d204a5efde158",
       "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-17",
+      "id": "p1_pentagon",
+      "zernio": "6b22f53b033fb93e49834237",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-17",
+      "id": "p2_laset",
+      "zernio": "6b22f561b268997bffb9f814",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-17",
+      "id": "p3_ateisterna",
+      "zernio": "6b22f562adc4fd2d29e371b1",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-17",
+      "id": "p5_aret1997",
+      "zernio": "6b22f563033fb93e498342b4",
+      "tid": "19:00"
     }
   ],
   "serier": {
-    "NYHET": 9,
+    "NYHET": 10,
     "FORSKNING": 4,
     "MYT": 7,
-    "HISTORIA": 10,
+    "HISTORIA": 11,
     "SVERIGE": 3,
     "QUIZ": 3,
-    "INIFRÅN": 7,
-    "HJÄRNAN": 5,
+    "INIFRÅN": 8,
+    "HJÄRNAN": 6,
     "UPPLEV": 1
   },
   "forbokat": {

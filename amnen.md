@@ -85,3 +85,7 @@
 - Hjärtat och psykedelika: 375 000 svar, hjärtsjukdom 2,3 mot 4,5 procent, 23 procent lägre odds, diabetes 12 procent (Simonsson & Osika, Karolinska, Scientific Reports 2021)
 - Det glömda rummet i Lund: Lennart Kaij, LSD mot tvångssyndrom på sextiotalet, Powick 1962, eget rum 1965, slut 1967 utan utvärdering (Ahnlund, Läkartidningen 2024), LSD som annan substans
 - Inifrån: dagen efter resan, efterglöden och huvudvärk, 48 studier och 1 774 deltagare (Evens m.fl., Ther Adv Psychopharmacol 2023), fasen Förberedd
+- Pentagon förlänger forskningen om psykedelika till 30 sep 2033, NDAA 2024 §723, tio miljoner dollar, psilocybin, MDMA, ibogain, rapport om psilocybin senast 1 feb 2027 (Marijuana Moment, Wisevoter 9 dec 2026)
+- 5-HT2A som låset bakom resan: ketanserin blockerade psilocybin, haloperidol förstärkte (Vollenweider, NeuroReport 1998), upp till 72 procent av mottagarna upptagna (Madsen, Köpenhamn, Neuropsychopharmacology 2019)
+- Inifrån: måste man vara andlig, 4 285 svar, över två av tre ateister slutade kalla sig ateister (Griffiths m.fl., PLoS ONE 2019), ceremonin öppen för alla, fasen Förberedd
+- Toppslätskivlingen narkotikaklassad oktober 1997, Psilocybe cubensis 1 aug 1998, Giftinformationscentralen 21 till 96 frågor 1996 till 1998, unga män som köpte torkad svamp på nätet (Westberg & Karlson-Stiber, Läkartidningen 1999)
