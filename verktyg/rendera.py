@@ -7,6 +7,7 @@ import sys, os, json, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from notes_render import slide, hook_slide, W, H
 from format_render import quiz_slides, upplev_slides
+from stilar import render_post               # visuellt system V4 (2026-12-16)
 from PIL import Image, ImageOps
 pj = sys.argv[1]; d = os.path.dirname(pj)
 from hookkoll import kolla                                 # stoppar mallar, kopior och för långa hooks
@@ -34,6 +35,11 @@ for p, bgf in zip(posts, pool[:len(posts)]):
             [x for r in p["rundor"] for x in (r["pastaende"], r["svar"] + ": " + r["forklaring"])] if fmt == "quiz" else list(p["steg"])) + [p["avslut"]]
         for i, im in enumerate(ims, 1):
             im.save(f"{out}/{i:02d}.jpg", quality=97, subsampling=0)
+        p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
+        continue
+    if p.get("stil"):                                    # V4: formen följer serien, se PIPELINE.md
+        for i, im in enumerate(render_post(bg, p, os.path.basename(d)), 1):
+            im.convert("RGB").save(f"{out}/{i:02d}.jpg", quality=97, subsampling=0)
         p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
         continue
     for i, t in enumerate(p["slides"], 1):

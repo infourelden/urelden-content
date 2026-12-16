@@ -169,3 +169,8 @@
 - Bästa posterna någonsin: toppslätskivlingen 17 nov (3861 visningar, 79 likes, 16 delningar, 7 följare, slutläst 32 %, svensk och "visste du att den växer här?"), ego death 18 okt (10 följare), María Sabina 16 okt (8 följare), psilocin 3 dec (5 följare). 10 av de 15 poster som gett flest följare är från okt och nov, i den gamla TikTok-stilen med stor text i röda rutor direkt på bilden.
 - Tolkning: både hook och form. Formen idag (Anteckningar-kortet) ser likadan ut i varje post, gör fotot till tapet och ser ut som läxa att läsa. Rubriken plus undertexten är 15 till 25 ord. Det sänker swipe till slut, kommentarer och följ, men inte testpubliken.
 - Fem nya riktningar renderade för Toni (verktyg/framtida/nya_riktningar.py): A rubriken på bilden, B tidningsomslaget, C arkivet med överstrykning, D svart siffra, E frågan som chatt. Förslag: ett system där formen följer serien. Väntar på Tonis val, inget ändrat i kvällskörningen.
+
+## 2026-12-16 11:15: design V4, formen följer serien (Toni: "Vi kör på det")
+- Designlogg: V4 från 2026-12-16 12:00. Stilar bild, omslag, arkiv, siffra och fraga (verktyg/stilar.py). Hooken max 8 ord, Du-öppning inget krav längre.
+- Dagens fyra återstående poster gjordes om och bytte bilder i Zernio: 12:00 spiralerna (bild), 15:00 hjärtat (omslag), 17:30 Lund (arkiv), 19:00 dagen efter (fraga). 10:00 britterna hade redan gått ut i V3c.
+- Jämför från och med nu V4 mot V3c per post: följare per 1000 visningar, slutläst, kommentarer och delningar per 1000. Visningar per post väntas inte ändras mycket, det är andra vågen och följen som ska upp.

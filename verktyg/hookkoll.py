@@ -110,17 +110,48 @@ def kolla(pj):
             if o2 == o:
                 fel.append(f"{p['id']}: börjar likadant som {pid2} i {f} (\"{o}...\"), en av de tio senaste posterna")
                 break
+    # STILMIX (V4, 2026-12-16): formen följer serien och dagen ska se varierad ut i rutnätet
+    st = [p.get("stil") for p in posts if not p.get("format")]
+    if any(st):
+        from collections import Counter
+        c = Counter(x for x in st if x)
+        if None in st: fel.append("alla vanliga poster ska ha \"stil\" (bild, omslag, arkiv, siffra, fraga)")
+        if c["bild"] > 2: fel.append(f"{c['bild']} poster i stil bild samma dag (max 2)")
+        for k in ("omslag", "siffra", "arkiv", "fraga"):
+            if c[k] > 1: fel.append(f"{c[k]} poster i stil {k} samma dag (max 1)")
+        if len(st) >= 4 and len(c) < 3: fel.append("färre än tre olika stilar idag, variera")
     for p in posts:
         h = p.get("hook"); pid = p.get("id", "?")
         if not h:
             fel.append(f"{pid}: saknar hook-objekt (stämpel, rubrik, undertext)"); continue
         rub, und = ren(h.get("rubrik", "")), ren(h.get("under", ""))
-        hel = f"{rub} {und}".lower()
-        if not re.match(r"^((du|din|ditt|dina)\b|(har|vet|skulle|kan|vill|känner|minns|tror) du\b)", rub, re.I):
-            fel.append(f"{pid}: rubriken börjar inte med Du/Din eller en du-fråga: \"{rub}\"")
-        if ord_(rub) > 12: fel.append(f"{pid}: rubriken har {ord_(rub)} ord (max 12)")
-        if ord_(und) > 16: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 16)")
-        if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
+        stil = p.get("stil"); fmt0 = p.get("format")
+        extra = " ".join([h.get("fraga", "")] + list(h.get("svar", [])) + [h.get("rad", ""), h.get("dolt", ""), h.get("siffra", "")])
+        hel = f"{rub} {und} {ren(extra)}".lower()
+        if stil or fmt0:
+            # V4 (Toni 2026-12-16): korta hooks som läses på en halv sekund. Du-öppning krävs inte längre.
+            if not fmt0 and stil not in ("bild", "omslag", "arkiv", "siffra", "fraga"):
+                fel.append(f"{pid}: okänd stil \"{stil}\" (bild, omslag, arkiv, siffra eller fraga)")
+            maxr = 4 if stil == "omslag" else 8
+            if stil != "fraga" and ord_(rub.replace("&", "")) > maxr: fel.append(f"{pid}: rubriken har {ord_(rub)} ord (max {maxr} för stil {stil})")
+            if ord_(und) > 14: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 14)")
+            if stil == "siffra" and not (h.get("siffra") and len(h["siffra"]) <= 7):
+                fel.append(f"{pid}: stil siffra kräver \"siffra\" på högst 7 tecken")
+            if stil == "arkiv":
+                for k in ("plats", "ar", "rad", "dolt", "stampeltext"):
+                    if not h.get(k): fel.append(f"{pid}: stil arkiv saknar \"{k}\"")
+                if ord_(h.get("dolt", "")) > 4: fel.append(f"{pid}: det dolda i arkivet är för långt (max 4 ord)")
+            if stil == "fraga":
+                if not h.get("fraga") or not h.get("svar"): fel.append(f"{pid}: stil fraga kräver \"fraga\" och \"svar\"")
+                if ord_(h.get("fraga", "")) > 10: fel.append(f"{pid}: frågan har {ord_(h.get('fraga',''))} ord (max 10)")
+                if len(h.get("svar", [])) > 2 or any(ord_(x) > 10 for x in h.get("svar", [])):
+                    fel.append(f"{pid}: högst två svarsbubblor om högst 10 ord på första sliden")
+        else:
+            if not re.match(r"^((du|din|ditt|dina)\b|(har|vet|skulle|kan|vill|känner|minns|tror) du\b)", rub, re.I):
+                fel.append(f"{pid}: rubriken börjar inte med Du/Din eller en du-fråga: \"{rub}\"")
+            if ord_(rub) > 12: fel.append(f"{pid}: rubriken har {ord_(rub)} ord (max 12)")
+            if ord_(und) > 16: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 16)")
+            if ord_(rub) + ord_(und) > 26: fel.append(f"{pid}: hooken har {ord_(rub)+ord_(und)} ord totalt (max 25)")
         for f in FORBJUDNA:
             if f in hel: fel.append(f"{pid}: innehåller mallfrasen \"{f}\"")
         # ÄMNE (Toni 2026-12-13, efter en UPPLEV om andning utan koppling till psykedelika): varje post ska handla om
