@@ -112,6 +112,13 @@ def kolla(pj):
                 break
     # STILMIX (V4, 2026-12-16): formen följer serien och dagen ska se varierad ut i rutnätet
     st = [p.get("stil") for p in posts if not p.get("format")]
+    # FÖRBOKADE poster (t.ex. en post Toni raderat och som läggs om) räknas in i dagens stilmix
+    try:
+        datum = os.path.basename(os.path.dirname(os.path.abspath(pj)))
+        fb = json.load(open("state.json")).get("forbokat", {}).get(datum, [])
+        st += [x["stil"] for x in fb if x.get("stil")]
+    except Exception:
+        pass
     if any(st):
         from collections import Counter
         c = Counter(x for x in st if x)

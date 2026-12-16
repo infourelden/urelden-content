@@ -182,3 +182,6 @@
 
 ## 2026-12-16 17:50: omslaget, luft under rubriken
 - Toni: nedstaplarna i "psykedelika" (p, y) nuddade omslagsraden. Rättat i stilar.py: avståndet räknas nu från teckensnittets nedstaplar plus 44 px, och omslagsraden och undertexten i bild-stilen bryts så att inget ord står ensamt sist. Hjärtat 16:00 gick ut med det gamla avståndet.
+
+## 2026-12-16 17:50: hjärtat flyttas till nästa omslag
+- Toni raderade hjärtat igen (ihopklämd rubrik). Läggs om som dagens omslag 2026-12-17 17:30 med rättad luft (v6). Ligger i state.json under "forbokat" och räknas in i morgondagens stilmix, så kvällskörningen gör inget eget omslag och lägger dagens starkaste nya post 19:00.

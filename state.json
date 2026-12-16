@@ -403,7 +403,7 @@
       "datum": "2026-12-16",
       "id": "p3_hjartat",
       "zernio": "6b229cb517eecc6c56d375e0",
-      "tid": "16:00",
+      "tid": "raderad 17:48 av Toni, flyttad till 2026-12-17 17:30",
       "ersatter": "6b21a2eb19002ad4887c225b (raderad av Toni)"
     },
     {
@@ -429,5 +429,16 @@
     "INIFRÅN": 7,
     "HJÄRNAN": 5,
     "UPPLEV": 1
+  },
+  "forbokat": {
+    "2026-12-17": [
+      {
+        "tid": "17:30",
+        "stil": "omslag",
+        "id": "p3_hjartat_v6",
+        "serie": "MYT #7",
+        "kalla": "2026-12-16/p3_hjartat, raderad två gånger av Toni (säker yta, sedan luften under rubriken), läggs om som dagens omslag"
+      }
+    ]
   }
 }
