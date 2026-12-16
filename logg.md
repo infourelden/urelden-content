@@ -179,3 +179,6 @@
 - Toni raderade 12:00 spiralerna (90 visningar på 3 h) och 15:00 hjärtat efter skärmdumpar: omslagets "UR ELDEN" låg under sökfältet och 1/6, "psykedelika" gick in under ikonerna, rubrik och sidnummer på innehållsslides låg under sökfältet, loggan syntes inte.
 - Rättat i stilar.py: allt inom x 80-920, y 290-1470, inga egna sidnummer, chattbubblor slutar vid x 920. Nytt verktyg verktyg/sakerhetskoll.py ritar TikToks gränssnitt ovanpå.
 - Upplagda igen: hjärtat 16:00 (6b229cb517eecc6c56d375e0), spiralerna 20:30 (6b229cb702f368cc90791664). Lund 17:30 och dagen efter 19:00 fick de rättade bilderna.
+
+## 2026-12-16 17:50: omslaget, luft under rubriken
+- Toni: nedstaplarna i "psykedelika" (p, y) nuddade omslagsraden. Rättat i stilar.py: avståndet räknas nu från teckensnittets nedstaplar plus 44 px, och omslagsraden och undertexten i bild-stilen bryts så att inget ord står ensamt sist. Hjärtat 16:00 gick ut med det gamla avståndet.

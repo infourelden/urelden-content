@@ -150,7 +150,10 @@ def bild_hook(bg, h):
     lines = wrap(h["rubrik"], f, 840)
     lh = int(f.size * 1.11)
     uf = tt(46, 500)
-    ulines = wrap(h.get("under", ""), uf, 840) if h.get("under") else []
+    uw = 840
+    ulines = wrap(h.get("under", ""), uf, uw) if h.get("under") else []
+    while len(ulines) > 1 and len(ulines[-1]) == 1 and uw > 560:
+        uw -= 30; ulines = wrap(h.get("under", ""), uf, uw)
     y = BOTTOM - 20 - lh * len(lines) - 60 * len(ulines) - 40
     d = ImageDraw.Draw(img)
     d.text((80, y - 78), h["stampel"], font=tt(36, 800), fill=(255, 255, 255))
@@ -205,11 +208,18 @@ def omslag_hook(bg, h, datum):
     while max(fr(sz, 600, True).getlength(l) for l in lines) > RIGHT - 90: sz -= 6
     hf = fr(sz, 600, True)
     cf = tt(46, 600)
-    clines = wrap(h.get("under", ""), cf, RIGHT - 80)
-    y = BOTTOM - 20 - sz * len(lines) - 60 * len(clines) - 26
+    cw = RIGHT - 80
+    clines = wrap(h.get("under", ""), cf, cw)
+    while len(clines) > 1 and len(clines[-1]) == 1 and cw > 560:   # inget ensamt ord sist
+        cw -= 30; clines = wrap(h.get("under", ""), cf, cw)
+    # Luft under rubriken (Toni 2026-12-16): serifens nedstaplar (p, y, j) får aldrig nudda omslagsraden.
+    asc, desc = hf.getmetrics()
+    lh = int(sz * 0.98)
+    gap = int(desc * 0.9) + 44
+    y = BOTTOM - 20 - lh * (len(lines) - 1) - asc - gap - 60 * len(clines)
     for l in lines:
-        d.text((76, y), l, font=hf, fill=CREAM); y += sz
-    y += 26
+        d.text((76, y), l, font=hf, fill=CREAM); y += lh
+    y += asc - lh + gap
     for l in clines:
         d.text((80, y), plain(l), font=cf, fill=(255, 255, 255)); y += 60
     return img
