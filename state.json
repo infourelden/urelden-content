@@ -1,5 +1,10 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2026-12-18/p1_tystnaden": "ahmet-yuksek-MB5r5TAOx50-unsplash.jpg",
+    "slides/2026-12-18/p2_quizslakten": "mika-baumeister-5M0YLKxlJk0-unsplash.jpg",
+    "slides/2026-12-18/p3_sparen": "yoan-ImssCKamuAM-unsplash.jpg",
+    "slides/2026-12-18/p5_grundaren": "sofie-d-BOaRqHOOpWM-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
