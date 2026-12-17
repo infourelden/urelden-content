@@ -171,9 +171,9 @@ datum,veckodag,tid,timme,design,visningar,likes,kommentarer,delningar,kalla,stil
 2026-12-14,mån,15:02,15,V3 glaskort,752,4,0,1,metricool 2026-12-17,,FORSKNING,Du kramar inga träd. Efter svampen kanske du gör det,25,,,,
 2026-12-14,mån,17:31,17,V3 glaskort,785,4,0,0,metricool 2026-12-17,,SVERIGE,Din släkt kan avgöra hur svampen påverkar just dig,24,,,,
 2026-12-14,mån,19:02,19,V3 glaskort,781,2,0,0,metricool 2026-12-17,,INIFRÅN,Dina veckor efter ceremonin kan väga tyngre än själva natten,24,,,,
-2026-12-15,tis,10:01,10,V3 glaskort,537,4,0,1,metricool 2026-12-17,,SVERIGE,"Du kan dömas för psilocybin, ändå testades det i Sverige",25,,,,
-2026-12-15,tis,12:02,12,V3 glaskort,416,5,0,0,metricool 2026-12-17,,HISTORIA,Du skulle aldrig tro att nunnor dansade av svamp,25,,,,
-2026-12-15,tis,15:04,15,V3 glaskort,389,3,0,0,metricool 2026-12-17,,HJÄRNAN,Din hjärna bleker dina bästa minnen. Svampen kan väcka dem,25,,,,
-2026-12-15,tis,17:31,17,V3 glaskort,331,3,0,0,metricool 2026-12-17,quiz,QUIZ,Skulle du klara fem frågor om Sveriges förbjudna svamp?,20,,,,
-2026-12-15,tis,19:04,19,V3 glaskort,489,2,0,0,metricool 2026-12-17,,INIFRÅN,"Ditt rum kan väcka ångest under resan, inte bara svampen",25,,,,
+2026-12-15,tis,10:01,10,V3 glaskort,537,4,0,1,metricool 2026-12-17,,SVERIGE,"Du kan dömas för psilocybin, ändå testades det i Sverige",25,16.7,0,0,6b2051d68fccce78a1461294
+2026-12-15,tis,12:02,12,V3 glaskort,416,5,0,0,metricool 2026-12-17,,HISTORIA,Du skulle aldrig tro att nunnor dansade av svamp,25,7.6,1,0,6b2051f9dbca0e4be5a60828
+2026-12-15,tis,15:04,15,V3 glaskort,389,3,0,0,metricool 2026-12-17,,HJÄRNAN,Din hjärna bleker dina bästa minnen. Svampen kan väcka dem,25,8.8,0,0,6b2051faafea48357977f30c
+2026-12-15,tis,17:31,17,V3 glaskort,331,3,0,0,metricool 2026-12-17,quiz,QUIZ,Skulle du klara fem frågor om Sveriges förbjudna svamp?,20,5.4,0,0,6b20521b1a0f0866e9cd154c
+2026-12-15,tis,19:04,19,V3 glaskort,489,2,0,0,metricool 2026-12-17,,INIFRÅN,"Ditt rum kan väcka ångest under resan, inte bara svampen",25,9.6,0,2,6b20521dbc0766b1e145e343
 2026-12-16,ons,10:01,10,V4 stilar,125,1,0,0,metricool 2026-12-17,,NYHET,Du som tror att svampen är på väg bort. Britterna har räknat,25,,,,

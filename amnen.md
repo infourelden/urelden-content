@@ -89,3 +89,7 @@
 - 5-HT2A som låset bakom resan: ketanserin blockerade psilocybin, haloperidol förstärkte (Vollenweider, NeuroReport 1998), upp till 72 procent av mottagarna upptagna (Madsen, Köpenhamn, Neuropsychopharmacology 2019)
 - Inifrån: måste man vara andlig, 4 285 svar, över två av tre ateister slutade kalla sig ateister (Griffiths m.fl., PLoS ONE 2019), ceremonin öppen för alla, fasen Förberedd
 - Toppslätskivlingen narkotikaklassad oktober 1997, Psilocybe cubensis 1 aug 1998, Giftinformationscentralen 21 till 96 frågor 1996 till 1998, unga män som köpte torkad svamp på nätet (Westberg & Karlson-Stiber, Läkartidningen 1999)
+- Hjärnan tystnar: bara minskat blodflöde i hjärnans nav under psilocybin, 30 frivilliga, minskningen i pannloben förutsade upplevelsens styrka (Carhart-Harris m.fl., PNAS 2012)
+- QUIZ svampens släkt: LSD, psilocybin och 2C-B tänder olika nätverk hos råttor (Gudmundsen m.fl., Syddansk universitet, Nature Communications 2026), svampar och djur närmaste släktingar (Baldauf & Palmer, PNAS 1993), Karolinska PSIPET bättre från dag två
+- Spåren efter en resa: entropi toppade efter en till två timmar, förutsade insikt och välmående, förändrade banor mellan pannloben och djupare delar efter en månad, 28 förstagångsresenärer (Lyons m.fl., Nature Communications 2026)
+- AA:s grundare Bill Wilson och LSD 29 augusti 1956 med Gerald Heard som guide, AA våldsamt emot (Pass It On 1984, Kurtz), landar i psilocybin mot alkoholberoende 9,7 mot 23,6 procent (Bogenschutz, JAMA Psychiatry 2022), LSD som annan substans

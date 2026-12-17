@@ -1,10 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-18/p1_tystnaden": "ahmet-yuksek-MB5r5TAOx50-unsplash.jpg",
-    "slides/2026-12-18/p2_quizslakten": "mika-baumeister-5M0YLKxlJk0-unsplash.jpg",
-    "slides/2026-12-18/p3_sparen": "yoan-ImssCKamuAM-unsplash.jpg",
-    "slides/2026-12-18/p5_grundaren": "sofie-d-BOaRqHOOpWM-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -68,7 +63,11 @@
     "jan-kopriva-kIODpfhdZz8-unsplash.jpg",
     "kayle-kaupanger-ZzH5ZpnEEBA-unsplash.jpg",
     "fidel-fernando-LIn8CZRVcJQ-unsplash.jpg",
-    "bruno-kelzer-75-aDN68ZJE-unsplash.jpg"
+    "bruno-kelzer-75-aDN68ZJE-unsplash.jpg",
+    "ahmet-yuksek-MB5r5TAOx50-unsplash.jpg",
+    "mika-baumeister-5M0YLKxlJk0-unsplash.jpg",
+    "yoan-ImssCKamuAM-unsplash.jpg",
+    "sofie-d-BOaRqHOOpWM-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -451,30 +450,50 @@
       "id": "p5_aret1997",
       "zernio": "6b22f563033fb93e498342b4",
       "tid": "19:00"
+    },
+    {
+      "datum": "2026-12-17",
+      "id": "p3_hjartat_v6",
+      "zernio": "6b22c177f7f2314370d48a00",
+      "tid": "17:30 (förbokad)"
+    },
+    {
+      "datum": "2026-12-18",
+      "id": "p1_tystnaden",
+      "zernio": "6b2445357ef25921d1198632",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-18",
+      "id": "p2_quizslakten",
+      "zernio": "6b244536f3f8f7cccc204352",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-18",
+      "id": "p3_sparen",
+      "zernio": "6b2445370dfba5e5f621cf0d",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-18",
+      "id": "p5_grundaren",
+      "zernio": "6b244539c4312dd8e83e9953",
+      "tid": "19:00"
     }
   ],
   "serier": {
     "NYHET": 10,
-    "FORSKNING": 5,
+    "FORSKNING": 6,
     "MYT": 7,
-    "HISTORIA": 11,
+    "HISTORIA": 12,
     "SVERIGE": 3,
-    "QUIZ": 3,
+    "QUIZ": 4,
     "INIFRÅN": 8,
-    "HJÄRNAN": 6,
+    "HJÄRNAN": 7,
     "UPPLEV": 1
   },
   "forbokat": {
-    "2026-12-17": [
-      {
-        "tid": "17:30",
-        "stil": "omslag",
-        "id": "p3_hjartat_v6",
-        "serie": "MYT #7",
-        "kalla": "2026-12-16/p3_hjartat, raderad två gånger av Toni (säker yta, sedan luften under rubriken), läggs om som dagens omslag",
-        "zernio": "6b22c177f7f2314370d48a00"
-      }
-    ],
     "2026-12-18": [
       {
         "tid": "17:30",
