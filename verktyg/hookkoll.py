@@ -1,3 +1,4 @@
+import os
 """Hookkontroll (beslut med Toni 2026-12-09): körs automatiskt av rendera.py innan något renderas.
 Stoppar en post vars första slide är en mall, en kopia, för lång eller saknar Du-öppning.
 Kan också köras fristående: python3 verktyg/hookkoll.py slides/<datum>/posts.json"""
@@ -211,6 +212,19 @@ def kolla(pj):
                 w2 = re.sub(r"[^\wåäöÅÄÖ-]", "", w)
                 if w2[:1].isupper() and w2 not in kanda and not w2.isdigit():
                     varn.append(f"{pid}: \"{w2}\" kan vara ett okänt namn, kontrollera")
+    # ROTATION (2026-12-17): stilen ska ligga på den tid rotation.py anger (varning, inte stopp,
+    # eftersom quiz, upplev och förbokade poster får flytta på planen)
+    try:
+        import rotation
+        datum = os.path.basename(os.path.dirname(os.path.abspath(pj)))
+        pl = rotation.plan(datum)
+        for p in posts:
+            st, t = p.get("stil"), p.get("tid")
+            if st in ("omslag", "fraga") and t and pl.get(t) != st:
+                rätt = [k for k, v in pl.items() if v == st]
+                varn.append(f"{p.get('id')}: stil {st} ligger {t}, rotationen säger {rätt[0] if rätt else '?'}. Okej bara om quiz, upplev eller en förbokad post tar den tiden.")
+    except Exception as e:
+        varn.append(f"rotationskollen kunde inte köras: {e}")
     return fel, varn
 
 

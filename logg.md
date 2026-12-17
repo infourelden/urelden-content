@@ -205,3 +205,7 @@
 - Veckodag: lördag 1,10 och söndag 1,07 bäst, måndag 0,92 och torsdag 0,95 svagast. Skillnaderna är runt 10 procent.
 - Postens kvalitet betyder mycket mer: de bästa posterna har index 2 till 4,4. 14 av 15 toppar (index 1,5+) kom under oktober och november med röda rutor. Glaskortet (V3) hade 38 poster och noll toppar, och lägst likes, kommentarer och delningar per 1000 visningar.
 - Strypta poster (TikTok visade dem knappt): fem samma dag 4 dec (frekvenshoppet) och tre till i december.
+
+## 2026-12-17 14:45: stilarna roterar mellan tiderna
+- Toni lät mig välja. Omslaget ligger inte längre alltid 17:30. verktyg/rotation.py ger varje dag en ny tid för omslag, fråga och arkiv eller siffra, så att varje stil hamnar på varje tid under fem dagar. Start 2026-12-18 (omslag 10:00, fråga 15:00, arkiv/siffra 19:00). Quiz och Upplev behåller sina tider. Hjärtat 17:30 idag är förbokad och ligger kvar.
+- Efter ett par veckor kan analys.py jämföra stilarna rättvist, eftersom de då har postats på alla tider.
