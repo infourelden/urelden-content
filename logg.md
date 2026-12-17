@@ -198,3 +198,10 @@
 ## 2026-12-17 08:15: arkivstämpeln
 - Säkerhetskollen av dagens poster visade att stämpeln "NARKOTIKA 1997" i 19:00-posten krockade med överstrykningen när rubriken blev tre rader. Rättat i stilar.py: arkivets stämpel ligger nu alltid uppe till vänster bredvid polaroiden. 19:00-posten har fått nya bilder (v2_). pycache tas inte längre med i repot.
 - Första signaler från V4 (16 dec, under ett dygn): spiralerna 462 visningar, 1 kommentar, 1 delning, 1 sparning, slutläst 12 %. Dagen efter (fråga) 390 visningar, 1 kommentar som svarade på frågan, 1 sparning, 1 följare. Lund (arkiv) 323 visningar, slutläst 4,5 %, svagast. Britterna i gamla designen samma dag: 176 visningar. Dagen innan (15 dec, V3c): 0 kommentarer på 5 poster. För tidigt att dra slutsatser.
+
+## 2026-12-17 14:30: analys där tid, dag, design och hook hålls isär (177 poster, okt 13 till dec 15)
+- Ny metod (verktyg/analys.py, data/poster.csv): varje post jämförs mot posterna samma period (index). Tidigare jämförde jag tider rakt av, vilket blandade ihop tid med period, så slutsatsen "17:30 är bäst" var för stark.
+- Tid på dagen betyder lite: lunch 1,04, kväll 19+ 1,03, 17 till 18 1,00, eftermiddag 1,00, morgon före 11 0,90 (svagast). Tre av de fyra största topparna låg mellan 13:30 och 14 (toppslätskivlingen 13:44), men det är för få för en slutsats.
+- Veckodag: lördag 1,10 och söndag 1,07 bäst, måndag 0,92 och torsdag 0,95 svagast. Skillnaderna är runt 10 procent.
+- Postens kvalitet betyder mycket mer: de bästa posterna har index 2 till 4,4. 14 av 15 toppar (index 1,5+) kom under oktober och november med röda rutor. Glaskortet (V3) hade 38 poster och noll toppar, och lägst likes, kommentarer och delningar per 1000 visningar.
+- Strypta poster (TikTok visade dem knappt): fem samma dag 4 dec (frekvenshoppet) och tre till i december.
