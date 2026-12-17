@@ -325,7 +325,11 @@ def arkiv_hook(bg, h):
     f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], RIGHT - 80, 3, 112, 80)
     y = draw_lines(img, wrap(h["rubrik"], f, RIGHT - 80), f, 80, 820, INK, int(f.size * 1.04))
     y = typed(img, h["rad"], h["dolt"], y + 50, 50, False)
-    stamp(img, h["stampeltext"], 520, min(BOTTOM - 70, y + 130), ang=-9, size=80)
+    # Stämpeln ligger alltid uppe till vänster bredvid polaroiden, så den aldrig krockar med rubrik
+    # eller överstrykning hur många rader de än blir (rättat 2026-12-17)
+    sz = 80
+    while tt(sz, 900, 90).getlength(h["stampeltext"]) > 400 and sz > 44: sz -= 4
+    stamp(img, h["stampeltext"], 290, TOP + 380, ang=-9, size=sz)
     return img
 
 
