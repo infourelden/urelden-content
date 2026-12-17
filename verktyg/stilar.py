@@ -397,7 +397,11 @@ def bubble(img, text, y, right, f, maxw=700):
     return y + bh + 22
 
 
-def chat_bg(bg):
+def chat_bg(bg, skarp=False):
+    # Första sliden (skarp): fotot ska synas och stoppa tummen, bara lätt mörkat (Toni 2026-12-17)
+    if skarp:
+        img = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(2))).enhance(0.62).convert("RGBA")
+        return grad(img, 0, 700, 140, 0)
     return ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(28))).enhance(0.45).convert("RGBA")
 
 
@@ -420,7 +424,7 @@ def dots(img, y):
 
 
 def fraga_hook(bg, h):
-    img = chat_bg(bg)
+    img = chat_bg(bg, skarp=True)
     chat_head(img, h.get("etikett", "Du frågar, vi svarar"))
     f = tt(62, 650)
     y = bubble(img, h["fraga"], TOP + 300, False, f) + 30
@@ -440,11 +444,23 @@ def fraga_slide(bg, h, text, nr, tot, sista):
         if tot_h < BOTTOM - TOP - 420 or f.size <= 46: break
         f = tt(f.size - 2, 650)
     y = TOP + 300
-    for i, p in enumerate(paras):
-        fraga = sista and i == len(paras) - 1           # slutfrågan till tittaren i grå bubbla
-        y = bubble(img, p, y, not fraga, f)
-    if not sista: dots(img, y)
-    else: ImageDraw.Draw(img).text((80, y + 10), "Svara i kommentarerna", font=tt(40, 600), fill=(210, 210, 210))
+    # Logiken i chatten (Toni 2026-12-17): grått = den som frågar, orange = Ur Elden. Prickarna betyder att
+    # Ur Elden skriver mer, så sista sliden är Ur Eldens egen fråga i orange, och sedan tittarens tur:
+    # ett tomt svarsfält med markör som pekar mot kommentarerna.
+    for p in paras:
+        y = bubble(img, p, y, True, f)
+    if not sista:
+        dots(img, y)
+    else:
+        y += 40
+        fx0, fx1 = 80, RIGHT
+        aa_rrect(img, (fx0, y, fx1, y + 116), 58, fill=(255, 255, 255, 235))
+        d = ImageDraw.Draw(img)
+        pf = tt(44, 500)
+        d.text((fx0 + 44, y + 32), "Skriv ditt svar i kommentarerna", font=pf, fill=(120, 120, 124))
+        aa_rrect(img, (fx0 + 30, y + 30, fx0 + 36, y + 86), 3, fill=EMBER + (255,))
+        d = ImageDraw.Draw(img)
+        d.text((fx0 + 10, y + 136), "Din tur", font=tt(36, 700), fill=(220, 220, 220))
     return img
 
 

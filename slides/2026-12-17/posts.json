@@ -52,15 +52,14 @@
   },
   {
     "id": "p3_ateisterna",
-    "tid": "15:00",
+    "tid": "20:30",
     "stil": "fraga",
     "hook": {
       "stampel": "INIFRÅN #8",
-      "rubrik": "Måste man vara andlig för att *svampen* ska ge något?",
-      "fraga": "Måste man vara andlig för att *svampen* ska ge något?",
+      "rubrik": "Funkar *svampen* om du inte tror på något?",
+      "fraga": "Funkar *svampen* om du inte tror på något?",
       "svar": [
-        "Johns Hopkins frågade över 4 000 människor",
-        "Det som hände med ateisterna förvånade"
+        "Johns Hopkins frågade över 4 000 människor"
       ],
       "under": ""
     },
@@ -69,7 +68,7 @@
       "varfor": "En fråga många skeptiker bär på, och ateisterna lovar en twist utan att säga vad som hände med dem"
     },
     "slides": [
-      "Måste man vara andlig för att *svampen* ska ge något? Johns Hopkins frågade över 4 000 människor. Det som hände med ateisterna förvånade",
+      "Funkar svampen om du inte tror på något? Johns Hopkins frågade över 4 000 människor",
       "Alla hade haft en upplevelse de beskrev som ett möte med något större\nDe flesta efter *psykedelika,* några helt utan",
       "Bland dem som kallade sig *ateister* före upplevelsen slutade över två av tre att göra det efteråt",
       "Efter psykedelika valde över hälften inte ordet Gud\nDe kallade det *den yttersta verkligheten*",

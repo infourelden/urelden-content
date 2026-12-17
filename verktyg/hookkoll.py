@@ -151,9 +151,10 @@ def kolla(pj):
                 if ord_(h.get("dolt", "")) > 4: fel.append(f"{pid}: det dolda i arkivet är för långt (max 4 ord)")
             if stil == "fraga":
                 if not h.get("fraga") or not h.get("svar"): fel.append(f"{pid}: stil fraga kräver \"fraga\" och \"svar\"")
-                if ord_(h.get("fraga", "")) > 10: fel.append(f"{pid}: frågan har {ord_(h.get('fraga',''))} ord (max 10)")
-                if len(h.get("svar", [])) > 2 or any(ord_(x) > 10 for x in h.get("svar", [])):
-                    fel.append(f"{pid}: högst två svarsbubblor om högst 10 ord på första sliden")
+                # skärpt 2026-12-17 efter ateisterna (25 ord på första sliden gick inte att läsa i farten)
+                if ord_(h.get("fraga", "")) > 8: fel.append(f"{pid}: frågan har {ord_(h.get('fraga',''))} ord (max 8)")
+                if len(h.get("svar", [])) != 1 or any(ord_(x) > 8 for x in h.get("svar", [])):
+                    fel.append(f"{pid}: exakt en svarsbubbla på högst 8 ord på första sliden, resten kommer på slide 2")
         else:
             if not re.match(r"^((du|din|ditt|dina)\b|(har|vet|skulle|kan|vill|känner|minns|tror) du\b)", rub, re.I):
                 fel.append(f"{pid}: rubriken börjar inte med Du/Din eller en du-fråga: \"{rub}\"")

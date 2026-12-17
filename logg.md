@@ -209,3 +209,8 @@
 ## 2026-12-17 14:45: stilarna roterar mellan tiderna
 - Toni lät mig välja. Omslaget ligger inte längre alltid 17:30. verktyg/rotation.py ger varje dag en ny tid för omslag, fråga och arkiv eller siffra, så att varje stil hamnar på varje tid under fem dagar. Start 2026-12-18 (omslag 10:00, fråga 15:00, arkiv/siffra 19:00). Quiz och Upplev behåller sina tider. Hjärtat 17:30 idag är förbokad och ligger kvar.
 - Efter ett par veckor kan analys.py jämföra stilarna rättvist, eftersom de då har postats på alla tider.
+
+## 2026-12-17 19:15: frågestilen, logiken i chatten
+- Toni: prickarna på näst sista sliden lovar att Ur Elden skriver mer, men sista sliden visade frågan i grått, alltså den andra partens färg. Rättat: grått bara för den som frågar på första sliden, orange för allt Ur Elden säger, och sista sliden är Ur Eldens fråga i orange följd av ett tomt svarsfält "Skriv ditt svar i kommentarerna" och "Din tur".
+- Skärpt samtidigt: frågan högst 8 ord och exakt en svarsbubbla på första sliden, fotot skarpt bakom första sliden.
+- Ateisterna (raderad av Toni) läggs om 20:30 med ny hook "Funkar svampen om du inte tror på något?".
