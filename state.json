@@ -450,7 +450,7 @@
   ],
   "serier": {
     "NYHET": 10,
-    "FORSKNING": 4,
+    "FORSKNING": 5,
     "MYT": 7,
     "HISTORIA": 11,
     "SVERIGE": 3,
@@ -468,6 +468,15 @@
         "serie": "MYT #7",
         "kalla": "2026-12-16/p3_hjartat, raderad två gånger av Toni (säker yta, sedan luften under rubriken), läggs om som dagens omslag",
         "zernio": "6b22c177f7f2314370d48a00"
+      }
+    ],
+    "2026-12-18": [
+      {
+        "tid": "17:30",
+        "stil": "bild",
+        "id": "p5_tre_faser_v4",
+        "serie": "FORSKNING #5",
+        "kalla": "2026-12-04/p5_tre_faser i ny design, omskriven utan 'utbildad personal' och narkosjämförelse (Toni 2026-12-17)"
       }
     ]
   }

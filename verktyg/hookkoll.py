@@ -174,6 +174,14 @@ def kolla(pj):
         # BROMSORD (2026-12-14): ord som gav floppar på cirka 150 visningar
         for w in ["dos", "doser", "dosen", "droger", "drog", "drogen", "dålig tripp", "bad trip", "recept"]:
             if re.search(r"(?<![\wåäö])" + w + r"(?![\wåäö])", hel): fel.append(f"{pid}: hooken innehåller bromsordet \"{w}\"")
+        # UTBILDNING (Toni 2026-12-17, efter att en gammal post sa "ska ges av utbildad personal, som en narkosläkare"):
+        # Ur Eldens guider är inte formellt utbildade, de har erfarenhet. Posterna får aldrig påstå eller antyda att
+        # psilocybin ska ges av utbildad eller legitimerad personal, och aldrig jämföra med narkos eller vård.
+        allt = (" ".join(p.get("slides", [])) + " " + p.get("caption", "")).lower()
+        for w in ["utbildad", "utbildade", "narkosläkare", "narkos", "certifierad", "certifierade", "legitimerad",
+                  "legitimerade", "vårdpersonal", "professionell vägledning"]:
+            if re.search(r"(?<![\wåäö])" + w + r"(?![\wåäö])", allt):
+                fel.append(f"{pid}: innehåller \"{w}\". Påstå aldrig att ämnet ska ges av utbildad personal eller jämför med vård, skriv om utan det")
         # LÄNGD OCH SLUTFRÅGA (2026-12-14): vanliga poster 5 till 6 slides, sista sliden en fråga
         fmt = p.get("format")
         if fmt == "quiz":

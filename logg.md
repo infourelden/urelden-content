@@ -214,3 +214,7 @@
 - Toni: prickarna på näst sista sliden lovar att Ur Elden skriver mer, men sista sliden visade frågan i grått, alltså den andra partens färg. Rättat: grått bara för den som frågar på första sliden, orange för allt Ur Elden säger, och sista sliden är Ur Eldens fråga i orange följd av ett tomt svarsfält "Skriv ditt svar i kommentarerna" och "Din tur".
 - Skärpt samtidigt: frågan högst 8 ord och exakt en svarsbubbla på första sliden, fotot skarpt bakom första sliden.
 - Ateisterna (raderad av Toni) läggs om 20:30 med ny hook "Funkar svampen om du inte tror på något?".
+
+## 2026-12-17 19:30: tre faser i ny design, utan utbildningspåstående
+- Toni pekade på 4 dec-posten "Förberedd Prövad Förvandlad", där en slide sa att ämnet ska ges av utbildad personal som när en narkosläkare söver dig. Ur Eldens guider är inte formellt utbildade. Posten är omskriven i stil bild utan det påståendet (källan läst igen: Johns Hopkins pressmeddelande 26 sep 2018) och förbokad 18 dec 17:30, som är en bild-tid i rotationen.
+- Orsaken åtgärdad: hookkoll.py stoppar nu "utbildad", "narkos", "legitimerad", "certifierad", "vårdpersonal" och "professionell vägledning" i slides och caption, och PIPELINE har regeln. Sökning i alla posts.json sedan 3 dec: bara den här posten påstod det. New Mexico-posten 3 dec beskriver delstatens lag (legitimerad vårdpersonal), inget påstående om Ur Elden.
