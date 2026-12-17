@@ -402,7 +402,7 @@ def chat_bg(bg):
 
 
 def chat_head(img, sub):
-    cx = 500
+    cx = W // 2   # mitten av bilden (rättat 2026-12-17, låg 40 px till vänster)
     aa_rrect(img, (cx - 46, TOP + 20, cx + 46, TOP + 112), 46, fill=CREAM + (255,))
     fl = FL_DARK.crop(FL_DARK.getbbox()); fl = fl.resize((int(46 * fl.width / fl.height), 46))
     img.alpha_composite(fl, (int(cx - fl.width / 2), TOP + 42))
