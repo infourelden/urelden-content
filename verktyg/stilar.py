@@ -252,7 +252,6 @@ def paper_bg():
     ImageDraw.Draw(v).ellipse([-300, -200, W + 300, H + 200], fill=255)
     v = v.filter(ImageFilter.GaussianBlur(260))
     p = Image.composite(p, Image.blend(p, Image.new("RGB", (W, H), (150, 120, 80)), 0.55), v)
-    ImageDraw.Draw(p).line([(0, H * 0.52), (W, H * 0.52 + 6)], fill=(210, 196, 166), width=3)
     return p.convert("RGBA")
 
 
