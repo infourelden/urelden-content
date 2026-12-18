@@ -20,6 +20,8 @@ STILAR = ("bild", "omslag", "arkiv", "siffra", "fraga")
 # till y 265, bildräknaren "1/6" ligger uppe till höger (x>940, y 300-355) och ikonerna till höger (x>950, y>1230).
 # Allt viktigt ska ligga inom x 80-920 och y 290-1470. Egna sidnummer visas inte, TikTok visar redan 1/6.
 TOP, BOTTOM, RIGHT = 290, 1470, 920
+# Loggan ska ligga i linje med TikToks bildräknare "1/6" uppe till höger (Toni 2026-12-18), mitten cirka y 345
+LOGO_Y = TOP + 39
 
 
 def tt(size, w=700, wdth=100):
@@ -162,7 +164,7 @@ def bild_hook(bg, h):
     d = ImageDraw.Draw(img); y += 30
     for l in ulines:
         d.text((80, y), plain(l), font=uf, fill=(255, 255, 255)); y += 60
-    logo(d, img, 80, TOP, 34, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, LOGO_Y, 34, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -178,7 +180,7 @@ def bild_slide(bg, text, nr, tot):
             y += lh
         y += int(f.size * 0.66)
     d = ImageDraw.Draw(img)
-    logo(d, img, 80, TOP, 30, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, LOGO_Y, 30, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -392,7 +394,7 @@ def siffra_hook(bg, h):
     uf = tt(46, 500)
     for l in wrap(h.get("under", ""), uf, RIGHT - 80):
         d.text((80, y), plain(l), font=uf, fill=(170, 160, 148)); y += 60
-    logo(d, img, 80, TOP, 34, CREAM, FL_CREAM)
+    logo(d, img, 80, LOGO_Y, 34, CREAM, FL_CREAM)
     return img
 
 
@@ -405,7 +407,7 @@ def siffra_slide(bg, text, nr, tot):
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("text", EMBER)) + int(f.size * 0.65)
     d = ImageDraw.Draw(img)
-    logo(d, img, 80, TOP, 30, CREAM, FL_CREAM)
+    logo(d, img, 80, LOGO_Y, 30, CREAM, FL_CREAM)
     return img
 
 

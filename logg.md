@@ -233,3 +233,4 @@
 - 2026-12-18 13:30: Toni vill inte ha arkivkort eller gem. Utan psykedelisk svampbild visas ingen ram alls. Toni lägger in bilder, eller skickar dem i chatten så lägger Claude in dem i bakgrunder/psykedeliska/.
 - 2026-12-18 15:20: frågestilens svarsfält flyttat längst ner som en riktig chattruta med skicka-knapp (Toni).
 - 2026-12-18 15:20: vikningsstrecket mitt på arkivpapperet borttaget, det såg ut som ett streck genom rubriken (Toni).
+- 2026-12-18 15:25: loggan uppe till vänster flyttad ner 39 px så att den ligger i linje med TikToks bildräknare 1/6 (Toni).
