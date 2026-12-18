@@ -128,6 +128,31 @@ def kolla(pj):
         for k in ("omslag", "siffra", "arkiv", "fraga"):
             if c[k] > 1: fel.append(f"{c[k]} poster i stil {k} samma dag (max 1)")
         if len(st) >= 4 and len(c) < 3: fel.append("färre än tre olika stilar idag, variera")
+    # DUBBLETTER (Toni 2026-12-18): en omlagd post med samma bakgrund, titel och captionstart som en tidigare
+    # post fick 32 visningar på tre timmar. TikTok straffar sådant som liknar något kontot redan publicerat.
+    try:
+        import glob
+        egen = os.path.abspath(pj)
+        tidigare = []
+        rot = os.path.dirname(egen)
+        while os.path.basename(rot) != "slides" and rot != "/": rot = os.path.dirname(rot)
+        for f in glob.glob(os.path.join(rot, "*", "posts.json")) + glob.glob(os.path.join(rot, "*", "*", "post.json")):
+            if os.path.abspath(f) == egen: continue
+            try: tidigare += json.load(open(f))
+            except Exception: pass
+        def start(c):
+            delar = [x.strip() for x in (c or "").split("\n\n") if x.strip()]
+            return (delar[1] if len(delar) > 1 else (delar[0] if delar else ""))[:120].lower()
+        for p in posts:
+            for q in tidigare:
+                if p.get("title") and p.get("title") == q.get("title"):
+                    fel.append(f"{p.get('id')}: samma titel som en tidigare post ({q.get('id')}). TikTok straffar dubbletter, skriv en ny titel")
+                if p.get("bakgrund") and p.get("bakgrund") == q.get("bakgrund"):
+                    fel.append(f"{p.get('id')}: samma bakgrundsbild som en tidigare post ({q.get('id')}), välj en ny bild")
+                if start(p.get("caption")) and start(p.get("caption")) == start(q.get("caption")):
+                    fel.append(f"{p.get('id')}: captionen börjar likadant som en tidigare post ({q.get('id')}), skriv om den")
+    except Exception as e:
+        varn.append(f"dubblettkollen kunde inte köras: {e}")
     for p in posts:
         h = p.get("hook"); pid = p.get("id", "?")
         if not h:

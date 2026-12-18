@@ -234,3 +234,6 @@
 - 2026-12-18 15:20: frågestilens svarsfält flyttat längst ner som en riktig chattruta med skicka-knapp (Toni).
 - 2026-12-18 15:20: vikningsstrecket mitt på arkivpapperet borttaget, det såg ut som ett streck genom rubriken (Toni).
 - 2026-12-18 15:25: loggan uppe till vänster flyttad ner 39 px så att den ligger i linje med TikToks bildräknare 1/6 (Toni).
+
+## 2026-12-18 23:35: tre faser ströps
+- Omlagda tre faser (17:30) fick 32 visningar på tre timmar, dagens andra poster 215 till 439. Trolig orsak: samma bakgrundsbild, samma titel och samma första mening i captionen som posten från 4 dec, så TikTok såg den som en dubblett. Mitt fel. Toni raderar den. Dubblettspärr inlagd i hookkoll.py och regel i PIPELINE.
