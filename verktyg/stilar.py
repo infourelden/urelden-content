@@ -291,42 +291,21 @@ PSYK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 def inramad_bild(h):
     """Bilden i polaroiden. Toni 2026-12-17: när en svamp ramas in ska det vara en psykedelisk svamp.
     Därför visas bara bilder ur bakgrunder/psykedeliska/ (fältet "polaroidbild" i hook). Finns ingen,
-    blir det ett arkivkort utan foto, så att polaroiden aldrig visar en annan sorts svamp."""
+    visas ingen ram alls, så att polaroiden aldrig visar en annan sorts svamp."""
     namn = h.get("polaroidbild")
     if namn and os.path.exists(os.path.join(PSYK, namn)):
         return ImageOps.fit(Image.open(os.path.join(PSYK, namn)).convert("RGB"), (W, H), Image.LANCZOS)
     return None
 
 
-def arkivkort(img, h, x, y, w, ang):
-    """Ett linjerat arkivkort med gem, används i stället för polaroid när ingen psykedelisk svampbild finns."""
-    kh = int(w * 0.72)
-    k = Image.new("RGBA", (w, kh), (250, 246, 232, 255))
-    d = ImageDraw.Draw(k)
-    d.rectangle([0, 0, w - 1, 56], fill=(236, 214, 196, 255))
-    d.line([(0, 56), (w, 56)], fill=(200, 90, 80, 255), width=3)
-    for yy in range(100, kh - 10, 40):
-        d.line([(16, yy), (w - 16, yy)], fill=(170, 190, 215, 255), width=2)
-    mf = mono(30)
-    d.text((18, 12), "ARKIVKORT", font=mf, fill=SEPIA)
-    d.text((18, 72), f"{h['plats'].upper()}, {h['ar']}", font=mono(28), fill=(40, 32, 24))
-    d.text((18, 112), (h.get("stampeltext") or "").upper()[:22], font=mono(28), fill=(40, 32, 24))
-    sh = Image.new("RGBA", (w + 60, kh + 60), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rectangle([30, 36, w + 30, kh + 36], fill=(0, 0, 0, 80))
-    sh = sh.filter(ImageFilter.GaussianBlur(12))
-    sh.alpha_composite(k, (30, 30))
-    dg = ImageDraw.Draw(sh)                                     # gem
-    dg.rounded_rectangle([w - 40, 8, w - 4, 110], radius=18, outline=(150, 150, 155, 255), width=6)
-    dg.rounded_rectangle([w - 32, 22, w - 12, 90], radius=10, outline=(150, 150, 155, 255), width=5)
-    img.alpha_composite(sh.rotate(ang, expand=True, resample=Image.BICUBIC), (x, y))
-
-
 def ram(img, h, x, y, w, ang):
+    """Polaroid bara med en psykedelisk svampbild. Finns ingen visas ingenting alls
+    (Toni 2026-12-18: inget arkivkort, inget gem, ingen slumpad svamp)."""
     pb = inramad_bild(h)
     if pb is not None:
         polaroid(img, pb, x, y, w, ang)
-    else:
-        arkivkort(img, h, x - 10, y + 40, w + 40, ang)
+        return True
+    return False
 
 
 def arkiv_header(d, h, size=42, y=TOP + 20):
@@ -390,8 +369,10 @@ def arkiv_slide(bg, h, text, nr, tot, reveal=False):
         y = draw_lines(img, b, f, 80, y, INK, lh, ("marker", (255, 214, 92))) + int(f.size * 0.55)
     if reveal:
         py = min(max(y + 20, 1000), BOTTOM - 420)
-        ram(img, h, 540, py, 300, 5)
-        stamp(img, "ÖPPNAT", 300, py + 220, ang=-7, size=72)
+        if ram(img, h, 540, py, 300, 5):
+            stamp(img, "ÖPPNAT", 300, py + 220, ang=-7, size=72)
+        else:
+            stamp(img, "ÖPPNAT", 420, py + 160, ang=-7, size=80)
     return img
 
 

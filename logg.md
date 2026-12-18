@@ -230,3 +230,4 @@
 
 ## 2026-12-18 13:30: inramad svamp ska vara psykedelisk
 - NorseWessel kommenterade på 1997-posten att polaroiden inte visar en toppslätskivling, och Toni vill att inramade svampar är psykedeliska. stilar.py visar nu bara bilder ur bakgrunder/psykedeliska/ i polaroiden, annars ett arkivkort utan foto. Mappen är tom: molnmiljön når inte bildsajter, så Toni behöver antingen tillåta images.unsplash.com och unsplash.com eller lägga in bilder.
+- 2026-12-18 13:30: Toni vill inte ha arkivkort eller gem. Utan psykedelisk svampbild visas ingen ram alls. Toni lägger in bilder, eller skickar dem i chatten så lägger Claude in dem i bakgrunder/psykedeliska/.
