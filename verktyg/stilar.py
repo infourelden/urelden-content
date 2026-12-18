@@ -477,15 +477,22 @@ def fraga_slide(bg, h, text, nr, tot, sista):
     if not sista:
         dots(img, y)
     else:
-        y += 40
+        # Svarsfältet ligger längst ner som en riktig chattruta (Toni 2026-12-18), inom säker yta
         fx0, fx1 = 80, RIGHT
-        aa_rrect(img, (fx0, y, fx1, y + 116), 58, fill=(255, 255, 255, 235))
+        fy = BOTTOM - 124
         d = ImageDraw.Draw(img)
-        pf = tt(44, 500)
-        d.text((fx0 + 44, y + 32), "Skriv ditt svar i kommentarerna", font=pf, fill=(120, 120, 124))
-        aa_rrect(img, (fx0 + 30, y + 30, fx0 + 36, y + 86), 3, fill=EMBER + (255,))
+        d.text((fx0 + 10, fy - 62), "Din tur", font=tt(38, 700), fill=(225, 225, 225))
+        aa_rrect(img, (fx0, fy, fx1, fy + 116), 58, fill=(255, 255, 255, 238))
         d = ImageDraw.Draw(img)
-        d.text((fx0 + 10, y + 136), "Din tur", font=tt(36, 700), fill=(220, 220, 220))
+        d.text((fx0 + 46, fy + 34), "Skriv ditt svar i kommentarerna", font=tt(42, 500), fill=(120, 120, 124))
+        aa_rrect(img, (fx0 + 30, fy + 30, fx0 + 36, fy + 86), 3, fill=EMBER + (255,))
+        # skicka-knapp
+        bx = fx1 - 18 - 80
+        aa_rrect(img, (bx, fy + 18, bx + 80, fy + 98), 40, fill=EMBER + (255,))
+        d = ImageDraw.Draw(img)
+        cx, cy = bx + 40, fy + 58
+        d.line([(cx, cy + 20), (cx, cy - 20)], fill=(255, 255, 255), width=8)
+        d.line([(cx - 17, cy - 3), (cx, cy - 20), (cx + 17, cy - 3)], fill=(255, 255, 255), width=8, joint="curve")
     return img
 
 
