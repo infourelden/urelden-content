@@ -129,3 +129,6 @@ Två format som får tittaren att göra något, inte bara läsa. Renderaren skö
 
 ## Planerat: panoramakarusell (beslut med Toni 2026-12-06)
 Ett enda brett foto delas över alla slides så att bilden fortsätter sömlöst när man swipear. Startas först när de nuvarande bakgrunderna är slut och Toni har lagt in nya, breda bilder. Används då på poster med 4 till 5 slides när fotot passar. Mockup och kod finns i `verktyg/framtida/panorama_och_penna_mockup.py`. Bygg inte in det i den dagliga körningen förrän Toni har lagt in de nya bilderna.
+
+## MISSAD KÖRNING
+Innan morgondagens poster görs: om slides/<dagens datum> saknas (förra körningen stoppades, till exempel av användningsgränsen), gör först poster för dagens tider som ännu inte passerat, minst 30 minuter fram i tiden, och skriv det i logg.md. Nämn det i sammanfattningen till Toni.

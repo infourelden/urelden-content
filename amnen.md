@@ -93,3 +93,5 @@
 - QUIZ svampens släkt: LSD, psilocybin och 2C-B tänder olika nätverk hos råttor (Gudmundsen m.fl., Syddansk universitet, Nature Communications 2026), svampar och djur närmaste släktingar (Baldauf & Palmer, PNAS 1993), Karolinska PSIPET bättre från dag två
 - Spåren efter en resa: entropi toppade efter en till två timmar, förutsade insikt och välmående, förändrade banor mellan pannloben och djupare delar efter en månad, 28 förstagångsresenärer (Lyons m.fl., Nature Communications 2026)
 - AA:s grundare Bill Wilson och LSD 29 augusti 1956 med Gerald Heard som guide, AA våldsamt emot (Pass It On 1984, Kurtz), landar i psilocybin mot alkoholberoende 9,7 mot 23,6 procent (Bogenschutz, JAMA Psychiatry 2022), LSD som annan substans
+- 2026-12-19 Shao & Kwan, Neuron 2021: en dos psilocybin, ~10 % fler och större dendritiska taggar hos möss, kvar efter en månad (HJÄRNAN #8)
+- 2026-12-19 Isbell m.fl., Psychopharmacologia 1961: tolerans och korstolerans LSD/psilocybin vid dagliga doser (INIFRÅN #9)

@@ -237,3 +237,8 @@
 
 ## 2026-12-18 23:35: tre faser ströps
 - Omlagda tre faser (17:30) fick 32 visningar på tre timmar, dagens andra poster 215 till 439. Trolig orsak: samma bakgrundsbild, samma titel och samma första mening i captionen som posten från 4 dec, så TikTok såg den som en dubblett. Mitt fel. Toni raderar den. Dubblettspärr inlagd i hookkoll.py och regel i PIPELINE.
+
+## 2026-12-19
+- Nattkörningen 18 dec (20:13Z) misslyckades: användningsgränsen nåddes, så inga poster skapades för 19 dec. Upptäcktes först när Toni frågade 16:29.
+- Två poster gjordes manuellt: 19:00 bild "Kopplingarna som växte" (Shao/Kwan 2021), 20:30 fraga "Svampen som stänger av sig själv" (Isbell 1961). Fraga flyttad från 17:30 eftersom tiden passerat.
+- Ny regel i PIPELINE: varje körning kollar först om dagens mapp saknas och fyller i så fall de tider som ännu inte passerat innan morgondagen görs.
