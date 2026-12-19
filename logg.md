@@ -244,3 +244,4 @@
 - Ny regel i PIPELINE: varje körning kollar först om dagens mapp saknas och fyller i så fall de tider som ännu inte passerat innan morgondagen görs.
 - Toni bad om en post direkt: 16:40 siffra "8 av 10 fick färre migrändagar efter psilocybin" (Schindler 2021).
 - Fel upptäckt och åtgärdat: rendera.py byggde om alla poster i posts.json, så de två redan schemalagda fick nya bakgrunder lokalt. Återställt innan push. rendera.py hoppar nu över poster som redan har reserverad bakgrund och 01.jpg.
+- 16:40 migränposten FAILADE i Zernio: "TikTok is currently rejecting public photo posts (a TikTok-side issue we have reported)". Ett nytt försök misslyckades också. Ny koll var 30:e minut via send_later (trig_01Xf9XU3QaMSuW57unZ1i9Su). Synligheten ändras inte.
