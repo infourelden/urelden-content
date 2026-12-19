@@ -1,5 +1,31 @@
 [
   {
+    "id": "p3_migranen",
+    "tid": "16:45",
+    "stil": "siffra",
+    "hook": {
+      "stampel": "FORSKNING #7",
+      "siffra": "8 av 10",
+      "rubrik": "fick färre migrändagar efter *psilocybin*",
+      "under": "Bara en enda gång. Och effekten hängde inte på själva upplevelsen"
+    },
+    "hookbetyg": {
+      "stopp": 8,
+      "varfor": "Migrän känner nästan alla någon som har, och att effekten inte hängde på upplevelsen väcker frågan hur"
+    },
+    "slides": [
+      "8 av 10 fick färre migrändagar efter psilocybin. Bara en enda gång. Och effekten hängde inte på själva upplevelsen",
+      "Forskare vid Yale gav tio personer med migrän en *låg dos* psilocybin, och vid ett annat tillfälle placebo\nVarken de eller forskarna visste vilken kapsel som var vilken",
+      "Under två veckor efter psilocybin minskade migränen med *1,65 dagar i veckan*\nEfter placebo var minskningen 0,15 dagar",
+      "8 av 10 fick minst *en fjärdedel* färre migrändagar efter psilocybin\nEfter placebo var det 2 av 10",
+      "Det oväntade: hur mycket migränen minskade hade *inget samband* med hur stark upplevelsen var\nNågot annat än själva resan verkar ha gjort jobbet",
+      "Studien är liten och behöver göras om i större skala\nHar du eller någon nära dig migrän, och *vad har hjälpt?*"
+    ],
+    "title": "⚡ Färre migrändagar",
+    "caption": "⚡ Färre migrändagar\n\nStudien publicerades i Neurotherapeutics 2021 av Emmanuelle Schindler och kollegor vid Yale. Den var dubbelblind och placebokontrollerad: personer med migrän fick en kapsel med placebo och en med en låg dos psilocybin, med två veckors mellanrum, utan att varken de eller forskarna visste vilken som var vilken. Tio personer, sju kvinnor och tre män, kom med i den slutliga analysen. Under de två veckorna efter psilocybin minskade antalet migrändagar med i snitt 1,65 dagar i veckan jämfört med innan, mot 0,15 dagar efter placebo. Åtta av tio fick minst en fjärdedel färre migrändagar efter psilocybin, mot två av tio efter placebo. Det mest intressanta är att minskningen inte hängde ihop med hur stark den akuta upplevelsen var, vilket enligt forskarna pekar på att effekten mot migrän är skild från förändringarna i sinnen och upplevelse. Ingen fick allvarliga eller oväntade biverkningar. Studien är liten och utforskande, så den säger inget säkert ännu och är ingen guide för egen behandling, men den öppnar en ny fråga om hur ämnet verkar i kroppen.\n\nSkriv i kommentarerna om du eller någon nära dig har migrän.\n\nKälla: Schindler, Sewell, Gottschalk m.fl. & D'Souza, \"Exploratory Controlled Study of the Migraine-Suppressing Effects of Psilocybin\", Neurotherapeutics 18:534 (2021)\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #välmående #migrän",
+    "bakgrund": "fabrizio-conti-H3SkBbk_S5o-unsplash.jpg"
+  },
+  {
     "id": "p4_kopplingarna",
     "tid": "19:00",
     "stil": "bild",

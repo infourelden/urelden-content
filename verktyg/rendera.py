@@ -16,7 +16,13 @@ for _v in _varn: print("VARNING", _v)
 if _fel and "--tvinga" not in sys.argv:
     for _f in _fel: print("FEL", _f)
     sys.exit("HOOKKONTROLLEN STOPPADE RENDERINGEN. Skriv om hooksen och kör igen.")
-posts = json.load(open(pj)); state = json.load(open("state.json"))
+alla = json.load(open(pj)); state = json.load(open("state.json"))
+# Redan renderade poster (reserverad bakgrund och 01.jpg finns) rörs inte, de kan redan ligga schemalagda
+# i Zernio med de bilderna (2026-12-19: en extrapost byggde om två schemalagda poster med nya bakgrunder).
+# Vill du rendera om en post: ta bort dess mapp först.
+klara = {p["id"] for p in alla if f"{d}/{p['id']}" in state["reserverade"] and os.path.exists(f"{d}/{p['id']}/01.jpg")}
+for _id in sorted(klara): print("HOPPAR ÖVER (redan renderad):", _id)
+posts = [p for p in alla if p["id"] not in klara]
 taken = set(state["anvanda"]) | set(state["reserverade"].values())
 finns = set(os.listdir("bakgrunder"))
 # Bakgrunderna används i en kurerad ordning (bakgrundsordning.json): färgkapitel om 9 poster
@@ -49,6 +55,6 @@ for p, bgf in zip(posts, pool[:len(posts)]):
             im = slide(bg, t, i, len(p["slides"]), i == 1, "corner")
         im.save(f"{out}/{i:02d}.jpg", quality=97, subsampling=0)
     p["bakgrund"] = bgf; state["reserverade"][f"{d}/{p['id']}"] = bgf
-json.dump(posts, open(pj, "w"), indent=2, ensure_ascii=False)
+json.dump(alla, open(pj, "w"), indent=2, ensure_ascii=False)
 json.dump(state, open("state.json", "w"), indent=2, ensure_ascii=False)
 print(f"Klart. Bakgrunder kvar efter detta: {len(pool) - len(posts)}")
