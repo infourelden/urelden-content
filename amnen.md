@@ -96,3 +96,8 @@
 - 2026-12-19 Shao & Kwan, Neuron 2021: en dos psilocybin, ~10 % fler och större dendritiska taggar hos möss, kvar efter en månad (HJÄRNAN #8)
 - 2026-12-19 Isbell m.fl., Psychopharmacologia 1961: tolerans och korstolerans LSD/psilocybin vid dagliga doser (INIFRÅN #9)
 - 2026-12-19 Schindler m.fl., Neurotherapeutics 2021: migrän, 8 av 10 minst 25 % färre migrändagar, ej kopplat till upplevelsens styrka (FORSKNING #7)
+- 2026-12-20 Lyckopiller och psykedelika binder till samma receptor TrkB, psilocin och LSD upp till tusen gånger hårdare (Casarotto, Cell 2021; Moliner, Nature Neuroscience 2023, Helsingfors), LSD som annan substans (HJÄRNAN #9)
+- 2026-12-20 Timothy Leary i Cuernavaca 1960, sju svampar, Harvard Psilocybin Project, avstängd maj 1963 (Allen, Mushroom Pioneers; Lattin, Harvard Library Bulletin) (HISTORIA #13, arkiv)
+- 2026-12-20 Gå mot monstret: Johns Hopkins säkerhetsriktlinjer, vardagsrum, minst åtta timmar förberedelse, ge sig hän, gå mot gestalten, hålla handen (Johnson, Richards & Griffiths 2008) (FORSKNING #8, omslag)
+- 2026-12-20 Varför de kallas magiska svampar: Life 13 maj 1957, redaktören lade till Magic Mushroom mot Wassons vilja, María Sabina 1955 (HISTORIA #14, fraga)
+- 2026-12-20 UPPLEV #2: formulera en intention som en mening, Jag vill (Haijen m.fl. 2018, 654 personer), fasen Förberedd

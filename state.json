@@ -1,14 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-19/p4_kopplingarna": "emese-toth-CBsX0WVjeIY-unsplash.jpg",
-    "slides/2026-12-19/p5_toleransen": "sabharish-p-v-7SeVkyRJKlk-unsplash.jpg",
-    "slides/2026-12-19/p3_migranen": "fabrizio-conti-H3SkBbk_S5o-unsplash.jpg",
-    "slides/2026-12-20/p1_lyckopillren": "ahmet-yuksek-2bJ327uyHwQ-unsplash.jpg",
-    "slides/2026-12-20/p3_monstret": "natalia-malaia-wkgWGVk9cwM-unsplash.jpg",
-    "slides/2026-12-20/p4_namnet": "edoardo-giudici-saraval-QZInsbk8FvE-unsplash.jpg",
-    "slides/2026-12-20/p5_meningen": "miguel-arguibide-6cjDbyYCOgI-unsplash.jpg",
-    "slides/2026-12-20/p2_cuernavaca": "gregor-scheithauer-oHrUKKPWUXY-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -76,7 +67,15 @@
     "ahmet-yuksek-MB5r5TAOx50-unsplash.jpg",
     "mika-baumeister-5M0YLKxlJk0-unsplash.jpg",
     "yoan-ImssCKamuAM-unsplash.jpg",
-    "sofie-d-BOaRqHOOpWM-unsplash.jpg"
+    "sofie-d-BOaRqHOOpWM-unsplash.jpg",
+    "emese-toth-CBsX0WVjeIY-unsplash.jpg",
+    "sabharish-p-v-7SeVkyRJKlk-unsplash.jpg",
+    "fabrizio-conti-H3SkBbk_S5o-unsplash.jpg",
+    "ahmet-yuksek-2bJ327uyHwQ-unsplash.jpg",
+    "natalia-malaia-wkgWGVk9cwM-unsplash.jpg",
+    "edoardo-giudici-saraval-QZInsbk8FvE-unsplash.jpg",
+    "miguel-arguibide-6cjDbyYCOgI-unsplash.jpg",
+    "gregor-scheithauer-oHrUKKPWUXY-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -507,18 +506,48 @@
       "id": "p5_toleransen",
       "tid": "20:30",
       "zernio": "6b26a3db8c3f614f50672312"
+    },
+    {
+      "datum": "2026-12-20",
+      "id": "p1_lyckopillren",
+      "zernio": "6b26ea3a4bb7662d8c7d41a2",
+      "tid": "10:00"
+    },
+    {
+      "datum": "2026-12-20",
+      "id": "p2_cuernavaca",
+      "zernio": "6b26ea664bb7662d8c7d420b",
+      "tid": "12:00"
+    },
+    {
+      "datum": "2026-12-20",
+      "id": "p3_monstret",
+      "zernio": "6b26ea67defc79dfa4d8468a",
+      "tid": "15:00"
+    },
+    {
+      "datum": "2026-12-20",
+      "id": "p4_namnet",
+      "zernio": "6b26ea69ed5d18bd339a606e",
+      "tid": "17:30"
+    },
+    {
+      "datum": "2026-12-20",
+      "id": "p5_meningen",
+      "zernio": "6b26ea6a4bb7662d8c7d4222",
+      "tid": "19:00"
     }
   ],
   "serier": {
     "NYHET": 10,
-    "FORSKNING": 7,
+    "FORSKNING": 8,
     "MYT": 7,
-    "HISTORIA": 12,
+    "HISTORIA": 14,
     "SVERIGE": 3,
     "QUIZ": 4,
     "INIFRÅN": 9,
-    "HJÄRNAN": 8,
-    "UPPLEV": 1
+    "HJÄRNAN": 9,
+    "UPPLEV": 2
   },
   "forbokat": {
     "2026-12-18": [
