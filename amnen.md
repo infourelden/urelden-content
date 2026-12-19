@@ -95,3 +95,4 @@
 - AA:s grundare Bill Wilson och LSD 29 augusti 1956 med Gerald Heard som guide, AA våldsamt emot (Pass It On 1984, Kurtz), landar i psilocybin mot alkoholberoende 9,7 mot 23,6 procent (Bogenschutz, JAMA Psychiatry 2022), LSD som annan substans
 - 2026-12-19 Shao & Kwan, Neuron 2021: en dos psilocybin, ~10 % fler och större dendritiska taggar hos möss, kvar efter en månad (HJÄRNAN #8)
 - 2026-12-19 Isbell m.fl., Psychopharmacologia 1961: tolerans och korstolerans LSD/psilocybin vid dagliga doser (INIFRÅN #9)
+- 2026-12-19 Schindler m.fl., Neurotherapeutics 2021: migrän, 8 av 10 minst 25 % färre migrändagar, ej kopplat till upplevelsens styrka (FORSKNING #7)

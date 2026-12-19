@@ -242,3 +242,5 @@
 - Nattkörningen 18 dec (20:13Z) misslyckades: användningsgränsen nåddes, så inga poster skapades för 19 dec. Upptäcktes först när Toni frågade 16:29.
 - Två poster gjordes manuellt: 19:00 bild "Kopplingarna som växte" (Shao/Kwan 2021), 20:30 fraga "Svampen som stänger av sig själv" (Isbell 1961). Fraga flyttad från 17:30 eftersom tiden passerat.
 - Ny regel i PIPELINE: varje körning kollar först om dagens mapp saknas och fyller i så fall de tider som ännu inte passerat innan morgondagen görs.
+- Toni bad om en post direkt: 16:40 siffra "8 av 10 fick färre migrändagar efter psilocybin" (Schindler 2021).
+- Fel upptäckt och åtgärdat: rendera.py byggde om alla poster i posts.json, så de två redan schemalagda fick nya bakgrunder lokalt. Återställt innan push. rendera.py hoppar nu över poster som redan har reserverad bakgrund och 01.jpg.
