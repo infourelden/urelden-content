@@ -1,0 +1,54 @@
+[
+  {
+    "id": "p4_kopplingarna",
+    "tid": "19:00",
+    "stil": "bild",
+    "hook": {
+      "stampel": "HJÄRNAN #8",
+      "rubrik": "En gång psilocybin. Musens hjärna *byggde om sig*",
+      "under": "Forskarna på Yale blev själva överraskade av hur länge det höll"
+    },
+    "hookbetyg": {
+      "stopp": 8,
+      "varfor": "En enda gång mot en ombyggd hjärna är en krock, och hur länge det höll lämnas öppet"
+    },
+    "slides": [
+      "En gång psilocybin. Musens hjärna byggde om sig. Forskarna på Yale blev själva överraskade av hur länge det höll",
+      "Forskare vid Yale gav möss psilocybin *en enda gång*\nSedan räknade de de små utskotten på nervcellerna i pannloben, där nya kopplingar bildas",
+      "Inom ett dygn hade antalet kopplingar ökat med *ungefär 10 procent*\nOch de var i snitt 10 procent större, alltså starkare",
+      "En månad senare fanns förändringarna *fortfarande kvar*\nForskaren Alex Kwan sa att det var en riktig överraskning att en enda gång gav så bestående förändringar",
+      "Kronisk stress och depression är kända för att *minska* just de här kopplingarna\nStressade möss som fick psilocybin blev också bättre i beteendetesterna",
+      "Vad tror du gör mest skillnad för hjärnan efteråt, själva upplevelsen eller *det du gör veckorna efter?*"
+    ],
+    "title": "🧠 Kopplingarna som växte",
+    "caption": "🧠 Kopplingarna som växte\n\nStudien publicerades i Neuron den 5 juli 2021 av Ling-Xiao Shao och Alex Kwan vid Yale. Mössen fick psilocybin vid ett enda tillfälle, och forskarna följde sedan de dendritiska taggarna i pannloben, de små utskotten på nervcellerna där signaler förs över mellan cellerna. Inom 24 timmar hade antalet ökat med ungefär 10 procent, och taggarna var i snitt 10 procent större, alltså starkare. En månad senare fanns förändringarna kvar. Kwan sa att det var en riktig överraskning att se så bestående förändringar efter en enda gång. Kronisk stress och depression är kända för att minska de här kopplingarna, och stressade möss visade förbättringar i beteendet efter psilocybin. Det är fortfarande oklart exakt hur ämnet verkar i hjärnan och hur länge en effekt håller, och studien är gjord på möss, så den säger inget säkert om människor. Men den ger en bild av varför tiden efter en upplevelse kan vara så viktig: hjärnan är formbar just då.\n\nSpara den här om du vill förstå vad som händer i hjärnan efter resan.\n\nKälla: Shao, Liao, Gregg m.fl. & Kwan, \"Psilocybin induces rapid and persistent growth of dendritic spines in frontal cortex in vivo\", Neuron (5 juli 2021); Yale News, \"Psychedelic spurs growth of neural connections lost in depression\" (5 juli 2021)\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykiskhälsa #hjärnan",
+    "bakgrund": "emese-toth-CBsX0WVjeIY-unsplash.jpg"
+  },
+  {
+    "id": "p5_toleransen",
+    "tid": "20:30",
+    "stil": "fraga",
+    "hook": {
+      "stampel": "INIFRÅN #9",
+      "rubrik": "Varför tar ingen svamp *varje dag?*",
+      "fraga": "Varför tar ingen svamp *varje dag?*",
+      "svar": [
+        "Kroppen sätter själv stopp efter bara några dagar"
+      ]
+    },
+    "hookbetyg": {
+      "stopp": 8,
+      "varfor": "En fråga många undrar över i tysthet, och svaret att kroppen själv sätter stopp väcker nyfikenhet"
+    },
+    "slides": [
+      "Varför tar ingen svamp varje dag? Kroppen sätter själv stopp efter bara några dagar",
+      "Redan 1961 gav forskare i USA psilocybin *dag efter dag*, i upp till två veckor",
+      "Effekten blev tydligt svagare, kroppen hade byggt upp en *tolerans*\nOch samma personer reagerade också svagare på LSD",
+      "Det betyder att upplevelsen inte går att upprepa hur som helst\nDet som spelar roll är vad du *gör med den* när den väl har hänt",
+      "Vad tror du händer med en upplevelse om man försöker *jaga den igen* direkt?"
+    ],
+    "title": "🔁 Svampen som stänger av sig själv",
+    "caption": "🔁 Svampen som stänger av sig själv\n\nStudien publicerades i Psychopharmacologia i maj 1961 av Harris Isbell och kollegor. I två försök fick samma patienter vid olika tillfällen LSD och psilocybin varje dag, med mängder som höjdes stegvis under sex till sju dagar i det första försöket och under tretton dagar i det andra. Toleransen mot LSD blev mycket hög, och även efter psilocybin dag efter dag utvecklades en tydlig tolerans, som syntes på flera av de mått forskarna använde. De som tagit psilocybin varje dag reagerade dessutom svagare på LSD, och tvärtom, så kallad korstolerans. Det är en av förklaringarna till att klassiska psykedelika sällan tas tätt: effekten avtar snabbt om man försöker upprepa den. Vi tycker det säger något viktigt om vad upplevelsen är till för, den gör störst skillnad när den får sjunka in och följas upp.\n\nSkriv ditt svar i kommentarerna.\n\nKälla: Isbell m.fl., \"Cross tolerance between LSD and psilocybin\", Psychopharmacologia 2:147 (maj 1961)\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #självutveckling #integration",
+    "bakgrund": "sabharish-p-v-7SeVkyRJKlk-unsplash.jpg"
+  }
+]
