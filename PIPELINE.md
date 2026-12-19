@@ -132,3 +132,6 @@ Ett enda brett foto delas över alla slides så att bilden fortsätter sömlöst
 
 ## MISSAD KÖRNING
 Innan morgondagens poster görs: om slides/<dagens datum> saknas (förra körningen stoppades, till exempel av användningsgränsen), gör först poster för dagens tider som ännu inte passerat, minst 30 minuter fram i tiden, och skriv det i logg.md. Nämn det i sammanfattningen till Toni.
+
+## FAILADE POSTER
+Kolla i början av varje körning Zernio posts_list (limit 10). Står en post som failed med TikToks fel om publika fotoposter ("TikTok is currently rejecting public photo posts"): kör posts_retry på den. Ändra aldrig synligheten till följare eller bara jag. Står felet kvar efter retry, skriv det i logg.md och i sammanfattningen till Toni.
