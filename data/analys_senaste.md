@@ -1,50 +1,56 @@
-# Samlad analys, 177 poster till och med 2026-12-15
+# Samlad analys, 186 poster till och med 2026-12-17
 
 Index 1,00 = lika många visningar som posterna runt omkring samma dagar. Strypta poster (index under 0,35) räknas inte in i index men visas separat.
 
 ## Tid på dagen (rensat från period och design)
 
-- lunch (11 till 13): 39 poster, index 1.04, toppar (index 1,5+) 4, strypta 2, likes/1000 10.1, kommentarer/1000 1.24, delningar/1000 1.01
-- kväll (19 och senare): 39 poster, index 1.03, toppar (index 1,5+) 5, strypta 3, likes/1000 9.2, kommentarer/1000 0.95, delningar/1000 1.26
-- tidig kväll (17 till 18): 37 poster, index 1.00, toppar (index 1,5+) 3, strypta 0, likes/1000 7.7, kommentarer/1000 0.77, delningar/1000 0.62
+- kväll (19 och senare): 43 poster, index 1.05, toppar (index 1,5+) 7, strypta 3, likes/1000 9.1, kommentarer/1000 1.25, delningar/1000 1.18
+- lunch (11 till 13): 40 poster, index 1.03, toppar (index 1,5+) 4, strypta 2, likes/1000 10.0, kommentarer/1000 1.22, delningar/1000 1.03
 - eftermiddag (14 till 16): 38 poster, index 1.00, toppar (index 1,5+) 2, strypta 1, likes/1000 8.2, kommentarer/1000 0.50, delningar/1000 0.97
-- morgon (före 11): 24 poster, index 0.90, toppar (index 1,5+) 1, strypta 3, likes/1000 7.2, kommentarer/1000 0.62, delningar/1000 0.49
+- tidig kväll (17 till 18): 39 poster, index 0.99, toppar (index 1,5+) 3, strypta 0, likes/1000 7.9, kommentarer/1000 0.75, delningar/1000 0.61
+- morgon (före 11): 26 poster, index 0.88, toppar (index 1,5+) 1, strypta 4, likes/1000 7.6, kommentarer/1000 0.74, delningar/1000 0.47
 
 ## Veckodag (rensat från period och design)
 
 - lör: 24 poster, index 1.10, toppar (index 1,5+) 2, strypta 0, likes/1000 7.3, kommentarer/1000 0.81, delningar/1000 1.08
 - sön: 25 poster, index 1.07, toppar (index 1,5+) 4, strypta 1, likes/1000 8.0, kommentarer/1000 0.44, delningar/1000 0.44
-- ons: 20 poster, index 1.05, toppar (index 1,5+) 2, strypta 0, likes/1000 9.1, kommentarer/1000 0.81, delningar/1000 0.69
 - fre: 21 poster, index 1.03, toppar (index 1,5+) 3, strypta 7, likes/1000 9.1, kommentarer/1000 1.21, delningar/1000 0.81
-- tis: 30 poster, index 0.96, toppar (index 1,5+) 1, strypta 0, likes/1000 9.1, kommentarer/1000 1.00, delningar/1000 1.46
-- tor: 26 poster, index 0.95, toppar (index 1,5+) 2, strypta 0, likes/1000 8.6, kommentarer/1000 0.97, delningar/1000 0.43
-- mån: 31 poster, index 0.92, toppar (index 1,5+) 1, strypta 1, likes/1000 9.3, kommentarer/1000 0.78, delningar/1000 1.23
+- ons: 24 poster, index 1.03, toppar (index 1,5+) 3, strypta 1, likes/1000 9.3, kommentarer/1000 1.23, delningar/1000 0.67
+- tis: 30 poster, index 0.98, toppar (index 1,5+) 1, strypta 0, likes/1000 9.1, kommentarer/1000 0.99, delningar/1000 1.45
+- tor: 31 poster, index 0.93, toppar (index 1,5+) 3, strypta 0, likes/1000 8.7, kommentarer/1000 1.09, delningar/1000 0.43
+- mån: 31 poster, index 0.93, toppar (index 1,5+) 1, strypta 1, likes/1000 9.3, kommentarer/1000 0.78, delningar/1000 1.23
 
 ## Design (jämför vad tittarna gör per 1000 visningar, inte visningarna)
 
 - V2 stämpel: 6 poster, index 1.19 (osäkert, under 8 poster), toppar (index 1,5+) 1, strypta 1, likes/1000 7.6, kommentarer/1000 0.89, delningar/1000 1.12
 - V1 Anteckningar: 11 poster, index 1.05, toppar (index 1,5+) 0, strypta 5, likes/1000 12.3, kommentarer/1000 2.14, delningar/1000 0.71
 - V0 manuell (röda rutor): 122 poster, index 1.01, toppar (index 1,5+) 14, strypta 1, likes/1000 9.1, kommentarer/1000 0.88, delningar/1000 1.02
-- V3 glaskort: 38 poster, index 0.95, toppar (index 1,5+) 0, strypta 2, likes/1000 6.3, kommentarer/1000 0.41, delningar/1000 0.54
+- V3 glaskort: 38 poster, index 0.98, toppar (index 1,5+) 0, strypta 2, likes/1000 6.3, kommentarer/1000 0.41, delningar/1000 0.53
+- V4 stilar: 9 poster, index 0.86, toppar (index 1,5+) 2, strypta 1, likes/1000 10.1, kommentarer/1000 3.21, delningar/1000 0.46
 
 ## Stil i V4
 
-- quiz: 3 poster, index 0.76 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 6.6, kommentarer/1000 0.00, delningar/1000 0.60
+- arkiv: 2 poster, index 1.22 (osäkert, under 8 poster), toppar (index 1,5+) 1, strypta 0, likes/1000 9.5, kommentarer/1000 2.04, delningar/1000 0.00
+- bild: 2 poster, index 1.11 (osäkert, under 8 poster), toppar (index 1,5+) 1, strypta 0, likes/1000 7.9, kommentarer/1000 3.93, delningar/1000 1.57
+- quiz: 3 poster, index 0.81 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 7.0, kommentarer/1000 0.00, delningar/1000 0.59
+- fraga: 2 poster, index 0.64 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 7.9, kommentarer/1000 5.30, delningar/1000 0.00
+- siffra: 1 poster, index 0.54 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 14.0, kommentarer/1000 6.99, delningar/1000 0.00
 
 ## Serie och ämne
 
-- MYT: 4 poster, index 1.06 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 5.2, kommentarer/1000 0.35, delningar/1000 0.69
-- FORSKNING: 3 poster, index 1.05 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 6.1, kommentarer/1000 0.00, delningar/1000 0.47
-- INIFRÅN: 6 poster, index 0.98 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 1, likes/1000 3.1, kommentarer/1000 0.00, delningar/1000 0.00
-- HISTORIA: 8 poster, index 0.97, toppar (index 1,5+) 0, strypta 0, likes/1000 9.8, kommentarer/1000 1.29, delningar/1000 0.74
-- NYHET: 7 poster, index 0.97 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 1, likes/1000 6.3, kommentarer/1000 0.48, delningar/1000 0.97
-- SVERIGE: 3 poster, index 0.96 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 1, likes/1000 5.4, kommentarer/1000 0.00, delningar/1000 0.68
-- HJÄRNAN: 4 poster, index 0.83 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 5.6, kommentarer/1000 0.00, delningar/1000 0.00
-- QUIZ: 3 poster, index 0.76 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 6.6, kommentarer/1000 0.00, delningar/1000 0.60
+- FORSKNING: 3 poster, index 1.07 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 6.1, kommentarer/1000 0.00, delningar/1000 0.47
+- MYT: 4 poster, index 1.07 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 5.2, kommentarer/1000 0.35, delningar/1000 0.69
+- HISTORIA: 10 poster, index 1.03, toppar (index 1,5+) 1, strypta 0, likes/1000 9.7, kommentarer/1000 1.45, delningar/1000 0.58
+- SVERIGE: 3 poster, index 1.03 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 1, likes/1000 5.4, kommentarer/1000 0.00, delningar/1000 0.67
+- HJÄRNAN: 6 poster, index 0.93 (osäkert, under 8 poster), toppar (index 1,5+) 1, strypta 0, likes/1000 6.4, kommentarer/1000 1.38, delningar/1000 0.55
+- NYHET: 9 poster, index 0.90, toppar (index 1,5+) 0, strypta 2, likes/1000 7.6, kommentarer/1000 0.87, delningar/1000 0.87
+- INIFRÅN: 8 poster, index 0.89, toppar (index 1,5+) 0, strypta 1, likes/1000 3.9, kommentarer/1000 0.93, delningar/1000 0.00
+- QUIZ: 3 poster, index 0.81 (osäkert, under 8 poster), toppar (index 1,5+) 0, strypta 0, likes/1000 7.0, kommentarer/1000 0.00, delningar/1000 0.59
 
 ## Hookens längd
 
-- lång hook (9 ord eller fler): 44 poster, index 0.95, toppar (index 1,5+) 0, strypta 8, likes/1000 6.5, kommentarer/1000 0.67, delningar/1000 0.52
+- lång hook (9 ord eller fler): 48 poster, index 0.97, toppar (index 1,5+) 1, strypta 9, likes/1000 6.8, kommentarer/1000 0.89, delningar/1000 0.55
+- kort hook (högst 8 ord): 4 poster, index 0.88 (osäkert, under 8 poster), toppar (index 1,5+) 1, strypta 0, likes/1000 9.0, kommentarer/1000 3.14, delningar/1000 0.00
 
 ## Varningar om sammanblandning
 
@@ -57,12 +63,12 @@ Index 1,00 = lika många visningar som posterna runt omkring samma dagar. Strypt
 
 - 2026-11-17 13:44 (tis, V0 manuell (röda rutor)): 3870 visningar, index 4.39
 - 2026-11-27 13:48 (fre, V0 manuell (röda rutor)): 1934 visningar, index 2.63
+- 2026-12-17 19:01 (tor, V4 stilar, arkiv): 1081 visningar, index 2.34, Svampen i din skog blev narkotika först 1997
 - 2026-11-16 20:09 (mån, V0 manuell (röda rutor)): 1718 visningar, index 2.01
 - 2026-10-24 13:37 (lör, V0 manuell (röda rutor)): 999 visningar, index 1.97
 - 2026-10-24 14:33 (lör, V0 manuell (röda rutor)): 856 visningar, index 1.69
 - 2026-10-18 13:05 (sön, V0 manuell (röda rutor)): 1145 visningar, index 1.67
 - 2026-12-06 17:30 (sön, V2 stämpel): 1188 visningar, index 1.67
-- 2026-11-18 20:36 (ons, V0 manuell (röda rutor)): 1461 visningar, index 1.66
 
 ## Strypta poster (TikTok visade dem knappt)
 
@@ -75,3 +81,4 @@ Index 1,00 = lika många visningar som posterna runt omkring samma dagar. Strypt
 - 2026-12-06 20:02 (sön, V2 stämpel): 153 visningar mot baslinje 724, Du kan säkert räkna upp livets fem största dagar
 - 2026-12-11 10:02 (fre, V3 glaskort): 178 visningar mot baslinje 693, Din dos psilocybin på recept kan kosta så många kronor
 - 2026-12-11 19:02 (fre, V3 glaskort): 156 visningar mot baslinje 693, Du är rädd för en dålig tripp. Det borde du vara
+- 2026-12-16 10:01 (ons, V4 stilar): 192 visningar mot baslinje 624, Du som tror att svampen är på väg bort. Britterna har räknat

@@ -166,14 +166,27 @@ datum,veckodag,tid,timme,design,visningar,likes,kommentarer,delningar,kalla,stil
 2026-12-13,sön,12:02,12,V3 glaskort,804,6,0,0,metricool 2026-12-17,,HISTORIA,Har du hört att svampen en gång såldes som rosa piller?,25,,,,
 2026-12-13,sön,15:01,15,V3 glaskort,648,2,0,0,metricool 2026-12-17,,HJÄRNAN,"Du tror att du tänker fritt, men hjärnan går i gäng",24,,,,
 2026-12-13,sön,17:31,17,V3 glaskort,755,3,1,1,metricool 2026-12-17,,MYT,Din kollega tar lite psykedelika varje vecka och svär på det,25,,,,
-2026-12-14,mån,10:01,10,V3 glaskort,654,4,0,0,metricool 2026-12-17,,NYHET,Du kallar psykedelika en hippiegrej. Viktsprutornas jätte satsar miljarder,24,,,,
-2026-12-14,mån,12:02,12,V3 glaskort,784,6,0,1,metricool 2026-12-17,,HISTORIA,Din bild av svampens historia saknar en agent från CIA,24,,,,
-2026-12-14,mån,15:02,15,V3 glaskort,752,4,0,1,metricool 2026-12-17,,FORSKNING,Du kramar inga träd. Efter svampen kanske du gör det,25,,,,
-2026-12-14,mån,17:31,17,V3 glaskort,785,4,0,0,metricool 2026-12-17,,SVERIGE,Din släkt kan avgöra hur svampen påverkar just dig,24,,,,
-2026-12-14,mån,19:02,19,V3 glaskort,781,2,0,0,metricool 2026-12-17,,INIFRÅN,Dina veckor efter ceremonin kan väga tyngre än själva natten,24,,,,
-2026-12-15,tis,10:01,10,V3 glaskort,537,4,0,1,metricool 2026-12-17,,SVERIGE,"Du kan dömas för psilocybin, ändå testades det i Sverige",25,16.7,0,0,6b2051d68fccce78a1461294
-2026-12-15,tis,12:02,12,V3 glaskort,416,5,0,0,metricool 2026-12-17,,HISTORIA,Du skulle aldrig tro att nunnor dansade av svamp,25,7.6,1,0,6b2051f9dbca0e4be5a60828
-2026-12-15,tis,15:04,15,V3 glaskort,389,3,0,0,metricool 2026-12-17,,HJÄRNAN,Din hjärna bleker dina bästa minnen. Svampen kan väcka dem,25,8.8,0,0,6b2051faafea48357977f30c
-2026-12-15,tis,17:31,17,V3 glaskort,331,3,0,0,metricool 2026-12-17,quiz,QUIZ,Skulle du klara fem frågor om Sveriges förbjudna svamp?,20,5.4,0,0,6b20521b1a0f0866e9cd154c
-2026-12-15,tis,19:04,19,V3 glaskort,489,2,0,0,metricool 2026-12-17,,INIFRÅN,"Ditt rum kan väcka ångest under resan, inte bara svampen",25,9.6,0,2,6b20521dbc0766b1e145e343
-2026-12-16,ons,10:01,10,V4 stilar,125,1,0,0,metricool 2026-12-17,,NYHET,Du som tror att svampen är på väg bort. Britterna har räknat,25,,,,
+2026-12-14,mån,10:01,10,V3 glaskort,656,4,0,0,metricool 2026-12-19,,NYHET,Du kallar psykedelika en hippiegrej. Viktsprutornas jätte satsar miljarder,24,,,,
+2026-12-14,mån,12:02,12,V3 glaskort,786,6,0,1,metricool 2026-12-19,,HISTORIA,Din bild av svampens historia saknar en agent från CIA,24,,,,
+2026-12-14,mån,15:02,15,V3 glaskort,755,4,0,1,metricool 2026-12-19,,FORSKNING,Du kramar inga träd. Efter svampen kanske du gör det,25,,,,
+2026-12-14,mån,17:31,17,V3 glaskort,792,4,0,0,metricool 2026-12-19,,SVERIGE,Din släkt kan avgöra hur svampen påverkar just dig,24,,,,
+2026-12-14,mån,19:02,19,V3 glaskort,785,2,0,0,metricool 2026-12-19,,INIFRÅN,Dina veckor efter ceremonin kan väga tyngre än själva natten,24,,,,
+2026-12-15,tis,10:01,10,V3 glaskort,549,4,0,1,metricool 2026-12-19,,SVERIGE,"Du kan dömas för psilocybin, ändå testades det i Sverige",25,16.7,0,0,6b2051d68fccce78a1461294
+2026-12-15,tis,12:02,12,V3 glaskort,432,5,0,0,metricool 2026-12-19,,HISTORIA,Du skulle aldrig tro att nunnor dansade av svamp,25,7.6,1,0,6b2051f9dbca0e4be5a60828
+2026-12-15,tis,15:04,15,V3 glaskort,403,3,0,0,metricool 2026-12-19,,HJÄRNAN,Din hjärna bleker dina bästa minnen. Svampen kan väcka dem,25,8.8,0,0,6b2051faafea48357977f30c
+2026-12-15,tis,17:31,17,V3 glaskort,378,4,0,0,metricool 2026-12-19,quiz,QUIZ,Skulle du klara fem frågor om Sveriges förbjudna svamp?,20,5.4,0,0,6b20521b1a0f0866e9cd154c
+2026-12-15,tis,19:04,19,V3 glaskort,534,2,0,0,metricool 2026-12-19,,INIFRÅN,"Ditt rum kan väcka ångest under resan, inte bara svampen",25,9.6,0,2,6b20521dbc0766b1e145e343
+2026-12-16,ons,10:01,10,V4 stilar,192,5,0,0,metricool 2026-12-19,,NYHET,Du som tror att svampen är på väg bort. Britterna har räknat,25,8.9,0,0,6b21a2cb33bf99831ab876f3
+2026-12-16,ons,17:31,17,V4 stilar,393,5,0,0,metricool 2026-12-19,arkiv,HISTORIA,Det här rummet finns inte längre,6,4.8,0,0,6b21a2faf5e9e5daa7242e22
+2026-12-16,ons,19:02,19,V4 stilar,461,3,4,0,metricool 2026-12-19,fraga,INIFRÅN,Hur mår man dagen efter en svampresa?,7,10.1,1,1,6b21a30ae04d204a5efde158
+2026-12-16,ons,20:31,20,V4 stilar,840,8,5,1,metricool 2026-12-19,bild,HJÄRNAN,Nästan alla ser samma fyra mönster på svamp,14,15.6,1,0,6b229cb702f368cc90791664
+2026-12-17,tor,10:02,10,V4 stilar,286,4,2,0,metricool 2026-12-19,siffra,NYHET,Så länge vill USA:s militär forska på psykedelika,21,7.5,0,0,6b22f53b033fb93e49834237
+2026-12-17,tor,12:02,12,V4 stilar,433,2,0,1,metricool 2026-12-19,bild,HJÄRNAN,Hela svampresan hänger på ett enda lås,18,11.7,1,1,6b22f561b268997bffb9f814
+2026-12-17,tor,17:31,17,V4 stilar,387,5,0,0,metricool 2026-12-19,,,,,8.5,0,1,6b22c177f7f2314370d48a00
+2026-12-17,tor,19:01,19,V4 stilar,1081,9,3,0,metricool 2026-12-19,arkiv,HISTORIA,Svampen i din skog blev narkotika först 1997,8,17.5,0,1,6b22f563033fb93e498342b4
+2026-12-17,tor,20:30,20,V4 stilar,294,3,0,0,metricool 2026-12-19,fraga,INIFRÅN,Funkar svampen om du inte tror på något?,8,3.3,0,0,6b24250c5ed733d7d274effd
+2026-12-18,fre,10:02,10,V4 stilar,496,9,0,9,metricool 2026-12-19,omslag,HJÄRNAN,Svampen tystar hjärnan,15,14.3,4,0,6b2445357ef25921d1198632
+2026-12-18,fre,12:03,12,V4 stilar,421,6,0,0,metricool 2026-12-19,quiz,QUIZ,Tre saker om svampen. En är lögn,16,11.7,1,0,6b244536f3f8f7cccc204352
+2026-12-18,fre,15:02,15,V4 stilar,322,1,0,0,metricool 2026-12-19,fraga,FORSKNING,Syns en enda resa i hjärnan efteråt?,7,4.5,1,0,6b2445370dfba5e5f621cf0d
+2026-12-18,fre,17:31,17,V4 stilar,121,2,0,0,metricool 2026-12-19,,,,,15.4,0,0,6b2425f8d6036f7924a2e3dd
+2026-12-18,fre,19:02,19,V4 stilar,448,1,2,0,metricool 2026-12-19,arkiv,HISTORIA,Mannen bakom AA gjorde något rörelsen hatade,7,10.9,0,0,6b244539c4312dd8e83e9953
