@@ -4,7 +4,7 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
 
 ## Fasta uppgifter
 - TikTok-konto: @urelden.se
-- Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Zernio används för att TikTok då lägger på musik automatiskt (autoAddMusic), vilket Toni kräver på varje post. Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
+- Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Toni kräver musik på varje post, se steget om tiktok_settings för hur spåret väljs (Commercial Music Library sedan 26 dec 2026). Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.
 - Metricool: brandId 8333391 (bara statistik och analys, aldrig publicering).
 - Publiceringsfrekvens (tider ändrade med Toni 2026-12-07 efter Metricools aktiva tider: toppar 10, 12 och 18; beslut om nivåer 2026-12-05, efter att räckvidden rasade när kontot gick från cirka 2 till 5 till 9 poster om dagen): frekvensen styrs av `frekvens.json` (`{"niva": 3, "sedan": "ÅÅÅÅ-MM-DD"}`). Nivåer och tider (svensk tid):
   - nivå 3: 10:00, 17:30, 19:00
@@ -40,7 +40,8 @@ Den här filen är hela manualen för den dagliga körningen. Följ den steg fö
    - `media_items`: alla slides i ordning, `{"type":"image","url":"<raw-URL>"}`.
    - `platforms`: `[{"platform":"tiktok","accountId":"6b118d0f942eac9e092f97b5"}]`
    - `scheduled_for`: t.ex. `2026-12-04T10:00:00+01:00`, och `timezone`: `Europe/Stockholm`
-   - `tiktok_settings`: `{"privacyLevel":"PUBLIC_TO_EVERYONE","allowComment":true,"mediaType":"photo","photoCoverIndex":0,"autoAddMusic":true,"contentPreviewConfirmed":true,"expressConsentGiven":true,"description":"<caption>"}`. autoAddMusic ska ALLTID vara true.
+   - `tiktok_settings`: `{"privacyLevel":"PUBLIC_TO_EVERYONE","allowComment":true,"mediaType":"photo","photoCoverIndex":0,"autoAddMusic":false,"musicSoundInfo":{"musicSoundId":"<clip-id>"},"contentPreviewConfirmed":true,"expressConsentGiven":true,"description":"<caption>"}`. Ändrat 26 dec 2026: TikTok nekar bildposter utan ett spår ur Commercial Music Library, så autoAddMusic räcker inte längre och varje post MÅSTE ha musicSoundInfo. När posts_update_post ändrar tiktok_settings måste även `platforms` skickas.
+   - Musik: hämta listan med `accounts_list_tik_tok_commercial_music` (account_id ovan, country_code "SE") en gång per körning och använd spårets `clip.id` (inte `id`, som kan ge "not available in your country"). Välj lugna instrumentala spår som passar en saklig forskningskanal (piano, ambient, easy listening, new age). Aldrig jul- eller högtidslåtar, aldrig spår med sång eller hiphop/trap, och samma spår högst en gång per dag. Fungerande val 26 dec: Silence (Dennis Korn) 7647724795665418257, Lost in the Clouds (NyKuo) 7557010246070421520, Emotional Piano (Ember) 7701384248888739892, Threads (Emmit Fenn) 7586766213008754705, Little Things (Adrián Berenguer) 6981828410792216577, calm piano (Tata Yamashita) 7280972360105969666. Listan ändras, så kontrollera att id:t finns kvar.
    - `description` = captionen utan titelraden. Mellan blocken (brödtext, CTA, Källa, hashtags) ska det vara ett tomt stycke. TikToks API tar bort vanliga radbrytningar (\n och \r\n), så skriv i stället två tecken U+2028 (LINE SEPARATOR) mellan blocken, alltså "\u2028\u2028" där det annars skulle stå "\n\n". Testat 2026-12-03 och bekräftat av Toni att det ger styckesavstånd i appen. Använd aldrig \n eller ⠀ i description. Det här är viktigt för Toni.
    - Bygg strängen i Python, till exempel `desc = "\u2028\u2028".join(block)` och skicka den med `json.dumps(..., ensure_ascii=True)`, så att tecknet inte försvinner på vägen.
    - `external_id`: `<datum>/<id>` och `idempotency_key`: `urelden-<datum>-<id>` så att en omkörning inte dubbelpostar.
@@ -134,4 +135,5 @@ Ett enda brett foto delas över alla slides så att bilden fortsätter sömlöst
 Innan morgondagens poster görs: om slides/<dagens datum> saknas (förra körningen stoppades, till exempel av användningsgränsen), gör först poster för dagens tider som ännu inte passerat, minst 30 minuter fram i tiden, och skriv det i logg.md. Nämn det i sammanfattningen till Toni.
 
 ## FAILADE POSTER
+Om felet säger att posten saknar ett Commercial Music-spår: uppdatera posten med posts_update_post (platforms + full tiktok_settings med musicSoundInfo) och en ny tid, i stället för bara retry. Annars:
 Kolla i början av varje körning Zernio posts_list (limit 10). Står en post som failed med TikToks fel om publika fotoposter ("TikTok is currently rejecting public photo posts"): kör posts_retry på den. Ändra aldrig synligheten till följare eller bara jag. Står felet kvar efter retry, skriv det i logg.md och i sammanfattningen till Toni.

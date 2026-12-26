@@ -256,3 +256,9 @@
 - Frekvens: nivå 5 ligger kvar (max). Snittet för 16 till 18 dec är cirka 440 visningar, långt över gränsen 150.
 - 2026-12-20 (söndag): 10:00 svampen och lyckopiller tar samma väg in (HJÄRNAN #9, bild), 12:00 sju svampar startade Harvards skandal (HISTORIA #13, arkiv), 15:00 gå mot monstret (FORSKNING #8, omslag), 17:30 varför kallas de magiska svampar (HISTORIA #14, fraga, flyttad från 19:00), 19:00 UPPLEV #2 meningen före resan (intention, fasen Förberedd). Ingen ren nyhet.
 - 22:50 sista försöket ikväll: alla tre (migränen, kopplingarna, toleransen) fortfarande nekade av TikTok. Ligger kvar som failed i Zernio i väntan på Tonis besked.
+
+## 2026-12-26
+- Inga poster gick ut 21 till 26 dec. Nattkörningen misslyckades (senast 25 dec med ACCESS_DENIED), och TikTok nekade bildposter i flera varianter (först publika bildposter, sedan alla bildposter, till sist bildposter utan Commercial Music-spår). Bara "Meningen före resan" (20 dec 19:00) gick ut.
+- Lösning: varje post får nu ett spår ur Commercial Music Library via musicSoundInfo (clip.id). Testat 23:51: "Färre migrändagar" publicerades direkt.
+- De sex nekade posterna har fått musik och nya tider: 27 dec 10:00 kopplingarna, 12:00 toleransen, 15:00 lyckopillren, 17:30 Harvard, 19:00 monstret; 28 dec 15:00 namnet. Nattkörningen 27 dec fyller resten av 28 dec.
+- PIPELINE uppdaterad: musicSoundInfo krävs på alla poster, regler för spårval, och hur nekade poster läggs om.
