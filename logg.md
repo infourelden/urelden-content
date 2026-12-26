@@ -264,3 +264,4 @@
 - PIPELINE uppdaterad: musicSoundInfo krävs på alla poster, regler för spårval, och hur nekade poster läggs om.
 - 23:56 Toni: loggan låg inte i linje med 1/6 i hans vy. Med Commercial Music-raden beskär TikTok cirka 40 px mer upptill, så LOGO_Y flyttades från TOP+39 till TOP+78. Kopplingarna och lyckopillren (de två köade posterna med logga) omrenderades med sina egna bakgrunder.
 - Toni bad om två poster till direkt: kopplingarna publicerades 23:59, Harvard 00:12. Nya tider 27 dec: 10:00 lyckopillren, 12:00 toleransen, 19:00 monstret. 28 dec 15:00 namnet.
+- 00:01 Fel av mig: flytten av loggan byggde på en enda skärmdump (migränposten). Kopplingarnas skärmdump visade att den gamla placeringen TOP+39 linjerade med 1/6, och att den nya låg för lågt. TikTok beskär olika mycket från post till post, så en skärmdump räcker inte. Återställt till TOP+39 och lyckopillren omrenderad igen. Kopplingarna var redan publicerad med den låga loggan.

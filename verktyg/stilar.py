@@ -20,8 +20,8 @@ STILAR = ("bild", "omslag", "arkiv", "siffra", "fraga")
 # till y 265, bildräknaren "1/6" ligger uppe till höger (x>940, y 300-355) och ikonerna till höger (x>950, y>1230).
 # Allt viktigt ska ligga inom x 80-920 och y 290-1470. Egna sidnummer visas inte, TikTok visar redan 1/6.
 TOP, BOTTOM, RIGHT = 290, 1470, 920
-# Loggan ska ligga i linje med TikToks bildräknare "1/6" uppe till höger (Toni 2026-12-18). 26 dec: med Commercial Music-raden beskär TikTok cirka 40 px mer upptill, så loggan flyttades ner 39 px till, mitten cirka y 387
-LOGO_Y = TOP + 78
+# Loggan ska ligga i linje med TikToks bildräknare "1/6" uppe till höger (Toni 2026-12-18). Mitten cirka y 345. Kontrollerat 26-27 dec: TOP+39 linjerar i två olika poster i profilvyn; flytta inte på grund av en enskild skärmdump, kontrollera mot minst två poster först
+LOGO_Y = TOP + 39
 
 
 def tt(size, w=700, wdth=100):
