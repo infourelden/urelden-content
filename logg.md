@@ -262,3 +262,5 @@
 - Lösning: varje post får nu ett spår ur Commercial Music Library via musicSoundInfo (clip.id). Testat 23:51: "Färre migrändagar" publicerades direkt.
 - De sex nekade posterna har fått musik och nya tider: 27 dec 10:00 kopplingarna, 12:00 toleransen, 15:00 lyckopillren, 17:30 Harvard, 19:00 monstret; 28 dec 15:00 namnet. Nattkörningen 27 dec fyller resten av 28 dec.
 - PIPELINE uppdaterad: musicSoundInfo krävs på alla poster, regler för spårval, och hur nekade poster läggs om.
+- 23:56 Toni: loggan låg inte i linje med 1/6 i hans vy. Med Commercial Music-raden beskär TikTok cirka 40 px mer upptill, så LOGO_Y flyttades från TOP+39 till TOP+78. Kopplingarna och lyckopillren (de två köade posterna med logga) omrenderades med sina egna bakgrunder.
+- Toni bad om två poster till direkt: kopplingarna publicerades 23:59, Harvard 00:12. Nya tider 27 dec: 10:00 lyckopillren, 12:00 toleransen, 19:00 monstret. 28 dec 15:00 namnet.
