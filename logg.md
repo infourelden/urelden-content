@@ -301,3 +301,4 @@
 - Nytt filmläge (`BIO=1`, bio.py och bio.c): displacement, normalkartor, råhet, skuggning i vrår, mjuka skuggor, genomlysning, dimma, skärpedjup, rörelseoskärpa, glöd. Toni bad om det efter en dragvideo, "för skojs skull".
 - Rendera: `python3 spionen.py ut.mp4` (cirka 4 min) eller `BIO=1 SKALA=1 python3 spionen.py ut.mp4` (cirka 25 min).
 - Inget av detta är publicerat. Toni har inte sagt ja än.
+- 21:35 Kontroll av nattens körning: tre poster ligger bokade 28 dec, alla poster 27 dec gick ut. Rättat i stilar.py: sista frågesliden får "DIN TUR"-utseendet även i `siffra`, och loggan får en mjuk skugga så att den syns över en ljus svamp. p3_ordningen omrenderad med samma bakgrund och samma filnamn.

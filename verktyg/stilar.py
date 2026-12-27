@@ -429,8 +429,11 @@ def siffra_hook(bg, h):
 
 
 def siffra_slide(bg, text, nr, tot):
+    if nr == tot and text.strip().endswith("?"): return bild_fraga(bg, text)
     img = svart()
     img.alpha_composite(ImageOps.fit(bg, (W, 700), Image.LANCZOS).convert("RGBA"), (0, 0))
+    skugga = Image.new("L", (W, H), 0); ImageDraw.Draw(skugga).rounded_rectangle((-60, LOGO_Y - 40, 340, LOGO_Y + 70), 50, fill=190)   # loggan ska synas även över en ljus svamp
+    img.paste((8, 7, 6, 255), (0, 0), skugga.filter(ImageFilter.GaussianBlur(38)))
     img = grad(img, 340, 700, 0, 255, (13, 11, 9))
     f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), RIGHT - 80, BOTTOM - 760, 62, 1.36, 0.65)
     y = 760
