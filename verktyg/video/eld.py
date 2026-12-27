@@ -13,14 +13,14 @@ def glodkorn(s):
     for i in range(6):
         a, b = (math.cos(an[i]) * s.r + math.sin(an[i]) * s.u * 1.6), (math.cos(an[i + 1]) * s.r + math.sin(an[i + 1]) * s.u * 1.6); C = c * k[:, None] * 1.5; s.A.append((np.stack([P, P + a * R_[:, None], P + b * R_[:, None]], 1), np.stack([C, C * .25, C * .25], 1)))
 bio.Bio.glodkorn = glodkorn
-FT = {0: (243, 235, 217), 1: (255, 205, 122), 2: (255, 205, 122), 3: (255, 205, 122), 4: (236, 60, 40)}
+FT = {0: (243, 235, 217), 1: (255, 205, 122), 2: (255, 205, 122), 3: (255, 205, 122), 4: (255, 205, 122)}
 def text(delar, st, bredd=850):
     """tidningstypsnittet i gräddvitt, utan kontur"""
     st = int(st * 1.0); F_ = [fr(st, 600), fr(st, 600, True)]; ff = lambda tn: F_[tn in (1, 3)]; f = F_[0]; b = sum(ff(n_).getlength(t) for t, n_ in delar)
     if b > bredd: return text(delar, int(st * bredd / b) - 1, bredd)
     a, d = f.getmetrics(); p = 30; sz = (int(b) + 2 * p, a + d + 2 * p); ma = Image.new("L", sz, 0); im = Image.new("RGB", sz, (0, 0, 0)); x = p
     for t, tn in delar: ImageDraw.Draw(ma).text((x, p), t, font=ff(tn), fill=255); q = Image.new("L", sz, 0); ImageDraw.Draw(q).text((x, p), t, font=ff(tn), fill=255, stroke_width=2, stroke_fill=255); im.paste(FT[tn], (0, 0), q); x += ff(tn).getlength(t)
-    m = np.asarray(ma, float) / 255; sk = np.clip(np.asarray(ma.filter(ImageFilter.GaussianBlur(14)), float) / 255 * .85, 0, .8); al = m + sk * (1 - m); A = np.empty((*m.shape, 4), np.uint8); A[..., :3] = np.asarray(im, float)[..., ::-1] * (m / np.maximum(al, 1e-3))[..., None]; A[..., 3] = al * 255; return A, p, p
+    m = np.asarray(ma, float) / 255; sk = np.clip(np.asarray(ma.filter(ImageFilter.GaussianBlur(14)), float) / 255 * 1.1, 0, .85); al = m + sk * (1 - m); A = np.empty((*m.shape, 4), np.uint8); A[..., :3] = np.asarray(im, float)[..., ::-1] * (m / np.maximum(al, 1e-3))[..., None]; A[..., 3] = al * 255; return A, p, p
 def logga():
     im = Image.new("RGBA", (int(logo_width(46)) + 80, 130), (0, 0, 0, 0)); logo(ImageDraw.Draw(im), im, 30, 30, 46, CREAM, FL_CREAM); return np.asarray(im)[..., [2, 1, 0, 3]].copy(), 30, 30
 def rader(im, rs, t, start, slut=99., x=80, y=300, dy=None, steg=.16):
