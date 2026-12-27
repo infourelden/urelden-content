@@ -302,3 +302,5 @@
 - Rendera: `python3 spionen.py ut.mp4` (cirka 4 min) eller `BIO=1 SKALA=1 python3 spionen.py ut.mp4` (cirka 25 min).
 - Inget av detta är publicerat. Toni har inte sagt ja än.
 - 21:35 Kontroll av nattens körning: tre poster ligger bokade 28 dec, alla poster 27 dec gick ut. Rättat i stilar.py: sista frågesliden får "DIN TUR"-utseendet även i `siffra`, och loggan får en mjuk skugga så att den syns över en ljus svamp. p3_ordningen omrenderad med samma bakgrund och samma filnamn.
+- 21:30 Toni sa ja till att lägga upp CIA-filmen (PS1-stilen). Filen ligger i videor/2026-12-27_cia_och_svampen.mp4. Publiceringen stoppades av behörighetsspärren i den här chatten, INTE publicerad, väntar på hans bekräftelse.
+- 21:36 Toni: originalet kan kännas för barnsligt, vill ha en version i Ur Eldens stil. Byggt: "skuggspel vid elden" (`BIO=1 ELD=1 SKALA=1`, eld.py och musik_elden.py): silhuetter mot rök och glöd, tidningstypsnittet i gräddvitt, färg bara under upplevelsen, mörk musik med trummor, cello och eld.

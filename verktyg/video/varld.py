@@ -75,7 +75,7 @@ TEX = _texturer(); TSK = np.ones((17, 2), np.float32); TSK[1] = .16, .16; TSK[2]
 PLM = np.array([.30, .10, .38, .05, .10, .20, .34, 0, .30, .20, .20, 0, .0, .10, 0, .80, .2], np.float32)
 # --- modeller: (hörn, färg, normal, textur, material). Kantiga med flit: få hörn, tydlig siluett, färgen ligger i hörnen.
 SLAT, GRAS, STEN, KULLER, HATTM, TRA, TYG, VATTEN, BARR, HALM, SKIVOR, VIRVEL, TEGEL, BLANK, LYS, BERGM, STRA = range(17)
-ORN = 13; TATHET, BERGMAT, BIO = 1, 0, False
+ORN = 13; TATHET, BERGMAT, BIO, ELD = 1, 0, False, False
 def tf(m, R=None, t=(0, 0, 0), s=1.):
     v, n = m[0] * s, m[2]
     if R is not None: R = np.asarray(R).T; v, n = v @ R, n @ R
