@@ -128,6 +128,20 @@ def kolla(pj):
         for k in ("omslag", "siffra", "arkiv", "fraga"):
             if c[k] > 1: fel.append(f"{c[k]} poster i stil {k} samma dag (max 1)")
         if len(st) >= 4 and len(c) < 3: fel.append("färre än tre olika stilar idag, variera")
+    # ÄMNE (Toni 2026-12-27, analys av 196 poster): varje dag minst en post om lagen eller svampen här, aldrig allmän psykologi
+    AMNEN = ("lag", "svensk_forskning", "historia", "hjarna", "behandling", "risk", "forberedelse")
+    try:
+        datum = os.path.basename(os.path.dirname(os.path.abspath(pj)))
+        if re.fullmatch(r"\d{4}-\d\d-\d\d", datum) and datum >= "2026-12-28":
+            am = [p.get("amne") for p in posts]
+            for p in posts:
+                if p.get("amne") not in AMNEN:
+                    fel.append(f"{p.get('id')}: fältet \"amne\" saknas eller är okänt ({p.get('amne')}). Välj ett av {', '.join(AMNEN)}. Allmän psykologi görs inte längre")
+            am += [x.get("amne") for x in json.load(open("state.json")).get("forbokat", {}).get(datum, [])]
+            if "lag" not in am:
+                fel.append("ingen post idag har amne \"lag\" (lagen eller svampen här hemma), minst en om dagen krävs")
+    except Exception as e:
+        varn.append(f"ämneskollen kunde inte köras: {e}")
     # DUBBLETTER (Toni 2026-12-18): en omlagd post med samma bakgrund, titel och captionstart som en tidigare
     # post fick 32 visningar på tre timmar. TikTok straffar sådant som liknar något kontot redan publicerat.
     try:

@@ -274,3 +274,4 @@
 - V4 mot V1 till V3 (4 till 15 dec): kommentarer 2,33 mot 0,72, delningar 1,60 mot 0,62, följare 0,73 mot 0,41 per 1000 visningar, slutläst 10,1 mot 7,9 %. Visningsfallet började 15 dec, dagen före V4.
 - Tid och veckodag: ingen skillnad att bry sig om. Sök ger 0,07 % av visningarna.
 - Förslag till Toni, väntar på hans ja: en "lag & svampen här"-post om dagen, ingen allmän psykologi, tre poster per dag i två veckor som test. Inget av detta är infört i PIPELINE.
+- 18:40 Toni sa ja till förslagen. Infört: tre poster om dagen 28 dec till 10 jan (12:00, 17:30, 19:00, nivån låst med last_till), minst en lagpost om dagen, ingen allmän psykologi, fältet amne som hookkoll.py kräver. "Namnet ingen bad om" flyttad från 15:00 till 12:00 den 28 dec så att dagen får tre poster.

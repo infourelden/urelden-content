@@ -1,1 +1,6 @@
-{"niva": 5, "sedan": "2026-12-09"}
+{
+ "niva": 3,
+ "sedan": "2026-12-28",
+ "last_till": "2027-01-10",
+ "orsak": "Test beslutat med Toni 2026-12-27: tre poster om dagen i två veckor. Ändra inte nivån före last_till."
+}
