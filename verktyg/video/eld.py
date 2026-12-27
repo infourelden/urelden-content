@@ -37,8 +37,10 @@ def sikte(im, x, y, r, rot, a=1., hop=0.):
     im[:] = cv2.addWeighted(lag, .92, im, .08, 0); return im
 def blixt(im, a, col=(255, 255, 255)): return im if a <= .01 else cv2.addWeighted(im, 1 - kl(a * .55), np.full_like(im, (70, 150, 246) if sum(col) > 500 and not col[0] < 226 else col if col[0] == 225 else (30, 60, 200)), kl(a * .55), 0)
 v.text, v.rader, v.blixt = text, rader, blixt
+import djur
+v.agent, v.aventyrare, v.forskare = djur.agent, djur.aventyrare, djur.forskare
 def _svart(f):
     """figurerna är bara skuggor: ingen färg, inga ögon"""
     def g(*a, **k): m = f(*a, **k); return m[0], np.full_like(m[1], .01), m[2], m[3], np.zeros(len(m[0]), np.int32)
     return g
-v.agent, v.forskare, v.aventyrare = _svart(v.agent), _svart(v.forskare), _svart(v.aventyrare)
+if os.environ.get('SVART'): v.agent, v.forskare, v.aventyrare = _svart(v.agent), _svart(v.forskare), _svart(v.aventyrare)

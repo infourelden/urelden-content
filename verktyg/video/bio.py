@@ -23,12 +23,13 @@ def _lut(m):
         p = m[0].reshape(-1, 3); e = p[:, 1] / np.linalg.norm(p, axis=1); c = m[1].reshape(-1, 3); g = np.linspace(0, 1, 16); L_ = np.array([(c * (k := np.exp(-((e - q) / .07) ** 2) + 1e-9)[:, None]).sum(0) / k.sum() for q in g]); lu = L_ @ [.3, .59, .11]; L_ = lu[:, None] + (L_ - lu[:, None]) * .92; _him[id(m)] = (np.ascontiguousarray(lin(L_), np.float32), lu[0] < .45, m, lu[0])
     return _him[id(m)][:2]
 class Bio(Bild):
-    ELD = False; SKIVA = .27; EXP = 1.; KVAR = .12; DIS = 1.; LAMPOR = (); FOKUS = None; SKARPA = 1.; LYFT = .02; ramnr = 0; sub = 0; himm = None
+    ELD = False; SKIVA = .27; EXP = 1.; KVAR = .12; DIS = 1.; FIGUR = .30; KROK = None; LAMPOR = (); FOKUS = None; SKARPA = 1.; LYFT = .02; ramnr = 0; sub = 0; himm = None
     def __init__(s, pos, mal, roll=0., f=1.5, dimma=("ff9a6a", .004, 20), ljus=((.4, .6, -.5), "ffe2b0", "8f86c8"), fokus=None, radie=16., t=0.):
         Bild.__init__(s, pos, mal, roll, f, dimma, ljus, fokus, radie, t); s.mal, s.lj = np.array(mal, float), ljus; s.lampor = []; s.bfok = None; s.tk = None
     def himmel(s, m, vrid=0.): s.himm = m; return s
     def rita(s, m, skugga=False): s.M.append((m, True)); return s
     def klar(s, blom=.55):
+        if s.KROK is not None: s.KROK(s)
         inne = s.himm is None; sk, natt = (np.zeros((16, 3), np.float32) + lin(hx(s.lj[2])).astype(np.float32) * .25, False) if inne else _lut(s.himm)
         l = np.array(s.lj[0], float)
         if not inne and not natt: l = np.array([l[0] * 1.0, l[1] * .62, -l[2]])      # motljus: solen framför oss, så att kanter och tunna ytor lyser
@@ -49,7 +50,7 @@ class Bio(Bild):
                 if len(m[0]) > 2500 and len(_sta) < 24: _sta[id(m)] = q
             B.geo2(_p(q[0]), _p(q[1]), _p(q[2]), _p(q[3]), _p(q[4]), len(q[0]), _p(cam), w, h, _p(zb), _p(ib)); len(q[5]) and B.skugga(_p(q[5]), len(q[5]), _p(lm), _p(sm), SM)
         if s.ELD and not inne and s.tk is None: s.tk = .015
-        la = np.ascontiguousarray(s.lampor if s.lampor else np.zeros((1, 7)), np.float32); tk = s.tk if s.tk is not None else (.003 if inne else .011 if natt else .0085 * float(np.clip(.62 / _him[id(s.himm)][3], .5, 1))); par = np.array([inne, natt, tk, s.t, len(s.lampor), s.sub * 2.1 + s.ramnr * 1.3, 1., s.ELD, s.SKIVA], np.float32); ca = (_p(cam),)
+        la = np.ascontiguousarray(s.lampor if s.lampor else np.zeros((1, 7)), np.float32); tk = s.tk if s.tk is not None else (.003 if inne else .011 if natt else .0085 * float(np.clip(.62 / _him[id(s.himm)][3], .5, 1))); par = np.array([inne, natt, tk, s.t, len(s.lampor), s.sub * 2.1 + s.ramnr * 1.3, 1., s.ELD, s.SKIVA, s.FIGUR], np.float32); ca = (_p(cam),)
         B.bild2(_p(fb), _p(nb), w, h, _p(cam), _p(L6), _p(zb), _p(ib), _p(sm), SM, _p(lm), _p(TEX), TS, _p(TSK), _p(MP), _p(sk), _p(la), _p(par))
         w2, h2 = w // 2, h // 2; ao = np.empty((h2, w2), np.float32); B.vra(_p(zb), _p(nb), w, h, _f(f), _p(cam), _p(ao), w2, h2, _f(s.sub * 1.7)); ao = cv2.resize(cv2.GaussianBlur(ao, (0, 0), 1.6), (w, h), interpolation=cv2.INTER_LINEAR)
         w4, h4 = w // 4, h // 4; vo = np.empty((h4, w4, 4), np.float32); B.dis(_p(zb), w, h, _p(cam), _p(L6), _p(sm), SM, _p(lm), _p(sk), _p(par), _p(vo), w4, h4, _p(la)); vo = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(vo, (0, 0), 1.8), (w, h), interpolation=cv2.INTER_LINEAR)); B.blanda(_p(fb), _p(vo), _p(ao), w * h)

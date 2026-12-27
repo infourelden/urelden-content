@@ -3,7 +3,7 @@ En man att följa, en hemlighet i väskan, en natt som går fel och ett slut som
 BIO=1 ELD=1 SKALA=1 python3 berattelsen.py ut.mp4   |   PROV=3:1.2,5:.4 python3 berattelsen.py bild.jpg   (tagning:sekund)
 Fakta: John Marks 1979 kap 7, samma som p2_spionen. Inget läggs till som inte står där."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); ARG = [os.path.abspath(a) if i else a for i, a in enumerate(sys.argv)]
-import spionen as S
+import spionen as S, djur
 from spionen import *
 from stilar import tt as grot
 for k in S.T_: S.T_[k] = []
@@ -23,7 +23,7 @@ def duon(t, D):
     b.rita(tf(aventyrare(t, ((rx(gm), rx(.35)), (rx(-gm), rx(.35))), ((rx(-gm * .9), rx(-max(0, math.cos(fa)) * .7)), (rx(gm * .9), rx(-max(0, -math.cos(fa)) * .7)))), None, (-.1, pa(sth, 0, pz - .55) + .14 + .03 * abs(math.cos(fa)), pz - .55), 1.05)); b.rita(tf(agent(fa + 1.1, .75, .05, 0), None, (.15, pa(sth, 0, pz + 1.55) + .12, pz + 1.55))); return b.klar(.3)
 def bergen(t, D):
     """planet som en liten skugga över bergen, rakt framför glöden"""
-    b = Bild((.6 - .25 * t, -.6, -10.6), (.3, 3.0, 6), .02, 1.42, NOLL, ((-.48, .60, -.64), "fff0d0", "8490dc"), t=t); b.himmel(ALP, .1); b.tk, b.SKARPA, b.LYFT, b.SKIVA = .0040, .25, .02, .24; b.rita(S.APL); x = -8.5 + 4.1 * t; p = np.array([x, 4.0 + .28 * t + .10 * math.sin(t * 2.2), 9.]); b.bfok = 19.; b.rita(tf(plan_(t * 60, 0), ry(math.pi / 2 - .35) @ rx(-.07) @ rz(.10 + .05 * math.sin(t * 1.4)), p, 1.0)); return b.klar(.25)
+    b = Bild((.6 - .25 * t, -.6, -10.6), (.3, 3.0, 6), .02, 1.42, NOLL, ((-.48, .60, -.64), "fff0d0", "8490dc"), t=t); b.himmel(ALP, .1); b.tk, b.SKARPA, b.LYFT, b.SKIVA = .0040, .25, .02, .24; b.rita(S.APL); x = -8.5 + 4.1 * t; p = np.array([x, 4.0 + .28 * t + .10 * math.sin(t * 2.2), 9.]); b.bfok = 19.; b.rita(tf(plan_(t * 60, 0), ry(math.pi / 2 - .35) @ rx(-.07) @ rz(.10 + .05 * math.sin(t * 1.4)), p, 1.0)); b.rita(tf(djur.drake(t, 1.75), ry(-math.pi / 2 + .25) @ rz(-.85 + .10 * math.sin(t)), (6.6 - 2.5 * t, 8.5 + .25 * t, 12.5))); return b.klar(.25)
 def axeln(b, t):
     """han står utanför ringen med ryggen mot oss och ser på"""
     h_ = math.atan2(b.fw[0], b.fw[2]); fh = np.array([math.sin(h_), 0, math.cos(h_)]); r_ = np.array([math.cos(h_), 0, -math.sin(h_)]); p = b.pos + fh * 3.0 - r_ * .78; p[1] = .14 + max(0, b.pos[1] - 2.0) * .35; b.rita(tf(agent(0, 0, .02, .06 * math.sin(t * .9)), ry(h_ + math.pi), p, .98))
@@ -31,19 +31,32 @@ def natten(t, D):
     S.EXTRA.append(axeln)
     try: return S.s6(t, D)
     finally: S.EXTRA.clear()
+# ---------- små hälsningar i kanterna
+_g = np.random.default_rng(77); STENAR = []
+for q in range(26): x = (1 if q % 2 else -1) * _g.uniform(2.3, 3.0); z = 10 + q * 1.55; x = -abs(x) if z > 36 else x; STENAR.append(tf(djur.adelsten(("e83048", "38c868", "9048e8", "f8b830")[q % 4], _g.uniform(.26, .36)), ry(_g.uniform(0, 6)) @ rz(_g.uniform(-.3, .3)), (x, pa(sth, x, z) + .20, z)))
+S.ALL = ALL = cat(ALL, *STENAR)
+S.PLA = cat(S.PLA, *[tf(djur.adelsten(f, .30), ry(i * 2.) @ rz(.2), (x, pa(S.plh, x, z) + .18, z)) for i, (f, x, z) in enumerate((("e83048", -2.6, -1.4), ("38c868", 2.5, -2.0), ("f8b830", -.4, -2.4)))])
+def med(f, krok=None, vrid=0.):
+    """kör en tagning med en krok (eldflugan) och en extra vridning på näbben"""
+    def g(t, D):
+        djur.VRID = vrid; Bild.KROK = krok and staticmethod(lambda b: krok(b, b.t))
+        try: return f(t, D)
+        finally: djur.VRID = 0.; Bild.KROK = None
+    return g
+fluga = lambda dx, dy, dz=0.: lambda b, t: djur.eldfluga(b, t, b.mal + b.r * dx + np.array([0, dy, 0]) - b.fw * dz)
 # ---------- manus: (bild, takt i filmen, scenens tempo, plats, [(från slag, till slag, rader)])
 A, B_, C_ = 0, 1, 4
 MANUS = [
-    (S.s1, 9, .60, None, [(.6, 9, [rad([("CIA vill göra", 0)], 112), rad([("magisk svamp", 1)], 120), rad([("till ett ", 0), ("vapen", 4)], 112)])]),
-    (S.s2, 7, .66, "James Moore, kemist", [(.8, 7, [rad([("Därför betalar de", 0)]), rad([("honom i hemlighet", 1)])])]),
+    (S.s1, 9, .60, None, [(-.8, 9, [rad([("CIA vill göra", 0)], 112), rad([("magisk svamp", 1)], 120), rad([("till ett ", 0), ("vapen", 4)], 112)])]),
+    (med(S.s2, fluga(.80, -.75, .3), .95), 7, .66, "James Moore, kemist", [(.8, 7, [rad([("Därför betalar de", 0)]), rad([("honom i hemlighet", 1)])])]),
     (bergen, 8, 1., "Mexiko, 1956", [(.5, 8, [rad([("Han följer med", 0)]), rad([("på jakt efter svampen", 1)], 100)])]),
-    (duon, 6, 1., None, [(.4, 6, [rad([("Resans ledare", 0)]), rad([("anar ingenting", 1)])])]),
-    (natten, 9, .44, "Bergen i Mexiko", [(.6, 9, [rad([("När mörkret faller", 0)]), rad([("börjar ceremonin", 1)])])]),
+    (med(duon, fluga(.55, -.50, .5)), 6, 1., None, [(.4, 6, [rad([("Resans ledare", 0)]), rad([("anar ingenting", 1)])])]),
+    (med(natten, None, .75), 9, .44, "Bergen i Mexiko", [(.6, 9, [rad([("När mörkret faller", 0)]), rad([("börjar ceremonin", 1)])])]),
     (S.s7, 8, .75, None, [(.8, 8, [rad([("Resans ledare får en", 0)], 96), rad([("av sitt livs starkaste", 0)], 96), rad([("upplevelser", 1)], 96)])]),
     (S.s8, 7, .46, None, [(.3, 4.2, [rad([("Men CIA:s man", 0)], 112)]), (4.2, 7, [rad([("Men CIA:s man", 0)], 112), rad([("får diarré", 1)], 112)])]),
-    (S.s9, 9, .66, "Hemma i labbet", [(.5, 9, [rad([("Han jagar ämnet", 0)]), rad([("i svampen", 1)])]), (4.2, 9, [None, None, rad([("CIA vill ha det", 0)]), rad([("för sig självt", 0)])])]),
+    (med(S.s9, fluga(-1.3, .9, .6), .85), 9, .66, "Hemma i labbet", [(.5, 9, [rad([("Han jagar ämnet", 0)]), rad([("i svampen", 1)])]), (4.2, 9, [None, None, rad([("CIA vill ha det", 0)]), rad([("för sig självt", 0)])])]),
     (S.s10, 9, .50, "Schweiz", [(.4, 9, [rad([("Men Albert Hofmann", 0)], 100), rad([("hinner före", 1)], 100)]), (4.1, 9, [rad([("Han döper det till", 0)], 62)], 1235, 146)]),
-    (S.s11, 14, .60, None, [(.5, 5, [rad([("De ville styra", 0)], 112), rad([("svampen", 1)], 112)]), (6.0, 14, [rad([("Det gick inte", 0)], 124)]), (8.6, 14, [None, rad([("Den blev aldrig", 0)], 100), rad([("något ", 0), ("vapen", 4)], 100)])]),
+    (med(S.s11, fluga(1.5, -2.6, 3.5)), 14, .60, None, [(.5, 5, [rad([("De ville styra", 0)], 112), rad([("svampen", 1)], 112)]), (6.0, 14, [rad([("Det gick inte", 0)], 124)]), (8.6, 14, [None, rad([("Den blev aldrig", 0)], 100), rad([("något ", 0), ("vapen", 4)], 100)])]),
 ]
 STA = np.cumsum([0] + [m[1] for m in MANUS]) * SLAG; SLUT = float(STA[-1])
 RADH = 128
@@ -62,7 +75,7 @@ def ruta(i, t, n=None):
     f, sl, tempo, _p_, _t = MANUS[i]; D = sl * SLAG; n = n or {2: 3, 5: 3}.get(i, 2); su = np.zeros((H, W, 3), np.uint16); Bild.ramnr = int(round(t * FPS)) + 97 * i
     for k in range(n): Bild.sub = k; tt_ = max(0, t + ((k + .5) / n - .5) * (0 if i in (0, 9) else .5) / FPS); su += f(tt_ * tempo, D * tempo)
     im = (su // n).astype(np.uint8)
-    if i == 0 and t < 1.1: im = cv2.convertScaleAbs(im, alpha=ss(t / 1.1))
+    if i == 0 and t < .3: im = cv2.convertScaleAbs(im, alpha=.55 + .45 * t / .3)      # ingen svart start, flödet är för snabbt för det
     if i == 5 and t > D - .25: im = cv2.addWeighted(im, 1 - ss((t - D + .25) / .25), im * 0, 0, 0)      # upplevelsen slocknar, sedan tystnad
     if i == 6 and t < .35: im = cv2.convertScaleAbs(im, alpha=ss(t / .35))
     if i == len(MANUS) - 1 and t > D - .5: im = cv2.convertScaleAbs(im, alpha=1 - .0 * t)
@@ -77,7 +90,7 @@ def rendera(a):
 if __name__ == "__main__":
     if os.environ.get("PROV"):
         ims = [cv2.resize(ruta(int(a.split(":")[0]) - 1, float(a.split(":")[1]), 1), (620, 1102), interpolation=cv2.INTER_AREA) for a in os.environ["PROV"].split(",")]; n = int(os.environ.get("N", 5)); ims += [ims[0] * 0] * (-len(ims) % n); cv2.imwrite(ARG[1], np.vstack([np.hstack(ims[k:k + n]) for k in range(0, len(ims), n)])); sys.exit()
-    import musik_berattelsen as MU, shutil; mal = ARG[1]; lager_ = mal[:-4] + "_scener"; os.makedirs(lager_, exist_ok=True)
+    import musik_groove as MU, shutil; mal = ARG[1]; lager_ = mal[:-4] + "_scener"; os.makedirs(lager_, exist_ok=True)
     with Pool(2) as p: p.map(rendera, sorted([(i, lager_) for i in range(len(MANUS))], key=lambda j: -MANUS[j[0]][1]), chunksize=1)
     m = tempfile.mkdtemp(); open(f"{m}/l.txt", "w").write("".join(f"file '{lager_}/t{i:02d}.mp4'\n" for i in range(len(MANUS)))); MU.skriv(f"{m}/m.wav", [float(q) for q in STA], SLUT)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{m}/l.txt", "-i", f"{m}/m.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "aresample=176400,alimiter=limit=0.71:attack=2:release=60:level=0,aresample=44100", "-c:a", "aac", "-b:a", "224k", "-shortest", "-movflags", "+faststart", f"{m}/u.mp4"], check=True); shutil.move(f"{m}/u.mp4", mal); print("klar", mal)
