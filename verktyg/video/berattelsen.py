@@ -7,6 +7,8 @@ import spionen as S, djur
 from spionen import *
 from stilar import tt as grot
 for k in S.T_: S.T_[k] = []
+if not ELD:
+    import himlar; S.KVALL = KVALL = himlar.KVALL; S.GULD = GULD = himlar.MEXIKO; S.NATT = NATT = himlar.NATT; S.DAG = DAG = himlar.SJUK; S.ALP = ALP = himlar.ALP
 if ELD: S.PSI = text([("psilocybin", 1)], 150)
 CREAM = (217, 235, 243)
 def rad(s, st=104): return text([(q, tn) for q, tn in s], st)
@@ -23,7 +25,7 @@ def duon(t, D):
     b.rita(tf(aventyrare(t, ((rx(gm), rx(.35)), (rx(-gm), rx(.35))), ((rx(-gm * .9), rx(-max(0, math.cos(fa)) * .7)), (rx(gm * .9), rx(-max(0, -math.cos(fa)) * .7)))), None, (-.1, pa(sth, 0, pz - .55) + .14 + .03 * abs(math.cos(fa)), pz - .55), 1.05)); b.rita(tf(agent(fa + 1.1, .75, .05, 0), None, (.15, pa(sth, 0, pz + 1.55) + .12, pz + 1.55))); return b.klar(.3)
 def bergen(t, D):
     """planet som en liten skugga över bergen, rakt framför glöden"""
-    b = Bild((.6 - .25 * t, -.6, -10.6), (.3, 3.0, 6), .02, 1.42, NOLL, ((-.48, .60, -.64), "fff0d0", "8490dc"), t=t); b.himmel(S.GULD if not ELD else ALP, 1.9); b.tk, b.SKARPA, b.LYFT, b.SKIVA = .0040, .25, .02, .24; b.rita(S.APL); x = -8.5 + 4.1 * t; p = np.array([x, 4.0 + .28 * t + .10 * math.sin(t * 2.2), 9.]); b.bfok = 19.; b.rita(tf(plan_(t * 60, 0), ry(math.pi / 2 - .35) @ rx(-.07) @ rz(.10 + .05 * math.sin(t * 1.4)), p, 1.0)); b.rita(tf(djur.drake(t, 1.75), ry(-math.pi / 2 + .25) @ rz(-.85 + .10 * math.sin(t)), (6.6 - 2.5 * t, 8.5 + .25 * t, 12.5))); return b.klar(.25)
+    b = Bild((.6 - .25 * t, -.6, -10.6), (.3, 3.0, 6), .02, 1.42, NOLL, ((-.48, .60, -.64), "fff0d0", "8490dc"), t=t); b.himmel(S.GULD if not ELD else ALP, 0); b.tk, b.SKARPA, b.LYFT, b.SKIVA = .0040, .25, .02, .24; b.rita(S.APL); x = -8.5 + 4.1 * t; p = np.array([x, 4.0 + .28 * t + .10 * math.sin(t * 2.2), 9.]); b.bfok = 19.; b.rita(tf(plan_(t * 60, 0), ry(math.pi / 2 - .35) @ rx(-.07) @ rz(.10 + .05 * math.sin(t * 1.4)), p, 1.0)); b.rita(tf(djur.drake(t, 1.75), ry(-math.pi / 2 + .25) @ rz(-.85 + .10 * math.sin(t)), (7.4 - 2.5 * t, 9.7 + .25 * t, 12.5))); return b.klar(.25)
 def axeln(b, t):
     """han står utanför ringen med ryggen mot oss och ser på"""
     h_ = math.atan2(b.fw[0], b.fw[2]); fh = np.array([math.sin(h_), 0, math.cos(h_)]); r_ = np.array([math.cos(h_), 0, -math.sin(h_)]); p = b.pos + fh * 3.0 - r_ * .78; p[1] = .14 + max(0, b.pos[1] - 2.0) * .35; b.rita(tf(agent(0, 0, .02, .06 * math.sin(t * .9)), ry(h_ + math.pi), p, .98))

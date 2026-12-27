@@ -14,7 +14,10 @@ def text(delar, st, bredd=850):
     a, d = f.getmetrics(); p = 30; sz = (int(b) + 2 * p, a + d + 2 * p); ma = Image.new("L", sz, 0); im = Image.new("RGB", sz, (0, 0, 0)); x = p
     for t, tn in delar: ImageDraw.Draw(ma).text((x, p), t, font=f, fill=255); q = Image.new("L", sz, 0); ImageDraw.Draw(q).text((x, p), t, font=f, fill=255, stroke_width=2, stroke_fill=255); im.paste(tuple(int(i) for i in FT[tn]), (0, 0), q); x += f.getlength(t)
     m = np.asarray(ma, float) / 255; sk = 0 * m if TRYCK else np.clip(np.asarray(ma.filter(ImageFilter.GaussianBlur(14)), float) / 255 * 1.1, 0, .8); al = m + sk * (1 - m); A = np.empty((*m.shape, 4), np.uint8); A[..., :3] = np.asarray(im, float)[..., ::-1] * (m / np.maximum(al, 1e-3))[..., None]; A[..., 3] = al * 255; return A, p, p
-def logga(): im = Image.new("RGBA", (int(logo_width(46)) + 80, 130), (0, 0, 0, 0)); logo(ImageDraw.Draw(im), im, 30, 30, 46, tuple(int(q) for q in INK) if TRYCK else CREAM, FL_DARK if TRYCK else FL_CREAM); return np.asarray(im)[..., [2, 1, 0, 3]].copy(), 30, 30
+def logga():
+    im = Image.new("RGBA", (int(logo_width(46)) + 80, 130), (0, 0, 0, 0)); logo(ImageDraw.Draw(im), im, 30, 30, 46, tuple(int(q) for q in INK) if TRYCK else CREAM, FL_DARK if TRYCK else FL_CREAM); A = np.asarray(im).astype(float)
+    if TRYCK: return A[..., [2, 1, 0, 3]].astype(np.uint8), 30, 30
+    m = A[..., 3] / 255; sk = np.clip(cv2.GaussianBlur(np.pad(m, 30), (0, 0), 11)[30:-30, 30:-30] * 2.1, 0, .78); al = m + sk * (1 - m); A[..., :3] *= (m / np.maximum(al, 1e-3))[..., None]; A[..., 3] = al * 255; return A[..., [2, 1, 0, 3]].astype(np.uint8), 30, 30      # mjuk skugga så att märket syns även mot solstråket
 def rader(im, rs, *a, **k): return im
 def sikte(im, x, y, r, rot, a=1., hop=0.):
     x, y, r = float(x), float(y), max(20., float(r)); d = math.degrees(rot) * .35; P = lambda q: (int(q[0] * 16), int(q[1] * 16)); c = (39, 48, 214) if TRYCK else (60, 84, 246); tj = 7 if TRYCK else 4; cv2.circle(im, P((x, y)), int(r * 16), c, tj, cv2.LINE_AA, 4); cv2.circle(im, P((x, y)), int(r * .62 * 16), c, tj // 2, cv2.LINE_AA, 4)
