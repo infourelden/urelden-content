@@ -275,3 +275,4 @@
 - Tid och veckodag: ingen skillnad att bry sig om. Sök ger 0,07 % av visningarna.
 - Förslag till Toni, väntar på hans ja: en "lag & svampen här"-post om dagen, ingen allmän psykologi, tre poster per dag i två veckor som test. Inget av detta är infört i PIPELINE.
 - 18:40 Toni sa ja till förslagen. Infört: tre poster om dagen 28 dec till 10 jan (12:00, 17:30, 19:00, nivån låst med last_till), minst en lagpost om dagen, ingen allmän psykologi, fältet amne som hookkoll.py kräver. "Namnet ingen bad om" flyttad från 15:00 till 12:00 den 28 dec så att dagen får tre poster.
+- Prov på animerad video byggt på Tonis fråga: verktyg/video/aret1997.py (19 s, 1080x1920, eget ljud, cairocffi krävs). Skickat till Toni, INTE publicerat och inte i den nattliga rutinen. Video läggs bara in efter hans ja. Zernio: musicSoundInfo fungerar även på videoposter.
