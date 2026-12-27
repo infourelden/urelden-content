@@ -227,7 +227,10 @@ def ljud(fil):
         i = int(vid * sr); s = s[:max(0, n - i)]; ut_[i:i + len(s), 0] += s * v * (1 - pan); ut_[i:i + len(s), 1] += s * v * (1 + pan)
     def ton(f, l, d): x = np.arange(int(l * sr)) / sr; return np.sin(2 * np.pi * f * x) * np.exp(-x * d) * np.clip(x / .004, 0, 1)
     def duns(): x = np.arange(int(.7 * sr)) / sr; return np.sin(2 * np.pi * (46 * x + 9 * (1 - np.exp(-x * 26)))) * np.exp(-x * 7) + .5 * R.standard_normal(len(x)) * np.exp(-x * 55)
-    def sus(l=.8): x = np.linspace(0, 1, int(l * sr)); b = R.standard_normal(len(x)); b = np.convolve(b, np.ones(24) / 24, "same"); return b * np.sin(np.pi * x) ** 2
+    def sus(l=1.3):  # mjukt vinddrag: brus bara i låga register, mjuk in- och uttoning, ingen skarp diskant
+        m = int(l * sr); F = np.fft.rfft(R.standard_normal(m)); fr = np.fft.rfftfreq(m, 1 / sr)
+        b = np.fft.irfft(F * np.exp(-(np.log2(np.maximum(fr, 1) / 260) / .8) ** 2), m); x = np.linspace(0, 1, m)
+        return b / np.abs(b).max() * np.sin(np.pi * x) ** 3
     lagg_(duns(), 0, .35)
     for i, (x, h, b, d) in enumerate(KLUNGA): lagg_(ton(330 + 1000 * (1 - h / 700) * .5, .5, 9), d + .05, .07, (x - 540) / 900)
     p = -1
@@ -236,7 +239,7 @@ def ljud(fil):
         if ar != p and ar <= 1997: lagg_(ton(1500, .06, 90), T2 + q, .12)
         p = ar
     lagg_(duns(), STAMP - .01, .95)
-    for a in (T3, T4, T5): lagg_(sus(), a - .4, .55)
+    for a in (T3, T4, T5): lagg_(sus(), a - .6, .16)
     for i, (_, m) in enumerate(DATA): lagg_(ton(196 * 2 ** ((0, 0, 5, 12)[i] / 12), 1.1, 4), T3 + .75 + i * .42, .20, (i - 1.5) * .3)
     for i in range(21): lagg_(ton(520 + 22 * i, .12, 34), T4 + .55 + i * .035, .055, (i % 7 - 3) * .2)
     for i, f in enumerate((523.3, 659.3, 784, 1046.5)): lagg_(ton(f, .9, 5), T4 + 1.4 + i * .06, .085)
