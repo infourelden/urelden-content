@@ -84,3 +84,30 @@ def drake(t, s_=1.):
     c = hx("1a1014"); sl = .42 * math.sin(t * 4.2); ms = [kil([(0, -1.2, 0, .02, .02), (0, -.5, 0, .10, .09), (0, .1, 0, .17, .15), (0, .55, 0, .11, .10), (0, .95, .10, .06, .06), (0, 1.25, .16, .075, .08), (0, 1.52, .13, .012, .014)], [c] * 7, 6)]
     for k in (-1, 1): z = lambda q: q * math.sin(sl + .25) ; ms += [tri([(0, .42, 0), (k * .75, .62, z(.75)), (k * 1.65, .18, z(1.5)), (k * 1.18, -.08, z(1.1)), (k * .95, .08, z(.9)), (k * .62, -.22, z(.6)), (k * .42, -.05, z(.4)), (0, -.25, 0)][::k], [c] * 8, SLAT, .012), tri([(k * .05, 1.22, .2), (k * .10, 1.02, .42), (k * .02, 1.14, .24)][::k], [c] * 3, SLAT, .01)]
     ms.append(tri([(-.12, -1.22, 0), (0, -1.46, 0), (.12, -1.22, 0), (0, -1.12, 0)], [c] * 4, SLAT, .01)); return tf(cat(*ms), rx(math.pi / 2), (0, 0, 0), s_)
+# ---------- igelkotten
+def lupp(): g = "e8b040"; an = np.linspace(0, 2 * math.pi, 11); P = [(.17 * math.cos(a), .30 + .17 * math.sin(a), 0) for a in an]; return cat(*[ror(a, b, .024, g, SLAT, 5) for a, b in zip(P[:-1], P[1:])], ror((0, -.10, 0), (0, .14, 0), .030, "6a3820", TRA, 5))
+def liten(h_=.5, s=0): return svamp(h_, h_ * .62, ("f4dca8", "b87440", "6c3a2c"), seg=8, sned=.08 * (-1) ** s)      # samma svamp i påsen, krukorna och paketet
+def korg(): c = hx("b07840"); return cat(lat([(0, 0), (.20, 0), (.27, .10), (.26, .20), (.29, .22), (.24, .20), (0, .17)], 9, lambda k, A: fm(c * .5, c * 1.15, k) * (1 + .16 * np.cos(A * 9))[..., None], HALM), *[ror((.26 * math.cos(a), .20 + .34 * math.sin(a), 0), (.26 * math.cos(b), .20 + .34 * math.sin(b), 0), .022, c * .8, TRA, 5) for a, b in zip(np.linspace(0, math.pi, 8)[:-1], np.linspace(0, math.pi, 8)[1:])], *[tf(liten(.30, i), rz(.3 * (1 - i)), (.11 * (i - 1), .14, .06 * (-1) ** i)) for i in range(3)])
+def igelkott(t=0., armar=None, gang=0., steg=0., ogon=1., bryn=-.15, mun=.35, blick=(0, 0), vand=0., nick=0., prop=(True, True), lv=-1.3):
+    """fransmannen: en igelkott i grön rock, med lupp och svampkorg"""
+    r_, l, s0 = hx("3c8a68"), hx("f0d8b0"), hx("5a4038"); c = math.cos(gang); ms = [kil([(0, .30, 0, .30, .28), (0, .44, -.02, .43, .39), (0, .72, -.03, .45, .41), (0, .98, -.02, .35, .31), (0, 1.14, .02, .22, .18)], [r_ * [.4, .4, .6], r_ * .72, r_, r_ * 1.15, r_ * 1.2], 8), kil([(0, 1.05, -.02, .30, .27), (0, 1.12, -.02, .335, .30), (0, 1.20, 0, .27, .24)], ["8a1c30", "e84858", "c03448"], 8), tri([(-.13, 1.10, -.29), (.02, 1.10, -.31), (-.02, .70, -.46), (-.20, .74, -.43)], ["e84858", "e84858", "a02838", "a02838"], SLAT, .02)]
+    sp = lambda p, d, L_, i: ror(tuple(p), tuple(np.array(p) + np.array(d) * L_), .062, lambda q, A: fm(s0 * (.8 + .1 * (i % 3)), mx("f0d0a0", s0, .15 * (i % 3)), q ** 1.6), SLAT, 5, .004); ta = v._MEMO.get("tagg")
+    if ta is None:
+        K_, Q_ = [], []
+        for j, (y, ra) in enumerate(((.55, .40), (.72, .42), (.89, .36), (1.04, .27))): n = 7; K_ += [sp((ra * math.sin(a), y, ra * .9 * math.cos(a)), (math.sin(a) * .8, .42, math.cos(a) * .8), .30, i + j) for i, a in enumerate(np.linspace(-1.35, 1.35, n) + (j % 2) * .16)]
+        for j, (y, ra) in enumerate(((.10, .25), (.22, .28), (.34, .26), (.43, .17), (.48, .06))): n = (8, 8, 9, 7, 4)[j]; Q_ += [sp((ra * math.sin(a), y, ra * .9 * math.cos(a) + .03), (math.sin(a) * .8, .30 + .18 * j, math.cos(a) * .75), .27, i + j) for i, a in enumerate(np.linspace(-1.55 - .10 * j, 1.55 + .10 * j, n))]
+        ta = v._MEMO["tagg"] = (cat(*K_), cat(*Q_))
+    ms.append(ta[0]); hd = v._MEMO.setdefault("ih", vinghand("d8b088")); ft = v._MEMO.setdefault("if", plattfot("5a3828", .9)); lu, ko = v._MEMO.setdefault("lu", lupp()), v._MEMO.setdefault("ko", korg())
+    for k, f in ((-1, 0), (1, math.pi)):
+        q = math.sin(gang + f) * steg; kn = max(0, math.cos(gang + f)) * 1.1 * steg; ms.append(tf(_lem2(rx(q * .7 + kn * .4), rx(-kn), .17, .15, .12, .09, .075, "4a3a60", ft), None, (k * .17, .47, 0)))
+        R1, R2 = (rx(-q * .5) @ rz(k * .35), rx(.5)) if armar is None else armar[(k + 1) // 2]; h_ = hd if k == 1 else tf(hd, np.diag([-1., 1, 1])); h_ = cat(h_, tf(lu, rx(lv), (0, -.12, -.06))) if k == 1 and prop[1] else cat(h_, tf(ko, None, (0, -.62, 0), 1.05)) if k == -1 and prop[0] else h_; ms.append(tf(_lem2(R1, R2, .27, .24, .11, .085, .080, "3c8a68", h_), None, (k * .37, .98, 0)))
+    lk = float(np.clip(.40 - ogon * .34, 0, .6)); g = mun * .08; H_ = [ta[1], kil([(0, .0, .02, .20, .18), (0, .12, -.01, .28, .25), (0, .27, -.01, .285, .25), (0, .39, .02, .20, .17), (0, .45, .04, .08, .08)], [l * .7, l * .92, l, l * 1.05, s0], 8), tf(kil([(0, 0, 0, .150, .125), (0, .13, 0, .105, .085), (0, .26, .02, .045, .040)], [l * .95, l * 1.02, l * 1.06], 7), rx(-math.pi / 2 - .06), (0, .13, -.17)), tf(klot(.062, "2a1820", SLAT, 7, 5, "140a10"), None, (0, .165, -.45)), tf(tri([(-.07, 0, 0), (.07, 0, 0), (0, -.06 - g, .05)], ["5a1020", "5a1020", "c84858"], SLAT, .01), None, (0, .045, -.27))]
+    for k in (-1, 1): H_ += [tf(kil([(0, 0, 0, .070, .035), (0, .08, 0, .075, .035), (0, .15, 0, .030, .015)], [s0, l * .8, l * .7], 6), rz(-k * .55), (k * .215, .36, -.06)), oga8((k * .118, .285, -.232), ry(-k * .34) @ rx(-.06), .074, .088, "48a868", lk, blick, l, bryn, k)]
+    ms.append(tf(cat(*H_), ry(vand) @ rx(nick), (0, 1.12, -.02), 1.42)); m = cat(*ms); return (m[0] + [0, .10 + abs(c) * .05 * steg, 0], *m[1:])
+def pase():
+    """papperspåse med svampen i"""
+    p = hx("d8b078"); return cat(loft([(0, 0, 0, .30, .20), (0, .22, 0, .32, .22), (0, .50, 0, .30, .20), (0, .56, .01, .33, .22)], [p * .55, p * .9, p, p * 1.15], 4, SLAT, .45, math.pi / 4), *[tf(liten(.62, i), rz(.24 * (1 - i)), (.15 * (i - 1), .20 + .06 * (i % 2), .02 * i)) for i in range(3)])
+def paket(kors=False):
+    p = hx("b88048"); R_ = [lada(1.0, .56, .72, p, 1, (0, .28, 0), SLAT, p * .5), lada(1.02, .575, .10, "f4e4b8", 1, (0, .288, 0)), lada(.12, .575, .74, "f4e4b8", 1, (0, .288, 0))]
+    if kors: q = lambda x, y, d: tri([(-x, .28 - y, -.366 - d), (x, .28 - y, -.366 - d), (x, .28 + y, -.366 - d), (-x, .28 + y, -.366 - d)], ["f0f0ff" if d > .01 else "e02838"] * 4, SLAT); R_ += [q(.19, .19, .008), q(.125, .042, .016), q(.042, .125, .016)]
+    return cat(*R_)
