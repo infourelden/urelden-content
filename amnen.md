@@ -101,3 +101,5 @@
 - 2026-12-20 Gå mot monstret: Johns Hopkins säkerhetsriktlinjer, vardagsrum, minst åtta timmar förberedelse, ge sig hän, gå mot gestalten, hålla handen (Johnson, Richards & Griffiths 2008) (FORSKNING #8, omslag)
 - 2026-12-20 Varför de kallas magiska svampar: Life 13 maj 1957, redaktören lade till Magic Mushroom mot Wassons vilja, María Sabina 1955 (HISTORIA #14, fraga)
 - 2026-12-20 UPPLEV #2: formulera en intention som en mening, Jag vill (Haijen m.fl. 2018, 654 personer), fasen Förberedd
+- 2026-12-28 Högsta domstolen friade svampen: 360 torkade toppslätskivlingar för 500 kronor 1992, svampen stod inte på listan, åtalet ogillades 10 april 1995 (NJA 1995 s. 219), samma resonemang för DMT-bark 2014 (NJA 2014 s. 259), idag narkotika (HD B 5298-14) (SVERIGE #4, omslag, lag)
+- 2026-12-28 Ordning i kaoset: 62 psykedelikanaiva i hjärnskanner (vila, meditation, musik, moln), datorn gissade rätt 98 mot 62 procent hos de sex med starkast upplevelse, känslan av att vara ett med omgivningen, standardnätverket och synsystemet (Stoliker & Razi, Nature 19 aug 2026, PsiConnect, Monash) (HJÄRNAN #10, siffra)

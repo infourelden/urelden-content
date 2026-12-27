@@ -1,8 +1,5 @@
 {
- "reserverade": {
-  "slides/2026-12-28/p3_ordningen": "geronimo-giqueaux-wvB4YtSfCZQ-unsplash.jpg",
-  "slides/2026-12-28/p2_friad": "takashi-miyazaki-lfNxj8Om554-unsplash.jpg"
- },
+ "reserverade": {},
  "anvanda": [
   "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
   "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -78,7 +75,9 @@
   "natalia-malaia-wkgWGVk9cwM-unsplash.jpg",
   "edoardo-giudici-saraval-QZInsbk8FvE-unsplash.jpg",
   "miguel-arguibide-6cjDbyYCOgI-unsplash.jpg",
-  "gregor-scheithauer-oHrUKKPWUXY-unsplash.jpg"
+  "gregor-scheithauer-oHrUKKPWUXY-unsplash.jpg",
+  "geronimo-giqueaux-wvB4YtSfCZQ-unsplash.jpg",
+  "takashi-miyazaki-lfNxj8Om554-unsplash.jpg"
  ],
  "publicerat": [
   {
@@ -539,6 +538,18 @@
    "id": "p5_meningen",
    "zernio": "6b26ea6a4bb7662d8c7d4222",
    "tid": "19:00"
+  },
+  {
+   "datum": "2026-12-28",
+   "id": "p2_friad",
+   "tid": "17:30",
+   "zernio": "6b3174a568f707ea0937d822"
+  },
+  {
+   "datum": "2026-12-28",
+   "id": "p3_ordningen",
+   "tid": "19:00",
+   "zernio": "6b3174a7632c4066ceb72cf5"
   }
  ],
  "serier": {
@@ -546,10 +557,10 @@
   "FORSKNING": 8,
   "MYT": 7,
   "HISTORIA": 14,
-  "SVERIGE": 3,
+  "SVERIGE": 4,
   "QUIZ": 4,
   "INIFRÅN": 9,
-  "HJÄRNAN": 9,
+  "HJÄRNAN": 10,
   "UPPLEV": 2
  },
  "forbokat": {
