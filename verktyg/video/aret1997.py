@@ -13,6 +13,13 @@ CREAM = (245, 236, 215); RED = (222, 52, 42); GOLD = (255, 194, 61); VIT = (255,
 # scenernas starttider
 T1, T2, T3, T4, T5, SLUT = 0.0, 3.3, 6.9, 11.6, 15.6, 19.2
 STAMP = T2 + 1.55
+STAPLAR = [T3 + .75 + i * .42 for i in range(4)]; GULD, KOPT = T4 + 1.35, T4 + 1.9
+ROST = os.environ.get("ROST")   # mapp med 1.wav till 7.wav från rost.py: ger versionen med uppläst text
+if ROST:
+    T1, T2, T3, T4, T5, SLUT = 0.0, 4.4, 8.4, 17.0, 23.1, 27.4
+    STAMP = 6.75; STAPLAR = [9.4, 11.4, 12.6, 15.2]; GULD, KOPT = T4 + 1.5, T4 + 3.5
+    REPLIK = [.12, 4.5, 8.5, 14.2, 17.05, 20.45, 23.3]
+ROLL = 1.0 if ROST else STAMP - T2 - .1; TEXT2 = T2 + 1.05 if ROST else STAMP + .12
 rnd = random.Random(7)
 
 def f01(c, a=1.0): return tuple(x / 255 for x in c) + (a,)
@@ -182,19 +189,19 @@ def bild(t):
             svamp(c, x - k, MARK + 16, h, b, vax=.30 + .70 * fjader((t - dr) / 1.15), sway=sw(i * 1.3), glod=.9 if i == 2 else .35)
     if 0 < k < 2 * W:  # scen 3, staplarna är svampar
         for i, (ar, n) in enumerate(DATA):
-            x = W + 165 + i * 218; t0 = T3 + .75 + i * .42; v = fjader((t - t0) / 1.0); hg = n / 96 * 690
+            x = W + 165 + i * 218; t0 = STAPLAR[i]; v = fjader((t - t0) / 1.0); hg = n / 96 * 690
             svamp(c, x - k, MARK + 16, hg, 62 + n * 1.12, farg=(236, 150, 66) if n == 96 else (226, 196, 142), vax=v, sway=sw(i) * .45, glod=1.0 if n == 96 else .3)
             if t > t0:
                 m = min(n, int(round(n * ut((t - t0) / .8)))); lagg(c, SIFF[m], x - k, MARK + 16 - hg * v - 62, ut((t - t0) / .2), mitt=True)
     if k > W * 1.0:    # scen 4, 21 svampar
         for i in range(21):
-            r, kol = divmod(i, 7); x = 2 * W + 146 + kol * 118; y = 890 + r * 200; t0 = T4 + .55 + i * .035; gul = i in (3, 8, 12, 19); tg = kl((t - T4 - 1.35) / .35)
+            r, kol = divmod(i, 7); x = 2 * W + 146 + kol * 118; y = 890 + r * 200; t0 = T4 + .55 + i * .035; gul = i in (3, 8, 12, 19); tg = kl((t - GULD) / .35)
             f = tuple(int(a + (b - a) * tg) for a, b in zip((196, 176, 140), GOLD if gul else (92, 98, 90)))
             svamp(c, x - k, y, 146, 74, farg=f, vax=fjader((t - t0) / .7) * (1 + (.12 * math.sin(math.pi * tg) if gul else 0)), sway=sw(i * .8) * .5, glod=tg if gul else 0)
     c.set_source_surface(L["mark"], -k, 0); c.paint()
     for i, sp in enumerate(ARTAL):
         x = W + 165 + i * 218 - k
-        if -200 < x < W + 200: lagg(c, sp, x, MARK + 76, ut((t - T3 - .6 - i * .42) / .3), mitt=True)
+        if -200 < x < W + 200: lagg(c, sp, x, MARK + 76, ut((t - STAPLAR[i] + .15) / .3), mitt=True)
     if t >= STAMP - .12 and k < W:
         q = kl((t - STAMP + .12) / .12); lagg(c, STP, 560 - k, 985, q, 2.5 - 1.5 * q ** 2, -.16, True)
     c.restore()
@@ -208,9 +215,9 @@ def bild(t):
     for i, r in enumerate(HOOK):
         a = 1 - inut((t - T2 + .15) / .2); p = fjader((t + .30 - i * .10) / .5); lagg(c, r, 80, 310 + i * 124, a, .9 + .1 * p)
     if T2 - .05 <= t < T3:
-        ar = 1988 + 9 * ut((t - T2) / 1.45) ** 1.0; y = min(1997, int(ar + .02)); a = ut((t - T2) / .2) * (1 - inut((t - T3 + .45) / .25))
-        lagg(c, AR97 if t >= STAMP - .12 else AR[y], 366, 440, a, 1 + .14 * (1 - ut((t - STAMP + .12) / .3)) * (t >= STAMP - .12), mitt=True); textrader(c, S2T, 80, 590, 72, t, STAMP + .12, T3 - .45)
-    textrader(c, S3T, 80, 310, 80, t, T3 + .1, T4 - .4); textrader(c, S4T[:1], 80, 330, 0, t, T4 + .1, T5 - .4); textrader(c, S4T[1:], 80, 470, 0, t, T4 + .25, T5 - .4); textrader(c, S4B, 80, 610, 0, t, T4 + 1.9, T5 - .4)
+        ar = 1988 + 9 * ut((t - T2) / ROLL); y = min(1997, int(ar + .02)); a = ut((t - T2) / .2) * (1 - inut((t - T3 + .45) / .25))
+        lagg(c, AR97 if t >= STAMP - .12 else AR[y], 366, 440, a, 1 + .14 * (1 - ut((t - STAMP + .12) / .3)) * (t >= STAMP - .12), mitt=True); textrader(c, S2T, 80, 590, 72, t, TEXT2, T3 - .45)
+    textrader(c, S3T, 80, 310, 80, t, T3 + .1, T4 - .4); textrader(c, S4T[:1], 80, 330, 0, t, T4 + .1, T5 - .4); textrader(c, S4T[1:], 80, 470, 0, t, T4 + .25, T5 - .4); textrader(c, S4B, 80, 610, 0, t, KOPT, T5 - .4)
     textrader(c, S5T, 80, 560, 120, t, T5 + .1, 99, .16); textrader(c, [KOM], 80, 960, 0, t, T5 + .95, 99)
     if t > T5 + .5: lagg(c, LOG, 80, 330, inut((t - T5 - .5) / .5)); lagg(c, KALLA, 80, 1382, inut((t - T5 - .8) / .5)); lagg(c, KALLA2, 80, 1428, inut((t - T5 - .8) / .5))
     s.flush(); return cv2.add(cv2.cvtColor(np.frombuffer(s.get_data(), np.uint8).reshape(H, s.get_stride() // 4, 4)[:, :W], cv2.COLOR_BGRA2BGR), KORN)
@@ -219,7 +226,7 @@ KORN = cv2.merge([np.random.default_rng(9).integers(0, 5, (H, W), dtype=np.uint8
 
 def ljud(fil):
     sr = 44100; n = int(SLUT * sr); t = np.arange(n) / sr; ut_ = np.zeros((n, 2)); R = np.random.default_rng(1)
-    for ack, a, b in (((110, 164.8, 220, 261.6), 0, 7.2), ((87.3, 130.8, 220, 261.6), 6.4, 12), ((98, 146.8, 196, 246.9), 11.2, 16), ((110, 164.8, 220, 329.6), 15.2, SLUT + 1)):
+    for ack, a, b in (((110, 164.8, 220, 261.6), 0, T3 + .3), ((87.3, 130.8, 220, 261.6), T3 - .5, T4 + .4), ((98, 146.8, 196, 246.9), T4 - .4, T5 + .4), ((110, 164.8, 220, 329.6), T5 - .4, SLUT + 1)):
         e = np.clip((t - a) / 1.2, 0, 1) * np.clip((b - t) / 1.2, 0, 1)
         for i, f in enumerate(ack):
             for d, kan in ((-.35, 0), (.35, 1)): ut_[:, kan] += e * .042 / (1 + i * .25) * (np.sin(2 * np.pi * (f + d) * t + i) + .32 * np.sin(4 * np.pi * (f + d) * t)) * (1 + .22 * np.sin(2 * np.pi * .21 * t + i))
@@ -234,16 +241,24 @@ def ljud(fil):
     lagg_(duns(), 0, .35)
     for i, (x, h, b, d) in enumerate(KLUNGA): lagg_(ton(330 + 1000 * (1 - h / 700) * .5, .5, 9), d + .05, .07, (x - 540) / 900)
     p = -1
-    for i in range(300):
-        q = i / 200; ar = int(1988 + 9 * ut(q / 1.45) + .02)
+    for i in range(int(ROLL * 200) + 10):
+        q = i / 200; ar = int(1988 + 9 * ut(q / ROLL) + .02)
         if ar != p and ar <= 1997: lagg_(ton(1500, .06, 90), T2 + q, .12)
         p = ar
     lagg_(duns(), STAMP - .01, .95)
     for a in (T3, T4, T5): lagg_(sus(), a - .6, .16)
-    for i, (_, m) in enumerate(DATA): lagg_(ton(196 * 2 ** ((0, 0, 5, 12)[i] / 12), 1.1, 4), T3 + .75 + i * .42, .20, (i - 1.5) * .3)
+    for i, (_, m) in enumerate(DATA): lagg_(ton(196 * 2 ** ((0, 0, 5, 12)[i] / 12), 1.1, 4), STAPLAR[i], .20, (i - 1.5) * .3)
     for i in range(21): lagg_(ton(520 + 22 * i, .12, 34), T4 + .55 + i * .035, .055, (i % 7 - 3) * .2)
-    for i, f in enumerate((523.3, 659.3, 784, 1046.5)): lagg_(ton(f, .9, 5), T4 + 1.4 + i * .06, .085)
+    for i, f in enumerate((523.3, 659.3, 784, 1046.5)): lagg_(ton(f, .9, 5), GULD + .05 + i * .06, .085)
     lagg_(ton(392, 1.8, 2.2), T5 + .3, .11); lagg_(ton(587.3, 1.8, 2.2), T5 + .62, .09)
+    if ROST:   # bakgrunden sänks under talet, rösten ligger i mitten
+        tal = np.zeros(n)
+        slut_forra = 0
+        for i, st in enumerate(REPLIK):
+            r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"{ROST}/{i+1}.wav", "-af", "highpass=f=75,lowpass=f=9500,equalizer=f=220:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120", "-ar", str(sr), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout
+            r = np.frombuffer(r, np.float32).astype(float).copy(); r *= .13 / np.sqrt((r[np.abs(r) > .02] ** 2).mean()); f = min(300, len(r)); r[:f] *= np.linspace(0, 1, f); r[-f:] *= np.linspace(1, 0, f)
+            k = int(st * sr); assert k >= slut_forra, f'replik {i+1} krockar'; slut_forra = k + len(r); r = r[:n - k]; tal[k:k + len(r)] += r
+        env = np.convolve((np.abs(tal) > .01).astype(float), np.ones(sr // 3) / (sr // 3), "same"); ut_ *= (.62 - .30 * np.clip(env * 1.6, 0, 1))[:, None]; ut_ += tal[:, None]
     ut_ *= np.clip((SLUT - t) / .7, 0, 1)[:, None]; ut_ = np.tanh(ut_ * 1.5) * .82
     import wave
     with wave.open(fil, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((ut_ * 32000).astype("<i2").tobytes())
