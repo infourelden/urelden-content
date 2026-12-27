@@ -1,6 +1,22 @@
 """Musiken till berättelsen, i dub och trip hop-familjen från slutet av nittiotalet: trummorna först, rund bas som leder, orgel i baktakt, marimba, klockor och flöjt.
 Egen melodi (samma tema som i musik_spionen), egna trumfigurer, inget hämtat ur någon inspelning. Elden sprakar under alltihop."""
 from musik_elden import *
+def spu(x):
+    """samma väg som en gammal konsol: 22 kHz, få bitar, mjuk avrundning. Ger effekterna rätt korn"""
+    x = np.asarray(x, float); t = max(1e-6, np.abs(x).max()); y = filt(x, 9000, "low", 4)[::2] / t; e = np.repeat(np.sqrt(np.convolve(y ** 2, np.ones(28) / 28, "same") + 1e-6), 1); st_ = np.maximum(e, .004) / 5; y = np.round(y / st_) * st_; return filt(np.interp(np.arange(len(x)) / 2, np.arange(len(y)), y), 9500, "low", 2) * t
+def glimt(f0, steg=1.335, l=.42):
+    """ädelsten: två tunna, rena, höga toner tätt efter varandra, kort efterklang. Egna toner"""
+    def ton_(f, l_, d): x = tid(l_); return (np.sin(2 * np.pi * f * x) + .30 * np.sin(2 * np.pi * f * 2.003 * x) + .12 * np.sin(2 * np.pi * f * 2.76 * x) * np.exp(-x * 30)) * np.exp(-x * d) * np.clip(x / .002, 0, 1)
+    a, b = ton_(f0, .22, 13), ton_(f0 * steg, l, 8.5); u = np.zeros(int((.065 + l) * SR) + 8); u[:len(a)] += a * .7; i = int(.065 * SR); u[i:i + len(b)] += b; return spu(u)
+def virvel(l=.5, f0=1900, f1=5200):
+    """stigande glitter: korta tonprickar på väg uppåt, med ett sus runt om"""
+    R_ = np.random.default_rng(6); n = int(l * SR); u = svep(l, f0, f1, .8, .5) * .35
+    for k in range(int(l * 46)): i = int(k / (l * 46) * n * .92); f = f0 * (f1 / f0) ** (i / n) * R_.uniform(.94, 1.06); x = tid(.05); q = np.sin(2 * np.pi * f * x) * np.exp(-x * 70); m_ = min(len(q), n - i); u[i:i + m_] += q[:m_] * .5
+    return spu(u * np.linspace(.3, 1, n))
+def eldandning(l=.8): x = tid(l); return spu((svep(l, 420, 900, .18, 1.1) + .6 * svep(l, 1500, 2600, .15, .8)) * (.72 + .28 * np.sin(2 * np.pi * 27 * x)))
+def vingslag(): x = tid(.32); return spu(filt(np.random.default_rng(9).standard_normal(len(x)), [90, 620], "band") * np.sin(np.pi * np.clip(x / .30, 0, 1)) ** 2)
+def surr(l=.7): x = tid(l); return spu(np.tanh(3 * np.sin(2 * np.pi * (182 * x + 1.6 * np.sin(2 * np.pi * 5.5 * x)))) * (.6 + .4 * np.sin(2 * np.pi * 46 * x)) * np.sin(np.pi * x / l))
+def krasch(): x = tid(.7); R_ = np.random.default_rng(3); u = filt(R_.standard_normal(len(x)), [500, 5200], "band") * np.exp(-x * 9); [u.__setitem__(slice(i, i + len(q)), u[i:i + len(q)] + q * .5) for i, f in zip((R_.uniform(0, .25, 9) * SR).astype(int), R_.uniform(1500, 4600, 9)) for q in [np.sin(2 * np.pi * f * tid(.18)) * np.exp(-tid(.18) * 24)]]; return spu(u + .9 * np.sin(2 * np.pi * (70 * x + 5 * (1 - np.exp(-x * 30)))) * np.exp(-x * 9))
 def skriv(fil, ST, SLUT):
     a, b_, c, d, e, f, g, h, i_, j = [round(q / SLAG, 3) for q in ST[:10]]; slut = SLUT / SLAG
     tr, pe, ba, ke, kl_, st, bl, sl = Spar(SF_A), Spar(SF_B), Spar(SF_A), Spar(SF_A), Spar(SF_A), Spar(SF_A), Spar(SF_A), Spar(SF_B); D = "trum"
@@ -56,14 +72,18 @@ def skriv(fil, ST, SLUT):
     for x, niva, rum, eko, br in ((ub, .165, 0, 0, 0), (kk, .125, .02, 0, 0), (dr, .100, .06, 0, 1), (X["pe"], .046, .12, .08, 1.3), (X["sl"], .060, .20, 0, 1), (B_, .085, .02, 0, .4), (filt(X["ke"], 4000, "low", 1), .060, .14, .20, 1.1), (filt(X["kl"], 5000, "low", 1), .080, .20, .26, 1.4), (filt(X["st"], 2800, "low", 1), .046, .30, 0, 1.3), (X["bl"], .066, .30, .20, .8)): m_ = x.mean(1, keepdims=True); M.lagg((m_ + (x - m_) * br) / rms(x) * niva, 0, 1., 0, rum, eko)
     F = lambda x, t, v_=1., p=0., r=.3, e_=0.: M.lagg(x, t, v_ * .30, p, r, e_); s_ = SLAG; sp = sprak(L_); en = np.interp(np.arange(len(sp)) / SR, [0, 1, ST[4], ST[4] + 2, ST[5] - .1, ST[5], ST[6] - .1, ST[6], ST[7], ST[9], SLUT], [1.6, .8, .8, 1.5, 1.5, .4, .4, 1.6, .7, .8, 1.6]); M.lagg(sp * en[:, None], 0, .13)
     F(eldpuff(), .02, .9); F(slag_(2.2, 40), 5 * s_, 1.)
-    for q in range(7): F(klivljud(), ST[1] + q * s_ * 1.05, 1., .2 * (-1) ** q, .3)
-    for q in range(8): F(klivljud(), ST[3] + q * s_ * .8, .7, .3 * (-1) ** q, .3)
-    for q, m_ in ((ST[1] + .5, 93), (ST[1] + 1.9, 98), (ST[3] + .8, 93), (ST[7] + .6, 98), (ST[9] + 6 * s_, 93), (ST[9] + 7 * s_, 100)): F(plock(m_), q, .13, .35, .4, .4)      # eldflugan och stenarna glimtar till
+    for q in range(7): F(spu(klivljud()), ST[1] + q * s_ * 1.05, 1., .2 * (-1) ** q, .3)
+    for q in range(8): F(spu(klivljud()), ST[3] + q * s_ * .8, .7, .3 * (-1) ** q, .3)
+    for q, f_, p in ((ST[1] + .55, 2490, .3), (ST[1] + 1.35, 2795, -.3), (ST[1] + 2.2, 3135, .4), (ST[3] + .7, 2490, -.5), (ST[3] + 1.5, 2795, 0.), (ST[3] + 2.3, 3135, .5), (ST[6] + 1.1, 2490, .3), (ST[9] + 6 * s_, 2795, .3), (ST[9] + 6.5 * s_, 3135, -.3), (ST[9] + 7 * s_, 3730, .1)): F(glimt(f_), q, .20, p, .45, .3)
+    for q, v_ in ((ST[1] + .2, .10), (ST[3] + .2, .12), (ST[7] + .4, .08), (ST[9] + 8 * s_, .08)): F(surr(), q, v_, .4, .2)
+    for q in (0, .42, .84, 1.26): F(vingslag(), ST[2] + 1.0 + q, .8, .6 - q * .8, .4)
+    for q in ST[1:4] + ST[7:9]: F(virvel(.34), q - .10, .16, 0, .5, .2)      # platsbyte
+    F(virvel(1.1, 1300, 5600), ST[5] - 1.1, .42, 0, .5, .3); F(virvel(.9, 1500, 5200), ST[8] + 4 * s_ - .9, .36, 0, .5, .3); F(krasch(), ST[9] + 5 * s_, .9, 0, .4); F(eldandning(), ST[0] + .02, .9, 0, .3); F(eldandning(1.1), ST[9] + 5 * s_ + .12, .7, 0, .4)
     x0, x1 = ST[2] - .3, ST[3] + .5; x = tid(x1 - x0); fa = np.cumsum(66 * (1 + .04 * np.sin(x * 5))) / SR; mo = sum(np.sin(2 * np.pi * fa * n + n * n) / n for n in range(1, 10)); mo = filt(np.tanh(mo * .8), [70, 1100], "band") * .16 * np.clip(x / .8, 0, 1) * np.clip((x1 - x0 - x) / 1.2, 0, 1); F(mo, x0, 1., 0, .2); F(svep(1.4, 160, 800, .5), ST[2] + .7, .9)
-    for q in range(8): F(eldpuff(), ST[4] + .2 + q * 9 * s_ * .7 / 8, .5, .7 * math.sin(q * 1.3))
+    for q in range(8): F(eldandning(.6), ST[4] + .2 + q * 9 * s_ * .7 / 8, .5, .7 * math.sin(q * 1.3))
     for q, v_ in ((ST[5], 1.2), (ST[8] + 4 * s_, 1.), (ST[9] + 5 * s_, 1.4)): F(slag_(2.2, 40), q, v_)
     for q, l in ((ST[5], 1.8), (ST[8], 1.6), (ST[9] + 5 * s_, 1.8)): F(svep(l, 140, 2200, .96), q - l, .8)
-    for q in range(8): F(klivljud(), ST[6] + .1 + q * .21, .8, -.5 + q * .1, .3)
+    for q in range(8): F(spu(klivljud()), ST[6] + .1 + q * .21, .8, -.5 + q * .1, .3)
     F(svep(.5, 260, 900, .4), ST[6] + 4.2 * s_, .8); [F(svep(.16, 500, 1100, .4), ST[6] + 4.6 * s_ + q * .17, .6, .2 * (-1) ** q) for q in range(5)]
-    F(svep(1.6, 1500, 220, .04), ST[9] + 5 * s_, .7); F(krossa(), ST[9] + 5 * s_, .5, 0, .4); m = M.klar(SLUT); n = int(.5 * SR); m[-n:] *= np.linspace(1, 0, n)[:, None]
+    F(svep(1.6, 1500, 220, .04), ST[9] + 5 * s_, .7); m = M.klar(SLUT); n = int(.5 * SR); m[-n:] *= np.linspace(1, 0, n)[:, None]
     with wave.open(fil, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())

@@ -14,7 +14,7 @@ def kick(s):
     """liten rad ovanför texten: var vi är"""
     f = grot(34, 700); sp = 5; b = sum(f.getlength(c) + sp for c in s); im = Image.new("RGBA", (int(b) + 60, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 30
     d.line([(30, 32), (30 + 70, 32)], fill=(236, 60, 40, 255), width=5)
-    for c in s: d.text((x, 44), c, font=f, fill=(243, 235, 217, 255)); x += f.getlength(c) + sp
+    for c in s: d.text((x, 44), c, font=f, fill=(24, 20, 16, 255) if os.environ.get("STIL") == "tryck" else (243, 235, 217, 255)); x += f.getlength(c) + sp
     return np.asarray(im)[..., [2, 1, 0, 3]].copy(), 30, 30
 # ---------- nya tagningar
 def duon(t, D):
@@ -23,7 +23,7 @@ def duon(t, D):
     b.rita(tf(aventyrare(t, ((rx(gm), rx(.35)), (rx(-gm), rx(.35))), ((rx(-gm * .9), rx(-max(0, math.cos(fa)) * .7)), (rx(gm * .9), rx(-max(0, -math.cos(fa)) * .7)))), None, (-.1, pa(sth, 0, pz - .55) + .14 + .03 * abs(math.cos(fa)), pz - .55), 1.05)); b.rita(tf(agent(fa + 1.1, .75, .05, 0), None, (.15, pa(sth, 0, pz + 1.55) + .12, pz + 1.55))); return b.klar(.3)
 def bergen(t, D):
     """planet som en liten skugga över bergen, rakt framför glöden"""
-    b = Bild((.6 - .25 * t, -.6, -10.6), (.3, 3.0, 6), .02, 1.42, NOLL, ((-.48, .60, -.64), "fff0d0", "8490dc"), t=t); b.himmel(ALP, .1); b.tk, b.SKARPA, b.LYFT, b.SKIVA = .0040, .25, .02, .24; b.rita(S.APL); x = -8.5 + 4.1 * t; p = np.array([x, 4.0 + .28 * t + .10 * math.sin(t * 2.2), 9.]); b.bfok = 19.; b.rita(tf(plan_(t * 60, 0), ry(math.pi / 2 - .35) @ rx(-.07) @ rz(.10 + .05 * math.sin(t * 1.4)), p, 1.0)); b.rita(tf(djur.drake(t, 1.75), ry(-math.pi / 2 + .25) @ rz(-.85 + .10 * math.sin(t)), (6.6 - 2.5 * t, 8.5 + .25 * t, 12.5))); return b.klar(.25)
+    b = Bild((.6 - .25 * t, -.6, -10.6), (.3, 3.0, 6), .02, 1.42, NOLL, ((-.48, .60, -.64), "fff0d0", "8490dc"), t=t); b.himmel(S.GULD if not ELD else ALP, 1.9); b.tk, b.SKARPA, b.LYFT, b.SKIVA = .0040, .25, .02, .24; b.rita(S.APL); x = -8.5 + 4.1 * t; p = np.array([x, 4.0 + .28 * t + .10 * math.sin(t * 2.2), 9.]); b.bfok = 19.; b.rita(tf(plan_(t * 60, 0), ry(math.pi / 2 - .35) @ rx(-.07) @ rz(.10 + .05 * math.sin(t * 1.4)), p, 1.0)); b.rita(tf(djur.drake(t, 1.75), ry(-math.pi / 2 + .25) @ rz(-.85 + .10 * math.sin(t)), (6.6 - 2.5 * t, 8.5 + .25 * t, 12.5))); return b.klar(.25)
 def axeln(b, t):
     """han står utanför ringen med ryggen mot oss och ser på"""
     h_ = math.atan2(b.fw[0], b.fw[2]); fh = np.array([math.sin(h_), 0, math.cos(h_)]); r_ = np.array([math.cos(h_), 0, -math.sin(h_)]); p = b.pos + fh * 3.0 - r_ * .78; p[1] = .14 + max(0, b.pos[1] - 2.0) * .35; b.rita(tf(agent(0, 0, .02, .06 * math.sin(t * .9)), ry(h_ + math.pi), p, .98))
@@ -54,7 +54,7 @@ MANUS = [
     (med(natten, None, .75), 9, .44, "Bergen i Mexiko", [(.6, 9, [rad([("När mörkret faller", 0)]), rad([("börjar ceremonin", 1)])])]),
     (S.s7, 8, .75, None, [(.8, 8, [rad([("Resans ledare får en", 0)], 96), rad([("av sitt livs starkaste", 0)], 96), rad([("upplevelser", 1)], 96)])]),
     (S.s8, 7, .46, None, [(.3, 4.2, [rad([("Men CIA:s man", 0)], 112)]), (4.2, 7, [rad([("Men CIA:s man", 0)], 112), rad([("får diarré", 1)], 112)])]),
-    (med(S.s9, fluga(-1.3, .9, .6), .85), 9, .66, "Hemma i labbet", [(.5, 9, [rad([("Han jagar ämnet", 0)]), rad([("i svampen", 1)])]), (4.2, 9, [None, None, rad([("CIA vill ha det", 0)]), rad([("för sig självt", 0)])])]),
+    (med(S.s9, fluga(-1.3, .9, .6), .85), 9, .66, "Hemma i labbet", [(.5, 4.4, [rad([("Han jagar ämnet", 0)]), rad([("i svampen", 1)])]), (4.4, 9, [rad([("CIA vill ha det", 0)]), rad([("för sig självt", 1)])])]),
     (S.s10, 9, .50, "Schweiz", [(.4, 9, [rad([("Men Albert Hofmann", 0)], 100), rad([("hinner före", 1)], 100)]), (4.1, 9, [rad([("Han döper det till", 0)], 62)], 1235, 146)]),
     (med(S.s11, fluga(1.5, -2.6, 3.5)), 14, .60, None, [(.5, 5, [rad([("De ville styra", 0)], 112), rad([("svampen", 1)], 112)]), (6.0, 14, [rad([("Det gick inte", 0)], 124)]), (8.6, 14, [None, rad([("Den blev aldrig", 0)], 100), rad([("något ", 0), ("vapen", 4)], 100)])]),
 ]
@@ -80,7 +80,7 @@ def ruta(i, t, n=None):
     if i == 6 and t < .35: im = cv2.convertScaleAbs(im, alpha=ss(t / .35))
     if i == len(MANUS) - 1 and t > D - .5: im = cv2.convertScaleAbs(im, alpha=1 - .0 * t)
     return skriv_text(im, i, t)
-S.LOG, S.KAL = (S.LOG, text([("Källa: John Marks, 1979", 0)], 38))
+S.KAL = (np.zeros((4, 4, 4), np.uint8), 0, 0)      # källan står i bildtexten, inte i filmen (Toni 27 dec)
 def rendera(a):
     i, mapp = a; ut_, tmp = f"{mapp}/t{i:02d}.mp4", f"{mapp}/t{i:02d}.tmp.mp4"
     if os.path.exists(ut_): return

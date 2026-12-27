@@ -3,6 +3,7 @@ python3 spionen.py ut.mp4   |   python3 spionen.py --stillbilder mapp   (SCENER=
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); ARG = [os.path.abspath(a) if i and not a.startswith("--") else a for i, a in enumerate(sys.argv)]
 if os.environ.get("BIO"): import bio
 if os.environ.get("ELD"): import eld
+if os.environ.get("STIL"): import stilval as eld
 from varld import *
 from multiprocessing import Pool
 TAKT = 60 / 120 * 4; SLAG = TAKT / 4; START = [b * TAKT for b in (0, 1.5, 3, 4.5, 5.5, 6.5, 7.5, 9, 10, 11.5, 12.5)]; SLUT = 14.5 * TAKT
@@ -60,13 +61,13 @@ def sikte(im, x, y, r, rot, a=1., hop=0.):
         for k in range(4): cv2.ellipse(im, (x, y), (r, r), d, k * 90 + 14, k * 90 + 76, c, tj, cv2.LINE_AA)
         for k in range(4): q = rot + k * math.pi / 2; cs, sn = math.cos(q), math.sin(q); cv2.line(im, (int(x + cs * r * .72), int(y + sn * r * .72)), (int(x + cs * r * 1.22), int(y + sn * r * 1.22)), c, tj, cv2.LINE_AA)
     return im
-if ELD: sikte = eld.sikte
+if ELD or os.environ.get("STIL"): sikte = eld.sikte
 # ---------- texter
 _ = lambda s, st=100: [text([(q, tn) for q, tn in rad], st) for rad in s]
 T_ = {1: [text([("CIA ville göra", 0)], 116), text([("magisk svamp", 1)], 126), text([("till ett ", 0), ("vapen", 4)], 116)], 2: _([[("1956 får CIA med", 0)], [("en egen man", 1)], [("på svampresan", 0)]]), 3: _([[("Planet är ", 0), ("för tungt", 4)], [("Kanjonen är ", 0), ("trång", 4)]], 96),
       4: _([[("Piloten", 0)], [("tvärsvänger", 1)]], 120), 5: _([[("och landar på en", 0)], [("bergssluttning", 1)]], 100), 6: _([[("Efter mörkrets inbrott", 0)], [("börjar ceremonin", 1)]], 86), 7: _([[("Resans ledare får en", 0)], [("av sitt livs starkaste", 0)], [("upplevelser", 1)]], 92),
       8: _([[("CIA:s man får", 0)], [("diarré", 3)]], 118), 9: _([[("Hemma jagar han ämnet", 0)], [("CIA vill ha det", 0)], [("för sig självt", 1)]], 88), 10: _([[("Men en schweizare", 0)], [("hinner före", 1)]], 100), 11: _([[("Svampen gick inte", 0)], [("att styra", 1)]], 104), 12: _([[("Den blev aldrig", 0)], [("något ", 0), ("vapen", 4)]], 112)}
-PSI = text([("PSILOCYBIN", 2)], 132); KAL = text([("Källa: John Marks, 1979", 0)], 40); LOG = eld.logga() if ELD else text([("UR ELDEN", 1)], 58)
+PSI = text([("PSILOCYBIN", 2)], 132); KAL = text([("Källa: John Marks, 1979", 0)], 40); LOG = eld.logga() if ELD or os.environ.get("STIL") else text([("UR ELDEN", 1)], 58)
 # ---------- scener. t = tid i scenen, D = scenens längd
 def s1(t, D):
     q = ut(t / 1.5); hit = t - 3 * SLAG; z = -15.5 + 5.0 * q + 1.0 * ut(hit / .3) * (hit > 0); a = .20 - .28 * q; b = Bild((z * -math.sin(a), 1.7 + .5 * q, z * math.cos(a)), (0, 4.0, 0), .05 * math.sin(t), 1.42, t=t, ljus=LJ, dimma=NOLL); glanta(b, t, .8 * math.exp(-5 * hit) if hit > 0 else 0); im = b.klar(.3); x, y, _z = b.proj((0, 3.5, 0)); la = hit > 0; r = 560 - 330 * ss(t / (3 * SLAG)) if not la else 230 - 30 * math.exp(-6 * hit) * math.sin(hit * 26)

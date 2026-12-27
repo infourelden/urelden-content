@@ -9,7 +9,7 @@ if not os.path.exists(_so) or os.path.getmtime(_so) < max(os.path.getmtime(f"{HA
     subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", "-w", f"{HAR}/bio.c", "-o", _so + str(os.getpid()), "-lm"], check=True); os.replace(_so + str(os.getpid()), _so)
 _p, _f = v._p, v._f; B = ctypes.CDLL(_so); FJALL = 17; NM = 20; w, h = v.w, v.h
 # per material: brusets frekvens, höjd, texturens höjd, genomlysning, naturton rgb, hur mycket den tar över   +  råhet
-_MP = {0: (26, .0010, 0, .12, 1, 1, 1, 0, .48), 1: (5.5, .050, .03, 0, .78, .98, .30, .80, .92), 2: (2.2, .110, .05, 0, 1.25, 1.02, .78, .86, .80), 3: (9, .010, .050, 0, 1.12, 1.0, .84, .72, .55), 4: (7, .010, .035, .85, 1, 1, 1, 0, .30), 5: (7, .022, .02, 0, 1.2, .95, .7, .7, .80), 6: (18, .0030, .004, .10, 1, 1, 1, 0, .85),
+_MP = {0: (26, .0010, 0, .12, 1, 1, 1, 0, .48), 1: (5.5, .050, .03, 0, .82, .96, .42, .80, .92), 2: (2.2, .110, .05, 0, 1.25, 1.02, .78, .86, .80), 3: (9, .010, .050, 0, 1.12, 1.0, .84, .72, .55), 4: (7, .010, .035, .85, 1, 1, 1, 0, .30), 5: (7, .022, .02, 0, 1.2, .95, .7, .7, .80), 6: (18, .0030, .004, .10, 1, 1, 1, 0, .85),
        7: (1, 1, 0, 0, .18, 1.25, 1.35, .75, .07), 8: (9, .030, .02, .45, .70, 1.0, .42, .45, .80), 9: (16, .018, .03, .15, 1.15, 1, .7, .4, .90), 10: (8, .004, .02, .7, 1, 1, 1, 0, .60), 11: (3, .02, 0, .5, 1, 1, 1, 0, .35), 12: (6, .010, .045, 0, 1.1, 1, .86, .55, .70), 13: (8, .007, .012, 0, 1.1, 1.02, .86, .45, .38),
        14: (1, 0, 0, 0, 1, 1, 1, 0, 1), 15: (3.2, .050, 0, 0, 1.18, 1.0, .70, .55, .90), 16: (6, 0, 0, .8, .85, 1.0, .30, .6, .7), 19: (1, 0, 0, .9, 1, 1, 1, 0, .16), 18: (4, .035, 0, 0, 1.15, 1.0, .82, .80, .75), 17: (.55, .50, 0, 0, 1.1, 1.02, .92, .62, .85)}
 MP = np.zeros(NM * 9, np.float32)
@@ -23,14 +23,19 @@ def _lut(m):
         p = m[0].reshape(-1, 3); e = p[:, 1] / np.linalg.norm(p, axis=1); c = m[1].reshape(-1, 3); g = np.linspace(0, 1, 16); L_ = np.array([(c * (k := np.exp(-((e - q) / .07) ** 2) + 1e-9)[:, None]).sum(0) / k.sum() for q in g]); lu = L_ @ [.3, .59, .11]; L_ = lu[:, None] + (L_ - lu[:, None]) * .92; _him[id(m)] = (np.ascontiguousarray(lin(L_), np.float32), lu[0] < .45, m, lu[0])
     return _him[id(m)][:2]
 class Bio(Bild):
-    ELD = False; SKIVA = .27; EXP = 1.; KVAR = .12; DIS = 1.; FIGUR = .30; KROK = None; LAMPOR = (); FOKUS = None; SKARPA = 1.; LYFT = .02; ramnr = 0; sub = 0; himm = None
+    ELD = False; SKIVA = .27; EXP = 1.; KVAR = .12; DIS = 1.; FIGUR = .30; KROK = None; SVAMPGLOD = 0.; MALAD = 0.; NATTSTIL = False; EFTER = None; LAMPOR = (); FOKUS = None; SKARPA = 1.; LYFT = .02; ramnr = 0; sub = 0; himm = None
     def __init__(s, pos, mal, roll=0., f=1.5, dimma=("ff9a6a", .004, 20), ljus=((.4, .6, -.5), "ffe2b0", "8f86c8"), fokus=None, radie=16., t=0.):
         Bild.__init__(s, pos, mal, roll, f, dimma, ljus, fokus, radie, t); s.mal, s.lj = np.array(mal, float), ljus; s.lampor = []; s.bfok = None; s.tk = None
-    def himmel(s, m, vrid=0.): s.himm = m; return s
+    def himmel(s, m, vrid=0.):
+        s.himm = m
+        if s.MALAD: s.M.insert(0, (tf(m, ry(vrid), s.pos), True))      # den målade himlen: utdragna trianglar med färgen i hörnen
+        return s
     def rita(s, m, skugga=False): s.M.append((m, True)); return s
+    def _mat(s, ib): q = np.empty((h, w), np.uint8); B.matr(_p(ib), _p(q), w * h); return q if (w, h) == (W, H) else cv2.resize(q, (W, H), interpolation=cv2.INTER_NEAREST)
     def klar(s, blom=.55):
         if s.KROK is not None: s.KROK(s)
         inne = s.himm is None; sk, natt = (np.zeros((16, 3), np.float32) + lin(hx(s.lj[2])).astype(np.float32) * .25, False) if inne else _lut(s.himm)
+        if s.NATTSTIL and not inne: natt = True; g_ = np.linspace(0, 1, 16)[:, None]; sk = np.ascontiguousarray(lin(hx('2a5a86') * (1 - g_) ** 1.6 + hx('0c1a3c') * (1 - (1 - g_) ** 1.6)) * 1.15, np.float32)
         l = np.array(s.lj[0], float)
         if not inne and not natt: l = np.array([l[0] * 1.0, l[1] * .62, -l[2]])      # motljus: solen framför oss, så att kanter och tunna ytor lyser
         if natt: l = np.array([-.42, .52, .74])
@@ -50,18 +55,20 @@ class Bio(Bild):
                 if len(m[0]) > 2500 and len(_sta) < 24: _sta[id(m)] = q
             B.geo2(_p(q[0]), _p(q[1]), _p(q[2]), _p(q[3]), _p(q[4]), len(q[0]), _p(cam), w, h, _p(zb), _p(ib)); len(q[5]) and B.skugga(_p(q[5]), len(q[5]), _p(lm), _p(sm), SM)
         if s.ELD and not inne and s.tk is None: s.tk = .015
-        la = np.ascontiguousarray(s.lampor if s.lampor else np.zeros((1, 7)), np.float32); tk = s.tk if s.tk is not None else (.003 if inne else .011 if natt else .0085 * float(np.clip(.62 / _him[id(s.himm)][3], .5, 1))); par = np.array([inne, natt, tk, s.t, len(s.lampor), s.sub * 2.1 + s.ramnr * 1.3, 1., s.ELD, s.SKIVA, s.FIGUR], np.float32); ca = (_p(cam),)
+        la = np.ascontiguousarray(s.lampor if s.lampor else np.zeros((1, 7)), np.float32); tk = s.tk if s.tk is not None else (.003 if inne else .011 if natt else .0085 * float(np.clip(.62 / _him[id(s.himm)][3], .5, 1))); par = np.array([inne, natt, tk, s.t, len(s.lampor), s.sub * 2.1 + s.ramnr * 1.3, 1., s.ELD, s.SKIVA, s.FIGUR, s.SVAMPGLOD, 0. if s.ELD else s.MALAD], np.float32); ca = (_p(cam),)
         B.bild2(_p(fb), _p(nb), w, h, _p(cam), _p(L6), _p(zb), _p(ib), _p(sm), SM, _p(lm), _p(TEX), TS, _p(TSK), _p(MP), _p(sk), _p(la), _p(par))
         w2, h2 = w // 2, h // 2; ao = np.empty((h2, w2), np.float32); B.vra(_p(zb), _p(nb), w, h, _f(f), _p(cam), _p(ao), w2, h2, _f(s.sub * 1.7)); ao = cv2.resize(cv2.GaussianBlur(ao, (0, 0), 1.6), (w, h), interpolation=cv2.INTER_LINEAR)
-        w4, h4 = w // 4, h // 4; vo = np.empty((h4, w4, 4), np.float32); B.dis(_p(zb), w, h, _p(cam), _p(L6), _p(sm), SM, _p(lm), _p(sk), _p(par), _p(vo), w4, h4, _p(la)); vo = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(vo, (0, 0), 1.8), (w, h), interpolation=cv2.INTER_LINEAR)); B.blanda(_p(fb), _p(vo), _p(ao), w * h)
+        w4, h4 = w // 4, h // 4; vo = np.empty((h4, w4, 4), np.float32); B.dis(_p(zb), w, h, _p(cam), _p(L6), _p(sm), SM, _p(lm), _p(sk), _p(par), _p(vo), w4, h4, _p(la)); vo = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(vo, (0, 0), 1.8), (w, h), interpolation=cv2.INTER_LINEAR)); hm = (zb < 2e-4) if s.MALAD and not s.ELD and not inne else None; hk = fb[hm] if hm is not None else None; B.blanda(_p(fb), _p(vo), _p(ao), w * h)
+        if hm is not None: fb[hm] = hk * .86 + fb[hm] * .14      # den målade himlen ska synas, inte dränkas i dimman
         if s.ELD and not inne: s.glodkorn()
         if s.A: V_, c = k32(np.concatenate([q[0] for q in s.A])), k32(np.concatenate([q[1] for q in s.A]) ** 1.6 * 1.7); g0 = np.zeros(5, np.float32); B.ljus(_p(V_), _p(c), len(V_), _p(cam), _p(g0), _p(fb), _p(zb), w, h, 0)
         # skärpedjup
-        zf = float((s.mal - s.pos) @ s.fw) if s.bfok is None else s.bfok; co = np.empty((h, w), np.float32); B.suddmatt(_p(zb), _p(co), w * h, _f(zf), _f(.48 * s.SKARPA)); co = cv2.GaussianBlur(cv2.dilate(cv2.resize(co, (w4, h4), interpolation=cv2.INTER_AREA), np.ones((3, 3))), (0, 0), 2); co = np.ascontiguousarray(cv2.resize(co, (w, h))); kv = cv2.resize(fb, (w2, h2), interpolation=cv2.INTER_AREA); b1 = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(kv, (0, 0), 2.0), (w, h))); b2 = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(cv2.resize(kv, (w4, h4), interpolation=cv2.INTER_AREA), (0, 0), 3.4), (w, h))); B.djup(_p(fb), _p(b1), _p(b2), _p(co), w * h)
+        zf = float((s.mal - s.pos) @ s.fw) if s.bfok is None else s.bfok; co = np.empty((h, w), np.float32); B.suddmatt(_p(zb), _p(co), w * h, _f(zf), _f(.48 * s.SKARPA)); co = cv2.GaussianBlur(cv2.dilate(cv2.resize(co, (w4, h4), interpolation=cv2.INTER_AREA), np.ones((3, 3))), (0, 0), 2); co = np.ascontiguousarray(cv2.resize(co, (w, h))); kv = cv2.resize(fb, (w2, h2), interpolation=cv2.INTER_AREA); b1 = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(kv, (0, 0), 2.0), (w, h))); b2 = np.ascontiguousarray(cv2.resize(cv2.GaussianBlur(cv2.resize(kv, (w4, h4), interpolation=cv2.INTER_AREA), (0, 0), 3.4), (w, h))); hk = fb[hm] if hm is not None else None; B.djup(_p(fb), _p(b1), _p(b2), _p(co), w * h)
+        if hm is not None: fb[hm] = hk
         # glöd och exponering
         li = cv2.resize(fb, (w // 8, h // 8), interpolation=cv2.INTER_AREA); lu = li @ np.array([.3, .59, .11], np.float32); mi = lu[h // 24:]; ex = float(np.clip(.205 / np.exp(np.log(mi + .004).mean()), .45, 1.5 if natt else 4.5)) ** .85 * (.62 if natt else 1.); ex = s.EXP if s.ELD else ex; tr = 1.05 / ex; bl = li * (np.clip(lu - tr, 0, 6) / np.maximum(lu, 1e-3))[..., None]; bl = sum(k * cv2.GaussianBlur(bl, (0, 0), q) for q, k in ((2, .30), (6, .22), (18, .16))); fb += cv2.resize(bl, (w, h)); fb = np.ascontiguousarray(fb)
         if s.ELD: o = np.empty((h, w, 3), np.uint8); B.ton3(_p(fb), _p(o), w, h, _f(s.EXP), s.ramnr * 4 + s.sub, _f(s.KVAR)); return o if (w, h) == (W, H) else cv2.resize(o, (W, H), interpolation=cv2.INTER_AREA)
-        o = np.empty((h, w, 3), np.uint8); B.ton2(_p(fb), _p(o), w, h, _f(ex), s.ramnr * 4 + s.sub); return o if (w, h) == (W, H) else cv2.resize(o, (W, H), interpolation=cv2.INTER_AREA)
+        o = np.empty((h, w, 3), np.uint8); B.ton2(_p(fb), _p(o), w, h, _f(ex), s.ramnr * 4 + s.sub); o = o if (w, h) == (W, H) else cv2.resize(o, (W, H), interpolation=cv2.INTER_AREA); return o if s.EFTER is None else s.EFTER(o, 1 / np.maximum(zb, 1e-4), nb, s._mat(ib))
 FT = {0: "ffffff", 1: "ffc458", 2: "ffc458", 3: "a8d86a", 4: "ff6248"}
 def text(delar, st, bredd=850):
     """filmens text: ren, vit, med en mjuk skugga"""

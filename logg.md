@@ -308,3 +308,5 @@
 - 21:45 Uppföljning: alla poster 27 dec publicerade, nattkörningen lyckades 21:29, tre poster bokade 28 dec.
 - 22:15 Toni: människofigurerna var för mycket Nintendo. Bytta mot egna kantiga djur (djur.py): hägern är CIA:s man, valrossen resans ledare, bocken schweizaren. Musiken gjord om till en basledd dub-groove med egen melodi (musik_groove.py). Små hälsningar: ädelstenar, eldfluga, drake i glöden. Inga figurer, ljud eller melodier ur något spel.
 - 22:16 Toni vill att redigeringslagren sparas som en återanvändbar funktion, även utanför Ur Elden, och att den går att bygga ut. Blir en egen färdighet (filmlager).
+- 22:36 Toni osäker på den mörka orange stilen och ville se tre stilar som stillbilder i stället för hela filmer. Källraden ska inte stå i videon, bara i bildtexten. Valde stil 1, skymning (22:42), men himlen och ljudeffekterna ska ligga så nära den gamla spelkänslan som det går. Gjort: målad himmel av utdragna trianglar (MALAD i bio.py), egna effekter i 22 kHz (musik_groove.py). Arbetssätt framåt: skisser först, film sedan.
+- 22:45 Idé på vänt: larmhooken med vändning, se ideer.md.
