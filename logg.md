@@ -265,3 +265,12 @@
 - 23:56 Toni: loggan låg inte i linje med 1/6 i hans vy. Med Commercial Music-raden beskär TikTok cirka 40 px mer upptill, så LOGO_Y flyttades från TOP+39 till TOP+78. Kopplingarna och lyckopillren (de två köade posterna med logga) omrenderades med sina egna bakgrunder.
 - Toni bad om två poster till direkt: kopplingarna publicerades 23:59, Harvard 00:12. Nya tider 27 dec: 10:00 lyckopillren, 12:00 toleransen, 19:00 monstret. 28 dec 15:00 namnet.
 - 00:01 Fel av mig: flytten av loggan byggde på en enda skärmdump (migränposten). Kopplingarnas skärmdump visade att den gamla placeringen TOP+39 linjerade med 1/6, och att den nya låg för lågt. TikTok beskär olika mycket från post till post, så en skärmdump räcker inte. Återställt till TOP+39 och lyckopillren omrenderad igen. Kopplingarna var redan publicerad med den låga loggan.
+
+## 2026-12-27 Djupanalys av alla 196 poster (Zernio + Metricool, data/djupanalys_2026-12-27.csv)
+- Slutläst är det som hänger ihop med allt: 8 av 9 poster över 1100 visningar hade minst 15 % slutläst. Följare per 1000 visningar: 0,31 (under 5 %), 0,59 (5 till 10), 1,06 (10 till 15), 1,31 (15 till 20), 1,63 (20 och uppåt).
+- Ämne: "Lag & svampen här" bäst (17 poster, 5 av 9 toppar, slutläst 18 % i median). "Allmän psykologi" sämst (27 poster, 0 kommentarer, 0 toppar, slutläst 5,5 %).
+- Andelen nya tittare har fallit från 80 % i mitten av oktober till 25 % vecka 51. Tre poster per dag gav cirka 715 nya personer per dag, fyra till sex gav cirka 696 (20 nov till 20 dec, 6 respektive 11 dagar).
+- 13 poster under 300 visningar, 9 av dem när minst 8 poster lagts ut på 48 timmar. De var inte dåliga: flera hade 17 till 45 % slutläst men visades nästan bara för folk som redan sett oss.
+- V4 mot V1 till V3 (4 till 15 dec): kommentarer 2,33 mot 0,72, delningar 1,60 mot 0,62, följare 0,73 mot 0,41 per 1000 visningar, slutläst 10,1 mot 7,9 %. Visningsfallet började 15 dec, dagen före V4.
+- Tid och veckodag: ingen skillnad att bry sig om. Sök ger 0,07 % av visningarna.
+- Förslag till Toni, väntar på hans ja: en "lag & svampen här"-post om dagen, ingen allmän psykologi, tre poster per dag i två veckor som test. Inget av detta är infört i PIPELINE.
