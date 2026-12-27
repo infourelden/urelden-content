@@ -20,8 +20,13 @@ STILAR = ("bild", "omslag", "arkiv", "siffra", "fraga")
 # till y 265, bildräknaren "1/6" ligger uppe till höger (x>940, y 300-355) och ikonerna till höger (x>950, y>1230).
 # Allt viktigt ska ligga inom x 80-920 och y 290-1470. Egna sidnummer visas inte, TikTok visar redan 1/6.
 TOP, BOTTOM, RIGHT = 290, 1470, 920
-# Loggan ska ligga i linje med TikToks bildräknare "1/6" uppe till höger (Toni 2026-12-18). Mitten cirka y 345. Kontrollerat 26-27 dec: TOP+39 linjerar i två olika poster i profilvyn; flytta inte på grund av en enskild skärmdump, kontrollera mot minst två poster först
-LOGO_Y = TOP + 39
+# HUVUDRADEN (Toni 2026-12-27): logga, arkivrad och serierad ska ligga i linje med TikToks räknare "1/6" och aldrig
+# nudda sökfältet. TikTok visar bilden i två lägen. Utan låtrad under bildtexten: sökfältet slutar vid y 286 och räknaren
+# har mitten vid 347. Med låtrad (♫) flyttas bilden upp 38 px: sökfältet slutar vid 325 och räknaren har mitten vid 385.
+# Vi kan inte styra vilket läge det blir, så mitten på raden ligger vid HUVUD = 362 som fungerar i båda.
+# Flytta inte raden på grund av en enskild skärmdump utan att först kolla om låtraden syns i den.
+HUVUD = 362
+LOGO_Y = HUVUD - 16
 
 
 def tt(size, w=700, wdth=100):
@@ -101,6 +106,7 @@ def draw_lines(img, lines, font, x, y, color, lh, hl=None):
                 s = " ".join(seg); sw = font.getlength(s)
                 if hl[0] == "box":
                     pad = font.size * 0.16
+                    if i: cx += font.size * 0.07          # luft mellan rutan och orden bredvid
                     aa_rrect(img, (cx - pad, y + font.size * 0.08, cx + sw + pad, y + asc + desc * 0.55), font.size * 0.12, fill=hl[1] + (255,))
                     col = hl[2]
                 else:
@@ -108,7 +114,7 @@ def draw_lines(img, lines, font, x, y, color, lh, hl=None):
                     col = color
                 d = ImageDraw.Draw(img)
                 d.text((cx, y), s, font=font, fill=col)
-                cx += sw + sp; i = j
+                cx += sw + sp + (font.size * 0.09 if hl[0] == "box" else 0); i = j
             else:
                 col = hl[1] if (h and hl and hl[0] == "text") else color
                 d.text((cx, y), w, font=font, fill=col)
@@ -168,7 +174,25 @@ def bild_hook(bg, h):
     return img
 
 
+def bild_fraga(bg, text):
+    """Sista sliden när den är en fråga (Toni 2026-12-27): ska bryta mönstret så att tittaren stannar och tänker ut
+    ett svar. Fotot är skarpt och mörkt, frågan är stor utan svarta rutor och nyckelorden ligger i en gul ruta."""
+    img = ImageEnhance.Color(ImageEnhance.Brightness(bg).enhance(0.40)).enhance(0.55).convert("RGBA")
+    q = Image.new("RGBA", (W, H), (0, 0, 0, 0)); qf = tt(1250, 900, 92)
+    ImageDraw.Draw(q).text((W / 2 + 120, 880), "?", font=qf, fill=GOLD + (34,), anchor="mm"); img = Image.alpha_composite(img, q)
+    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 900, 92), 840, 720, 118, 1.16, 0.4)
+    y = (HUVUD + 90 + BOTTOM - th) / 2 - 30
+    d = ImageDraw.Draw(img); lab = "DIN TUR"; lf = tt(36, 800)
+    aa_rrect(img, (80, y - 96, 80 + lf.getlength(lab) + 44, y - 36), 30, fill=RED + (255,)); ImageDraw.Draw(img).text((102, y - 88), lab, font=lf, fill=(255, 255, 255))
+    for b in blocks:
+        y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("box", GOLD, INK)) + int(f.size * 0.4)
+    ImageDraw.Draw(img).text((80, y + 8), "Tänk efter en sekund. Vad svarar du?", font=tt(44, 500), fill=(214, 206, 192))
+    logo(ImageDraw.Draw(img), img, 80, LOGO_Y, 30, (255, 255, 255), FL_CREAM)
+    return img
+
+
 def bild_slide(bg, text, nr, tot):
+    if nr == tot and text.strip().endswith("?"): return bild_fraga(bg, text)
     img = ImageEnhance.Brightness(bg).enhance(0.62).filter(ImageFilter.GaussianBlur(3)).convert("RGBA")
     f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), 840, 1000, 64, 1.5, 0.66)
     y = (TOP + 80 + BOTTOM - th) / 2
@@ -227,6 +251,11 @@ def omslag_hook(bg, h, datum):
     return img
 
 
+def med_punkt(text):
+    """Tidningsstilen skriver hela meningar med punkt (Toni 2026-12-27)."""
+    return "\n".join(r if not r.strip() or r.strip()[-1] in ".?!:]…" else r.rstrip() + "." for r in text.split("\n"))
+
+
 def omslag_slide(bg, h, text, nr, tot):
     img = grain(Image.new("RGB", (W, H), (240, 232, 214)), 40).convert("RGBA")
     strip = ImageOps.fit(bg, (W, 460), Image.LANCZOS, centering=(0.5, 0.6))
@@ -234,9 +263,10 @@ def omslag_slide(bg, h, text, nr, tot):
     d = ImageDraw.Draw(img)
     sf = tt(30, 700)
     serie, _, n = h["stampel"].rpartition("#")
-    d.text((80, TOP + 10), f"{serie.strip()} · NR {n.strip()}", font=sf, fill=INK)
-    d.line([(80, TOP + 56), (RIGHT - 20, TOP + 56)], fill=INK, width=2)
-    y0 = TOP + 120; y = y0
+    d.text((80, HUVUD - 19), f"{serie.strip()} · NR {n.strip()}", font=sf, fill=INK)
+    d.line([(80, HUVUD + 27), (RIGHT - 20, HUVUD + 27)], fill=INK, width=2)
+    y0 = HUVUD + 72; y = y0
+    text = med_punkt(text)
     if text.startswith("["):                                 # [1962] ger ett stort tal överst
         big, text = text[1:].split("]", 1); text = text.strip()
         d.text((70, y0 - 30), big, font=fr(260, 700), fill=RED); y = y0 + 320
@@ -309,7 +339,7 @@ def ram(img, h, x, y, w, ang):
     return False
 
 
-def arkiv_header(d, h, size=42, y=TOP + 20):
+def arkiv_header(d, h, size=42, y=HUVUD - 31):
     mf = mono(size)
     for l in ["UR ELDENS ARKIV", f"PLATS: {h['plats'].upper()}", f"ÅR: {h['ar']}"]:
         d.text((80, y), l, font=mf, fill=SEPIA); y += int(size * 1.1)
@@ -360,7 +390,7 @@ def arkiv_hook(bg, h):
 def arkiv_slide(bg, h, text, nr, tot, reveal=False):
     img = paper_bg()
     d = ImageDraw.Draw(img)
-    d.text((80, TOP + 20), f"UR ELDENS ARKIV · {h['plats'].upper()} · {h['ar']}", font=mono(36), fill=SEPIA)
+    d.text((80, HUVUD - 27), f"UR ELDENS ARKIV · {h['plats'].upper()} · {h['ar']}", font=mono(36), fill=SEPIA)
     y = TOP + 140
     if reveal:
         y = typed(img, h["rad"], h["dolt"], y, 54, True) + 80
@@ -433,13 +463,13 @@ def chat_bg(bg, skarp=False):
 
 def chat_head(img, sub):
     cx = W // 2   # mitten av bilden (rättat 2026-12-17, låg 40 px till vänster)
-    aa_rrect(img, (cx - 46, TOP + 20, cx + 46, TOP + 112), 46, fill=CREAM + (255,))
+    aa_rrect(img, (cx - 46, TOP + 48, cx + 46, TOP + 140), 46, fill=CREAM + (255,))
     fl = FL_DARK.crop(FL_DARK.getbbox()); fl = fl.resize((int(46 * fl.width / fl.height), 46))
-    img.alpha_composite(fl, (int(cx - fl.width / 2), TOP + 42))
+    img.alpha_composite(fl, (int(cx - fl.width / 2), TOP + 70))
     d = ImageDraw.Draw(img)
     hf, sf = tt(40, 800), tt(30, 500)
-    d.text((cx - hf.getlength("Fråga Ur Elden") / 2, TOP + 130), "Fråga Ur Elden", font=hf, fill=(255, 255, 255))
-    d.text((cx - sf.getlength(sub) / 2, TOP + 182), sub, font=sf, fill=(200, 200, 200))
+    d.text((cx - hf.getlength("Fråga Ur Elden") / 2, TOP + 156), "Fråga Ur Elden", font=hf, fill=(255, 255, 255))
+    d.text((cx - sf.getlength(sub) / 2, TOP + 206), sub, font=sf, fill=(200, 200, 200))
 
 
 def dots(img, y):
@@ -453,7 +483,7 @@ def fraga_hook(bg, h):
     img = chat_bg(bg, skarp=True)
     chat_head(img, h.get("etikett", "Du frågar, vi svarar"))
     f = tt(62, 650)
-    y = bubble(img, h["fraga"], TOP + 300, False, f) + 30
+    y = bubble(img, h["fraga"], TOP + 316, False, f) + 30
     for a in h["svar"]:
         y = bubble(img, a, y, True, f)
     dots(img, y)
@@ -469,7 +499,7 @@ def fraga_slide(bg, h, text, nr, tot, sista):
         tot_h = sum(len(wrap(p, f, 700)) * int(f.size * 1.3) + 62 for p in paras)
         if tot_h < BOTTOM - TOP - 420 or f.size <= 46: break
         f = tt(f.size - 2, 650)
-    y = TOP + 300
+    y = TOP + 316
     # Logiken i chatten (Toni 2026-12-17): grått = den som frågar, orange = Ur Elden. Prickarna betyder att
     # Ur Elden skriver mer, så sista sliden är Ur Eldens egen fråga i orange, och sedan tittarens tur:
     # ett tomt svarsfält med markör som pekar mot kommentarerna.
@@ -478,9 +508,10 @@ def fraga_slide(bg, h, text, nr, tot, sista):
     if not sista:
         dots(img, y)
     else:
-        # Svarsfältet ligger längst ner som en riktig chattruta (Toni 2026-12-18), inom säker yta
+        # Svarsfältet ligger längst ner, precis ovanför TikToks prickar (Toni 2026-12-27): lika mycket luft mellan
+        # fältet och prickarna som mellan prickarna och kontonamnet. Prickarna ligger vid y 1636 utan låtrad, 1599 med.
         fx0, fx1 = 80, RIGHT
-        fy = BOTTOM - 124
+        fy = 1562 - 116
         d = ImageDraw.Draw(img)
         d.text((fx0 + 10, fy - 62), "Din tur", font=tt(38, 700), fill=(225, 225, 225))
         aa_rrect(img, (fx0, fy, fx1, fy + 116), 58, fill=(255, 255, 255, 238))
