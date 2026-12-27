@@ -4,12 +4,29 @@ Kräver: apt-get install fluidsynth musescore-general-soundfont-lossless fluid-s
 import numpy as np, wave, math, subprocess, tempfile, os, random
 import mido
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 44100; R = np.random.default_rng(5); RR = random.Random(3); BPM = 112; SLAG = 60 / BPM; TPB = 480
+SR = 44100; R = np.random.default_rng(5); RR = random.Random(3); BPM = 120; SLAG = 60 / BPM; TPB = 480
 SF_A, SF_B = "/usr/share/sounds/sf2/MuseScore_General_Full.sf2", "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 def tid(l): return np.arange(int(l * SR)) / SR
 def filt(x, f, typ="low", o=2): return sosfilt(butter(o, f, typ, fs=SR, output="sos"), x, axis=0)
 def lasw(f):
     with wave.open(f) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(float) / 32768
+def under(ev, L, prog=None):
+    """en rund underbas som följer basstämman, som i dub: sinus med lite värme, mjuk början"""
+    ut = np.zeros(int(L * SR)); pa_ = {}
+    for a, _, e in sorted((q for q in ev if q[2].type in ("note_on", "note_off")), key=lambda q: (q[0], q[1])):
+        if e.type == "note_on": pa_[(e.channel, e.note)] = (a, e.velocity)
+        elif (e.channel, e.note) in pa_:
+            b, v = pa_.pop((e.channel, e.note)); l = max(.16, (a - b) * SLAG * 1.15); x = tid(l + .08); no = e.note
+            while no > 45: no -= 12
+            f = 440 * 2 ** ((no - 69) / 12) * (1 + .5 * np.exp(-x * 70)); p = 2 * np.pi * np.cumsum(f) / SR; k = np.tanh(1.5 * np.sin(p) + .25 * np.sin(2 * p)) * np.clip(x / .006, 0, 1) * np.clip((l + .08 - x) / .08, 0, 1) * (.62 + .38 * np.exp(-x * 5)) * v / 110; i = int(b * SLAG * SR); k = k[:max(0, len(ut) - i)]; ut[i:i + len(k)] += k
+    return filt(ut, 260)
+def kick(ev, L):
+    """torr, tung kropp under varje bastrumma och ett kort papprigt klapp i virveln"""
+    ut = np.zeros(int(L * SR)); x = tid(.26); k = np.sin(2 * np.pi * (52 * x + 4.2 * (1 - np.exp(-x * 34)))) * np.exp(-x * 13); y = tid(.16); v_ = filt(RB.standard_normal(len(y)), [700, 3400], "band") * np.exp(-y * 30) + .7 * np.sin(2 * np.pi * (188 * y + 1.2 * (1 - np.exp(-y * 60)))) * np.exp(-y * 26)
+    for a, _, e in ev:
+        if e.type == "note_on" and e.note in (36, 38) and e.velocity > 60: w = k if e.note == 36 else v_ * .55; i = int(a * SLAG * SR); w = w[:max(0, len(ut) - i)]; ut[i:i + len(w)] += w * (e.velocity / 110) ** 1.5
+    return ut
+RB = np.random.default_rng(8)
 class Spar:
     """en grupp instrument som spelas in för sig och mixas för sig"""
     def __init__(s, sf=SF_A): s.ev, s.prog, s.sf = [], {}, sf
@@ -47,11 +64,11 @@ def glid(f0, f1, l, vib=0): x = tid(l); f = f0 * (f1 / f0) ** (x / l) * (1 + vib
 def duns(l=1.2): x = tid(l); return np.sin(2 * np.pi * (40 * x + 7 * (1 - np.exp(-x * 22)))) * np.exp(-x * 4.5) + .30 * filt(R.standard_normal(len(x)), 1400) * np.exp(-x * 16)
 def kristall(m, l=1.1):
     """glasklar klang: otonala övertoner som i ett kristallglas, med ett kort anslag"""
-    x = tid(l); f = 440 * 2 ** ((m - 69) / 12); return sum(a * np.sin(2 * np.pi * f * k * x + i) * np.exp(-x * d) for i, (k, a, d) in enumerate(((1, 1, 4.2), (2.76, .55, 6.5), (5.40, .30, 10), (8.93, .16, 16), (1.004, .5, 3.6)))) * np.clip(x / .0015, 0, 1) + .10 * filt(R.standard_normal(len(x)), 6000, "high") * np.exp(-x * 120)
-def plock(m): a, b = kristall(m, .5), kristall(m + 7, 1.2); s = np.zeros(int(1.4 * SR)); s[:len(a)] += a * .7; i = int(.055 * SR); s[i:i + len(b)] += b; c = kristall(m + 12, 1.); i = int(.11 * SR); s[i:i + len(c)] += c * .6; return s
+    x = tid(l); f = 440 * 2 ** ((m - 69) / 12); return sum(a * np.sin(2 * np.pi * f * k * x + i) * np.exp(-x * d) for i, (k, a, d) in enumerate(((1, 1, 4.2), (2.0, .30, 7), (2.76, .26, 9), (5.40, .10, 16), (1.004, .5, 3.6)))) * np.clip(x / .0015, 0, 1) + .05 * filt(R.standard_normal(len(x)), 3000, "high", 1) * np.exp(-x * 140)
+def plock(m): m = m - 7; a, b = kristall(m, .5), kristall(m + 7, 1.2); s = np.zeros(int(1.4 * SR)); s[:len(a)] += a * .7; i = int(.055 * SR); s[i:i + len(b)] += b; c = kristall(m + 12, 1.); i = int(.11 * SR); s[i:i + len(c)] += c * .6; return s
 def eldpuff(): x = tid(.75); return svep(.75, 260, 1300, .10, .9) + .35 * filt(R.standard_normal(len(x)) * (R.random(len(x)) > .994), [900, 7000], "band") * np.exp(-x * 3) * 6
-def krossa(): s = np.zeros(int(1.8 * SR)); [s.__setitem__(slice(a, a + len(k)), s[a:a + len(k)] + k * v) for a, m, v in zip((R.exponential(.16, 34) * SR).astype(int).clip(0, int(.65 * SR)), R.integers(84, 112, 34), R.uniform(.10, .34, 34)) for k in [kristall(m, 1.0)]]; b = tid(.35); s[:len(b)] += .8 * filt(R.standard_normal(len(b)), 1800, "high") * np.exp(-b * 16); return s
-def klivljud(): x = tid(.09); return filt(R.standard_normal(len(x)), [180, 1500], "band") * np.exp(-x * 55)
+def krossa(): s = np.zeros(int(1.8 * SR)); [s.__setitem__(slice(a, a + len(k)), s[a:a + len(k)] + k * v) for a, m, v in zip((R.exponential(.16, 34) * SR).astype(int).clip(0, int(.65 * SR)), R.integers(84, 112, 34), R.uniform(.10, .34, 34)) for k in [kristall(m, 1.0)]]; b = tid(.35); s[:len(b)] += .8 * filt(R.standard_normal(len(b)), [900, 5000], "band") * np.exp(-b * 16); return s
+def klivljud(): x = tid(.09); return filt(R.standard_normal(len(x)), [140, 1100], "band") * np.exp(-x * 55) + .5 * np.sin(2 * np.pi * (95 * x + 1.5 * (1 - np.exp(-x * 60)))) * np.exp(-x * 45)
 class Mix:
     def __init__(s, l): s.n = int(l * SR); s.b = {k: np.zeros((s.n, 2)) for k in ("torr", "rum", "eko")}
     def lagg(s, x, t, v=1., pan=0., rum=0., eko=0.):
@@ -67,7 +84,7 @@ class Mix:
         for i in range(5): k = np.roll(k, d, 0)[:, ::-1] * .46; k[:d] = 0; e += k
         x = tid(2.4); ir = np.stack([(filt(R.standard_normal(len(x)), 6500) * np.exp(-x * 2.9) + .5 * filt(R.standard_normal(len(x)), 2400) * np.exp(-x * 1.9)) for _ in (0, 1)], 1); ir[:int(.018 * SR)] = 0
         for q in (.021, .029, .041, .053): ir[int(q * SR), RR.randrange(2)] += 9
-        ir /= np.sqrt((ir ** 2).sum(0)); re = np.stack([fftconvolve(s.b["rum"][:, c] + e[:, c] * .35, ir[:, c])[:s.n] for c in (0, 1)], 1); m = (s.b["torr"] + e + filt(re, 180, "high") * .75)[:int(l * SR)]; m = filt(m, 34, "high"); m = m - .22 * filt(m, 110) + .35 * filt(m, 1600, "high", 1)
+        ir /= np.sqrt((ir ** 2).sum(0)); re = np.stack([fftconvolve(s.b["rum"][:, c] + e[:, c] * .35, ir[:, c])[:s.n] for c in (0, 1)], 1); m = (s.b["torr"] + e + filt(re, 180, "high") * .75)[:int(l * SR)]; m = filt(m, 34, "high"); m = filt(m, 9000, "low", 1)
         # lim i mixen: långsam kompressor, sedan mjuk toppbegränsning
         nv = np.sqrt(np.maximum(filt((m ** 2).mean(1), 5), 1e-9)); r = np.median(nv[nv > 1e-4]); m = m * (np.maximum(nv / (r * 1.25), 1) ** -.28)[:, None]; m /= np.percentile(np.abs(m), 99.97); m = np.tanh(m * .85) / np.tanh(.85) * .74; f = int(.30 * SR); m[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.2; return m
 # ---------- temat: fyra slag, vårt eget. Två fraser, fråga och svar. (slag, steg i skalan, längd)
@@ -96,7 +113,7 @@ def skriv(fil, ST, SLUT, TAKT):
     # flykten
     tr.n(D, 12, 49, 2, 118); hh(12, 20, HB); grupp(12, 20, GC); [tr.n(D, q, 55, 1, 86) for q in (13.5, 15.25, 17.5)]; [tr.n(D, 17 + i * .25, (65, 65, 66, 48)[i], .2, 96) for i in range(4)]; tr.n(D, 18, 57, 2, 112); [tr.n(D, 19.5 + i * .125, (38, 38, 50, 48, 47, 43)[i], .2, 66 + i * 10) for i in range(6)]; tr.n(D, 20.25, 49, 2.5, 124); tr.n(D, 20.25, 36, .3, 124); hh(20.75, 22, HB, .9); [tr.n(D, q, n, .2, v) for q, n, v in ((21, 38, 112), (21.5, 36, 96), (21.75, 38, 70))]
     # landningen: slagen följer studsarna
-    for q, v in ((23, 124), (23.95, 104), (24.88, 80)): tr.n(D, q, 36, .3, v); tr.n(D, q, 43, .3, v); tr.n(D, q, 49 if v > 110 else 55, 1.5, v - 6)
+    for q, v in ((23, 124), (24.01, 104), (25.02, 80)): tr.n(D, q, 36, .3, v); tr.n(D, q, 43, .3, v); tr.n(D, q, 49 if v > 110 else 55, 1.5, v - 6)
     hh(22, 23, HB); [tr.n(D, q, 37, .2, v) for q, v in ((25.25, 70), (25.5, 84), (25.75, 60))]
     # virveln: halvfart, stora pukor
     tr.n(D, 30, 49, 3, 122); tr.n(D, 30, 57, 3, 108); [tr.n(D, q, n, .3, v) for q, n, v in ((30, 36, 122), (31.5, 36, 104), (32, 38, 122), (32.75, 36, 92), (33.5, 36, 108), (34, 36, 116), (35, 38, 118), (31.75, 41, 94), (33, 43, 90), (33.25, 41, 100), (34.5, 45, 90), (34.75, 43, 98))]; hh(30, 35.5, (74, 40, 56, 40, 66, 44, -70, 0), 1.); [tr.n(D, 35.5 + i * .125, 38, .1, 60 + i * 16) for i in range(4)]
@@ -112,39 +129,39 @@ def skriv(fil, ST, SLUT, TAKT):
     [pe.n(D, q, n, .3, v) for q, n, v in ((36, 56, 84), (36.5, 56, 60), (37, 56, 84), (37.75, 58, 112), (38.5, 78, 90), (38.75, 79, 96), (39.25, 78, 80), (39.5, 79, 98))]; [pe.n(D, 40 + i * .5, 76 if i % 2 == 0 else 77, .1, 72 + i * 2.6) for i in range(12)]; pe.n(D, 46, 81, 1, 90)
     # ===== BAS
     def riff(prog, t0, g, slag, vel=100): [ba.n(prog, t0 + a, g + s, l, vel * v, .002) for a, s, l, v in slag]
-    R1 = ((0, 0, .45, 1.1), (.75, 0, .2, .8), (1, 3, .22, .86), (1.5, 7, .45, 1.), (2.25, 10, .2, .84), (2.5, 12, .22, .95), (2.75, 7, .2, .82), (3.25, 5, .2, .85), (3.5, 3, .4, .9)); R2 = ((0, 0, .2, 1.12), (.25, 0, .15, .7), (.5, 12, .2, .92), (.75, 0, .2, .86), (1.25, 7, .2, .86), (1.5, 0, .3, 1.02), (1.75, 10, .2, .84)); R3 = ((0, 0, .45, 1.1), (.75, 0, .2, .84), (1, 4, .22, .88), (1.5, 7, .45, 1.), (2.25, 9, .2, .84), (2.5, 12, .22, .95), (2.75, 7, .2, .82), (3.25, 5, .2, .85), (3.5, 4, .4, .9))
+    R1 = ((0, 0, .70, 1.12), (1., 0, .22, .84), (1.25, 3, .22, .9), (1.75, 7, .55, 1.), (2.75, 10, .2, .9), (3., 7, .4, .94), (3.5, 5, .22, .86), (3.75, 3, .2, .84)); R2 = ((0, 0, .2, 1.12), (.25, 0, .15, .7), (.5, 12, .2, .92), (.75, 0, .2, .86), (1.25, 7, .2, .86), (1.5, 0, .3, 1.02), (1.75, 10, .2, .84)); R3 = ((0, 0, .70, 1.12), (1, 0, .22, .84), (1.25, 4, .22, .9), (1.75, 7, .55, 1.), (2.25, 9, .2, .84), (2.5, 12, .22, .95), (2.75, 7, .2, .82), (3.25, 5, .2, .85), (3.5, 4, .4, .9))
     riff(33, 0, 38, R1); riff(33, 4, 34, R1[:5])
     for i, g in enumerate((50, 49, 48, 47, 46, 45)): ba.n(35, 6 + i, g, .55 if i < 5 else .9, 104, .002); ba.boj(35, 6 + i - .01, -1.2); [ba.boj(35, 6 + i + x, -1.2 * (1 - x / .15)) for x in (.03, .06, .09, .12, .15)]; (ba.n(35, 6 + i + .75, g - 5 if i % 2 else g + 7, .2, 74) if i < 5 else None)
     for t, g in ((12, 34), (14, 36), (16, 38), (18, 39)): riff(36, t, g, R2)
-    ba.n(36, 20, 41, .2, 108); ba.n(33, 20.25, 29, 1.2, 118); riff(36, 21.5, 41, R2[:2]); [ba.n(33, q, g, l, v) for q, g, l, v in ((22, 38, .5, 104), (22.5, 40, .4, 100), (23, 31, .7, 118), (23.95, 36, .6, 104), (24.88, 33, .7, 92))]
+    ba.n(36, 20, 41, .2, 108); ba.n(33, 20.25, 29, 1.2, 118); riff(36, 21.5, 41, R2[:2]); [ba.n(33, q, g, l, v) for q, g, l, v in ((22, 38, .5, 104), (22.5, 40, .4, 100), (23, 31, .7, 118), (24.01, 36, .6, 104), (25.02, 33, .7, 92))]
     ba.n(35, 26, 38, 1.9, 84); ba.n(35, 28, 34, 1.9, 84); [ba.n(38, q, g, l, v) for q, g, l, v in ((30, 39, 1.4, 112), (31.5, 39, .4, 96), (32, 41, 1.4, 112), (33.5, 41, .4, 98), (34, 43, .9, 112), (35, 33, .9, 116))]; [ba.n(38, 40 + i * .25, (38, 38, 50, 38, 38, 45, 38, 38)[i % 8] + (1 if 8 <= i < 16 else 0) - (5 if i >= 16 else 0), .16, 72 + i * 1.7) for i in range(24)]
     [ba.n(33, q, g, l, v) for q, g, l, v in ((46, 43, .7, 106), (47, 47, .4, 98), (47.5, 45, .4, 100))]; riff(36, 48, 38, R2); ba.n(38, 50, 33, 2.9, 90); riff(33, 53, 38, R3[:4], 108); riff(33, 55, 34, R3[:4], 108); ba.n(33, 57, 38, 1, 92)
     # ===== TANGENTER: orgeln hugger på baktakten, cembalon retas
     ORG = {"Dm": (65, 69, 72, 76), "Bb": (65, 69, 70, 74), "C": (64, 67, 72, 76), "Eb": (67, 70, 74, 79), "F": (65, 69, 72, 77), "G": (67, 71, 74, 79), "D": (66, 69, 74, 78), "A": (64, 69, 73, 79)}
-    for t, a in [(q + .5, "Dm") for q in range(4)] + [(4.5, "Bb"), (5.25, "Bb")] + [(12.5, "Bb"), (13.25, "Bb"), (14.5, "C"), (15.25, "C"), (16.5, "Dm"), (17.25, "Dm"), (18.5, "Eb"), (19.25, "Eb")] + [(53.5, "D"), (54.25, "D"), (55.5, "Bb"), (56.5, "G")]: ke.n(17, t, ORG[a], .16, 92)
+    for t, a in [(.5, "Dm"), (1.25, "Dm"), (2.5, "Dm"), (3.25, "Dm")] + [(4.5, "Bb"), (5.25, "Bb")] + [(12.5, "Bb"), (13.25, "Bb"), (14.5, "C"), (15.25, "C"), (16.5, "Dm"), (17.25, "Dm"), (18.5, "Eb"), (19.25, "Eb")] + [(53.5, "D"), (54.25, "D"), (55.5, "Bb"), (56.5, "G")]: ke.n(16, t, ORG[a], .20, 100)
     for i in range(5): ke.n(17, 6.5 + i, [(65, 69, 74), (65, 69, 73), (64, 69, 72), (65, 68, 71), (65, 70, 74)][i], .12, 86); ke.n(7, 6.25 + i, (62, 65, 69, 74, 69)[i], .1, 60)
     for i in range(24): ke.n(6, 40 + i * .25, ([74, 69, 77, 74, 69, 81, 74, 77] if i < 8 else [75, 70, 79, 75, 70, 82, 75, 79] if i < 16 else [76, 73, 82, 76, 73, 85, 79, 82])[i % 8], .2, (100 if (i % 8) in (0, 3, 6) else 62) + i * .6)
     ke.kurva(18, 40, 46, 30, 118); [ke.n(18, a, c, l, 84) for a, c, l in ((40, (50, 57, 62, 65), 1.95), (42, (51, 58, 63, 67), 1.95), (44, (49, 57, 64, 70), 1.95))]; ke.kurva(18, 50, 53, 50, 124); ke.n(18, 50, (57, 58, 64, 69), 2.9, 88)
     for t, c in ((30, (63, 67, 70, 74)), (32, (65, 69, 72, 77)), (34, (67, 70, 74, 77)), (35, (64, 67, 69, 74))): ke.n(16, t, c, 1.9 if t < 34 else .9, 70)
     # ===== KLOCKSPEL OCH KLUBBOR: temat i speldosa och hackbräda, marimban väver i 3+3+2
-    for a, t, l in tema(FRAGA, 0, 60): kl_.n(10, a, t + 12, l, 112, .001); kl_.n(15, a, t, l, 100, .003)
-    for a, t, l in tema(SVAR[:4], 4, 60)[:3]: kl_.n(10, a, t + 12, l, 112, .001); kl_.n(15, a, t, l, 102, .003)
+    for a, t, l in tema(FRAGA, 0, 60): kl_.n(12, a, t + 12, l, 116, .001); kl_.n(11, a, t, l * 1.4, 104, .003)
+    for a, t, l in tema(SVAR[:4], 4, 60)[:3]: kl_.n(12, a, t + 12, l, 116, .001); kl_.n(11, a, t, l * 1.4, 104, .003)
     def vav(a, b, prog, toner, vel, mon=(0, 2, 1, 3, 2, 0, 3, 1), ok=0): [kl_.n(prog, a + i * .25, toner[mon[i % len(mon)]] + ok, .3, vel * (1.18 if i % 8 in (0, 3, 6) else .72), .003) for i in range(int(round((b - a) * 4)))]
-    vav(0, 4, 12, (62, 65, 69, 76), 74); vav(4, 6, 12, (62, 65, 70, 77), 74); [kl_.n(12, 6 + i * .5, (62, 74, 61, 73, 60, 72, 59, 71, 58, 70)[i], .2, 82 if i % 2 == 0 else 60) for i in range(10)]
+    vav(0, 4, 12, (62, 65, 69, 76), 84); vav(4, 6, 12, (62, 65, 70, 77), 74); [kl_.n(12, 6 + i * .5, (62, 74, 61, 73, 60, 72, 59, 71, 58, 70)[i], .2, 82 if i % 2 == 0 else 60) for i in range(10)]
     for a, b, c in ((12, 14, (62, 65, 70, 74)), (14, 16, (64, 67, 72, 76)), (16, 18, (62, 65, 69, 76)), (18, 20, (63, 67, 70, 77)), (20.5, 22, (65, 69, 72, 79))): vav(a, b, 12, c, 84, ok=12)
     vav(26, 28, 108, (62, 69, 72, 76), 84, (0, 1, 2, 3, 1, 2, 3, 2)); vav(28, 30, 108, (58, 65, 69, 74), 88, (0, 1, 2, 3, 1, 2, 3, 2)); vav(26, 30, 11, (74, 77, 81, 84), 34, (0, None, 2, 1, 3, 2, 0, 1) if False else (0, 2, 1, 3))
-    for a, b, c in ((30, 32, (75, 79, 82, 86)), (32, 34, (77, 81, 84, 88)), (34, 35, (74, 79, 82, 86)), (35, 36, (76, 81, 85, 88))): vav(a, b, 8, c, 88, (0, 1, 2, 3, 2, 1, 3, 2)); vav(a, b, 9, c, 50, (3, 1, 2, 0), 12)
-    [kl_.n(15, 46 + a, t, .4, 104) for a, t in ((0, 74), (.25, 79), (.5, 83), (.75, 79), (1, 86), (1.25, 83), (1.5, 79), (1.75, 81))]; [kl_.n(9, 48 + i * .125, t, .5, 106 - i * 4) for i, t in enumerate((86, 90, 93, 98, 93, 90, 98, 102))]; kl_.n(14, 48, (62, 74), 3, 108); kl_.n(14, 53, (50, 62, 74), 4, 118)
+    for a, b, c in ((30, 32, (75, 79, 82, 86)), (32, 34, (77, 81, 84, 88)), (34, 35, (74, 79, 82, 86)), (35, 36, (76, 81, 85, 88))): vav(a, b, 11, c, 92, (0, 1, 2, 3, 2, 1, 3, 2), -12)
+    [kl_.n(15, 46 + a, t, .4, 104) for a, t in ((0, 74), (.25, 79), (.5, 83), (.75, 79), (1, 86), (1.25, 83), (1.5, 79), (1.75, 81))]; [kl_.n(11, 48 + i * .125, t - 12, .5, 106 - i * 4) for i, t in enumerate((86, 90, 93, 98, 93, 90, 98, 102))]; kl_.n(14, 48, (62, 74), 3, 108); kl_.n(14, 53, (50, 62, 74), 4, 118)
     vav(53, 55, 12, (66, 69, 74, 81), 86, ok=12); vav(55, 56, 12, (65, 70, 74, 82), 86, ok=12); vav(56, 57, 12, (67, 71, 74, 83), 84, ok=12)
-    for a, t, l in tema(FRAGA, 53, 60, 1, True): kl_.n(10, a, t + 12, l, 116, .001); kl_.n(9, a, t + 24, l, 70, .002)
-    [kl_.n(10, a, t, 1.5, v, .001) for a, t, v in ((57., 86, 104), (57.25, 81, 84), (57.5, 78, 78), (57.75, 88, 92))]
+    for a, t, l in tema(FRAGA, 53, 60, 1, True): kl_.n(12, a, t + 12, l, 118, .001); kl_.n(11, a, t + 12, l * 1.3, 96, .002)
+    [kl_.n(11, a, t - 12, 1.5, v, .001) for a, t, v in ((57., 86, 104), (57.25, 81, 84), (57.5, 78, 78), (57.75, 88, 92))]
     [kl_.n(46, -.0 + i * .045, 50 + s, 1, 60 + i * 4) for i, s in enumerate((0, 7, 12, 15, 19, 24, 26, 31, 36, 38, 43))]; [kl_.n(46, 52.4 + i * .055, 45 + s, 1.5, 56 + i * 6) for i, s in enumerate((0, 4, 7, 12, 16, 19, 24, 28, 31, 36, 40))]; [kl_.n(46, 29.3 + i * .064, 58 + s, 1.2, 54 + i * 5) for i, s in enumerate((0, 4, 7, 11, 12, 16, 19, 23, 24, 28, 31))]
     # ===== STRÅKAR OCH BLECK
     def matta(prog, a, b, c, v0, v1, vel=84): st.kurva(prog, a, b, v0, v1); st.n(prog, a, c, b - a, vel, .001)
     matta(49, 0, 4, (50, 57, 65, 72), 60, 104, 74); matta(49, 4, 6, (46, 58, 65, 74), 90, 112, 78); [st.n(45, 6 + i * .5, t, .2, 92 if i % 2 == 0 else 72) for i, t in enumerate((74, 69, 73, 69, 72, 69, 71, 65, 70, 65))]
     for a, t, l in tema(FRAGA, 12, 58) + tema(SVAR[:4], 16, 60)[:3]: st.n(48, a, (t, t + 12), l * 1.04, 112, .001)
     st.kurva(48, 12, 20, 92, 124); [st.n(60, a, c, l, 98) for a, c, l in ((12, (53, 58, 62), 1.9), (14, (55, 60, 64), 1.9), (16, (53, 57, 62), 1.9), (18, (55, 58, 63), 1.5))]; [st.n(48, 18.5 + i * .125, 67 + s, .14, 88 + i * 2) for i, s in enumerate((0, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20, 22))]; st.n(48, 20.25, (53, 65, 72, 77, 81), 1.6, 122); st.n(60, 20.25, (53, 60, 65), 1.6, 116); st.n(61, 20.25, (65, 69, 72), .4, 110)
-    for q, c, v in ((23, (55, 62, 67, 71), 118), (23.95, (52, 60, 64, 67), 100), (24.88, (57, 62, 64, 69), 82)): st.n(48, q, c, .35, v); st.n(47, q, c[0] - 12, .5, v)
+    for q, c, v in ((23, (55, 62, 67, 71), 118), (24.01, (52, 60, 64, 67), 100), (25.02, (57, 62, 64, 69), 82)): st.n(48, q, c, .35, v); st.n(47, q, c[0] - 12, .5, v)
     [st.n(48, 22 + i * .25, (86, 84, 81, 79)[i], .24, 96) for i in range(4)]; [st.n(45, 25.25 + i * .25, (69, 65, 62)[i], .2, 84) for i in range(3)]; matta(49, 26, 28, (50, 57, 64, 65), 40, 84, 66); matta(49, 28, 30, (46, 57, 62, 65), 80, 116, 72)
     st.kurva(48, 30, 36, 104, 126); [st.n(48, a, c, l, 114, .001) for a, c, l in ((30, (51, 58, 67, 74), 1.98), (32, (53, 60, 69, 77), 1.98), (34, (55, 62, 70, 77), .98), (35, (57, 64, 67, 74), .98))]
     for a, t, l in ((30, 81, 1.5), (31.5, 82, .5), (32, 84, 1.25), (33.25, 86, .75), (34, 89, 1.), (35, 88, .5), (35.5, 85, .5)): st.n(48, a, t, l * 1.05, 118, .001); st.n(60, a, t - 12, l * 1.05, 104, .001)
@@ -159,8 +176,8 @@ def skriv(fil, ST, SLUT, TAKT):
     bl.sjung(73, [(a, t + 12, l) for a, t, l in tema(FRAGA, 53, 60, 1, True)], 104, .22, .4); bl.sjung(73, [(55, 86, .5), (55.5, 89, .5), (56, 91, .5), (56.5, 86, .45)], 100, .22, .4); kl_.n(104, 30, (39, 51), 2, 100); [kl_.n(104, 30.5 + i * .5, t, .5, 96) for i, t in enumerate((63, 70, 69, 65, 72, 70, 67, 74, 70, 69))]
     # ===== MIX
     L_ = SLUT + 3; M = Mix(L_); X = {k: v.spela(L_) for k, v in dict(tr=tr, pe=pe, ba=ba, ke=ke, kl=kl_, st=st, bl=bl).items()}; rms = lambda x: np.sqrt((x[np.abs(x).max(1) > .002] ** 2).mean() + 1e-12)
-    dr = X["tr"]; dr = dr + .5 * np.tanh(filt(dr, 90, "high") * 7) * rms(dr) * 1.2; b_ = X["ba"]; b_ = filt(b_, 42, "high") + .55 * filt(np.tanh(b_ / rms(b_) * 1.1), [180, 1900], "band") * rms(b_)      # basen får övertoner så att den hörs i en mobil
-    for x, niva, rum, eko, bredd in ((dr, .150, .13, 0, 1), (X["pe"], .060, .20, .05, 1.3), (b_, .120, .02, 0, .4), (X["ke"], .062, .16, .10, 1.1), (X["kl"], .092, .30, .22, 1.4), (X["st"], .098, .34, 0, 1.3), (X["bl"], .085, .38, .16, .8)): m_ = x.mean(1, keepdims=True); M.lagg((m_ + (x - m_) * bredd) / rms(x) * niva, 0, 1., 0, rum, eko)
+    dr = X["tr"]; dr = dr + .5 * np.tanh(filt(dr, 90, "high") * 7) * rms(dr) * 1.2; b_ = X["ba"]; b_ = filt(b_, 42, "high") + .50 * filt(np.tanh(b_ / rms(b_) * 1.1), [160, 1300], "band") * rms(b_); ub = under(ba.ev, L_); kk = kick(tr.ev, L_); ub *= 1 - .55 * np.clip(filt(np.abs(kk), 14) * 5, 0, 1); ub = np.stack([ub, ub], 1); kk = np.stack([kk, kk], 1); dr = filt(dr, 7500, "low", 1); X["ke"], X["kl"], X["st"] = filt(X["ke"], 4200, "low", 1), filt(X["kl"], 5200, "low", 1), filt(X["st"], 3000, "low", 1)      # basen får övertoner så att den hörs i en mobil
+    for x, niva, rum, eko, bredd in ((ub, .150, 0, 0, .0), (kk, .105, .02, 0, .0), (dr, .100, .07, 0, 1), (X["pe"], .042, .14, .08, 1.3), (b_, .085, .02, 0, .4), (X["ke"], .062, .16, .16, 1.1), (X["kl"], .088, .22, .24, 1.4), (X["st"], .056, .30, 0, 1.3), (X["bl"], .075, .34, .16, .8)): m_ = x.mean(1, keepdims=True); M.lagg((m_ + (x - m_) * bredd) / rms(x) * niva, 0, 1., 0, rum, eko)
     # ===== LJUDEFFEKTER MOT BILDEN
     s_ = SLAG; F = lambda x, t, v=1., p=0., r=.2, e=0.: M.lagg(x, t, v * .30, p, r, e)
     F(duns(), 0, .8); [F(glid(1150, 1250, .05), 2 * s_ * (1 - .72 ** i) / (1 - .72 ** 6) * 1.35 + .1, .22) for i in range(6)]; la = 3 * s_; F(duns(), la, 1.1); [F(kristall(100, .3), la + i * .09, .30) for i in (0, 1)]

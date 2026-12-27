@@ -295,3 +295,9 @@
 - 2026-12-28 (måndag): 12:00 namnet ingen bad om (förbokad, HISTORIA #14, fraga), 17:30 Högsta domstolen friade svampen (SVERIGE #4, omslag, dagens lagpost, NJA 1995 s. 219), 19:00 98 % ordningen i kaoset (HJÄRNAN #10, siffra, Nature aug 2026). Plan från rotation.py följd.
 - Bakgrund: domstolsposten handlar om toppslätskivlingen och nästa bild i turordningen (geronimo-giqueaux) visade en annan svamp, och bakgrunder/psykedeliska/ är tom, så den fick nästa bild utan svamp (takashi-miyazaki). Geronimo gick till hjärnposten. Kadri-vosumae ligger kvar först i turordningen.
 - Musik (Commercial Music Library, SE): 17:30 Little Things (Adrián Berenguer), 19:00 Lost in the Clouds (NyKuo). Namnet har Silence (Dennis Korn).
+## 2026-12-27 21:30, CIA-filmen omgjord efter Tonis Spyro-inspelningar, plus ett filmläge
+- Inspelningarna mättes (ljus, färg, ljud). Vår film var för ljus, hade puffmoln och för mycket diskant. Nu: målad himmel av utdragna trianglar, lugna markytor med ljusfläckar, figurer med målade ansikten, basen som leder, tempo 120, marimba och orgel i stället för speldosa.
+- Eget: figurer, värld, tema och effekter. Inget material från spelen används.
+- Nytt filmläge (`BIO=1`, bio.py och bio.c): displacement, normalkartor, råhet, skuggning i vrår, mjuka skuggor, genomlysning, dimma, skärpedjup, rörelseoskärpa, glöd. Toni bad om det efter en dragvideo, "för skojs skull".
+- Rendera: `python3 spionen.py ut.mp4` (cirka 4 min) eller `BIO=1 SKALA=1 python3 spionen.py ut.mp4` (cirka 25 min).
+- Inget av detta är publicerat. Toni har inte sagt ja än.
