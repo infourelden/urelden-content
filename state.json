@@ -574,6 +574,17 @@
     "kalla": "2026-12-20/p4_namnet, nekad av TikTok 20 dec, ombokad",
     "zernio": "6b26ea69ed5d18bd339a606e"
    }
+  ],
+  "2026-12-29": [
+   {
+    "tid": "19:00",
+    "stil": "siffra",
+    "id": "p3_ordningen",
+    "serie": "HJÄRNAN #10",
+    "amne": "hjarna",
+    "kalla": "2026-12-28/p3_ordningen, flyttad en dag för videon CIA",
+    "zernio": "6b3174a7632c4066ceb72cf5"
+   }
   ]
  }
 }
