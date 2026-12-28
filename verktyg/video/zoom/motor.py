@@ -2,7 +2,7 @@
 Platta former i cairo, skuggor som korn. Egna figurer, allt ritat i kod."""
 import cairocffi as cairo, numpy as np, math, cv2, os, subprocess, ctypes, functools
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS, SLAG = 1080, 1920, 30, .5; HAR = os.path.dirname(os.path.abspath(__file__)); R_ALLT = math.hypot(W / 2, H / 2) + 6; PI2 = 2 * math.pi
+W, H, FPS, SLAG = 1080, 1920, 30, 60 / float(os.environ.get("ZOOM_BPM", 132)); HAR = os.path.dirname(os.path.abspath(__file__)); R_ALLT = math.hypot(W / 2, H / 2) + 6; PI2 = 2 * math.pi
 _so = "/tmp/korn2d.so"
 if not os.path.exists(_so) or os.path.getmtime(_so) < os.path.getmtime(HAR + "/korn.c"): subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", HAR + "/korn.c", "-o", _so], check=True)
 C_ = ctypes.CDLL(_so); _p = lambda a: a.ctypes.data_as(ctypes.c_void_p)

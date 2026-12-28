@@ -1,6 +1,7 @@
 """Tolv världar i varandra. Texten är Tonis godkända berättelse (28 dec 2026). Fakta: Marks 1979 kap 7, Hofmann kap 6."""
 from figurer import *
 R_ = np.random.default_rng(21); S_ = SLAG
+T_ = lambda gammal, ny: gammal if SLAG == .5 else ny      # ZOOM_BPM=120 ger första versionen (v2), annars 132 slag i minuten och hela takter
 def stralar(p, x, y, n, f, vr=0., r=1900, a=1.): [p.f(poly([(x, y), (x + r * math.cos(q), y + r * math.sin(q)), (x + r * math.cos(q + math.pi / n), y + r * math.sin(q + math.pi / n))]), f, None, a) for q in np.arange(n) * PI2 / n + vr]
 W_, G_ = CREAM, GULD
 def rad(s, f=W_): return [(o, f) for o in s.split()]
@@ -24,7 +25,7 @@ class V1(Varld):
             with p: p.flytt(x, yy, (.05 if x < 540 else -.05), 1.15); p.f(mjuk([(-120, 220), (-104, 40), (-40, -6), (40, -6), (104, 40), (120, 220)]), INK, (-100, 0, .28, 100, 60, -.2)); p.f(ell(0, -44, 44, 52), "2e2050"); hatt(p, 0, -66, .92, INK, ROD)
 class V2(Varld):
     """Mexiko: orden rinner ur munnen som en snäcka"""
-    slag = 7; halfarg = TEAL
+    slag = T_(7, 8); halfarg = TEAL
     def hal(s, t): return 742, 1085, 74
     def text(s, p, t): etikett(p, "CIA:S LEDTRÅD, 1953", t); rader(p, [rad("I Mexiko har den"), rad("använts för att få"), rad("folk att bekänna", G_)], t, 306, 900, 118)
     def rita(s, p, t, sub):
@@ -48,7 +49,7 @@ class V2(Varld):
         k = fj((t + .2) / .8, 6, 9) if t > -.2 else 0; p.f(cirk(742, 1085, 96 * max(.05, k)), GULD, ("r", 720, 1060, 10, .6, 96, -.6)); k > .3 and sub()
 class V3(Varld):
     """bankiren: nästa värld speglas i glasögonen"""
-    slag = 7; halfarg = "ffc83a"
+    slag = T_(7, 8); halfarg = "ffc83a"
     def hal(s, t): return 704, 1118, 128
     def text(s, p, t): etikett(p, "SOMMAREN 1956", t); rader(p, [rad("Bankiren"), rad("Gordon Wasson"), rad("ska dit och hämta den", G_)], t, 306, 900, 118)
     def rita(s, p, t, sub):
@@ -69,11 +70,11 @@ class V3(Varld):
             p.f(mjuk([(270, 930), (300, 740), (400, 640), (540, 676), (680, 640), (780, 740), (810, 930), (540, 900)]), "fff1d6", (300, 700, .2, 800, 900, -.75)); p.f(mjuk([(272, 852), (540, 818), (808, 852), (812, 934), (540, 896), (268, 934)]), "8a3a22"); p.f(mjuk([(60, 958), (260, 896), (540, 872), (820, 896), (1020, 958), (800, 962), (540, 942), (280, 962)]), "fff1d6", (0, 890, .2, 0, 965, -.9))
 class V4(Varld):
     """skuggan på väggen betalar"""
-    slag = 9; halfarg = GRON
+    slag = T_(9, 10); halfarg = GRON
     def hal(s, t): return 672, 905, 74
     def text(s, p, t):
-        if t < 4.75 * S_ + s.forr: rader(p, [rad("Därför betalar CIA"), rad("en kemist för"), rad("att följa med", "ffe9a8")], t, 250, 900, 116)
-        else: rader(p, [rad("Wasson"), rad("anar ingenting", "ffe9a8")], t - 4.75 * S_ - s.forr, 262, 900, 140)
+        if t < T_(4.75, 5) * S_ + s.forr: rader(p, [rad("Därför betalar CIA"), rad("en kemist för"), rad("att följa med", "ffe9a8")], t, 250, 900, 116)
+        else: rader(p, [rad("Wasson"), rad("anar ingenting", "ffe9a8")], t - T_(4.75, 5) * S_ - s.forr, 262, 900, 140)
     def rita(s, p, t, sub):
         p.bg("ff9a1f", (0, 300, -.15, 0, 1600, .45)); [p.f(ruta_(-700, -300 + 170 * k, 2500, 8), "f0841a", None, .7) for k in range(12)]; b = 6 * math.sin(t * 2.4)
         with p:      # skuggan
@@ -83,15 +84,15 @@ class V4(Varld):
         for i in range(13):      # mynten regnar ner i väskan
             u = t - .05 - i * .15
             if 0 < u < .62: q = u / .62; x, y = 150 + 60 * math.sin(i * 2.1) + (235 - 150 - 60 * math.sin(i * 2.1)) * q, 760 + 700 * q * q; p.f(ell(x, y, 34 * abs(math.cos(u * 12 + i)) + 6, 36), G_, (x - 24, y - 24, .6, x + 28, y + 28, -.8)); p.l(ell(x, y, 34 * abs(math.cos(u * 12 + i)) + 6, 36), "b8720a", 5)
-        w = ss((t - 4.6 * S_) / .5); gubbe(p, "kemist", 330 + 20 * w, 1640, .92, fa, .9, 1, prop=vaska, nick=.05); vis = ut((t - .2) / .8); gubbe(p, "bankir", 1240 - 400 * vis, 1650, 1.0, fa + .7, .9, 1, nick=-.10, mun=.5 + .5 * math.sin(t * 9) * w, arm=2.2 + .3 * math.sin(t * 5) if w > .3 else None)
+        w = ss((t - T_(4.6, 4.8) * S_) / .5); gubbe(p, "kemist", 330 + 20 * w, 1640, .92, fa, .9, 1, prop=vaska, nick=.05); vis = ut((t - .2) / .8); gubbe(p, "bankir", 1240 - 400 * vis, 1650, 1.0, fa + .7, .9, 1, nick=-.10, mun=.5 + .5 * math.sin(t * 9) * w, arm=2.2 + .3 * math.sin(t * 5) if w > .3 else None)
         if w > 0: [p.bild(mask("~", 120), 960 + 40 * k, 1190 - (t * 90 + k * 60) % 180, CREAM, .8, 0, w * .9) for k in range(2)]
 class V5(Varld):
     """fransmannen med luppen: kom ihåg honom"""
-    slag = 9; halfarg = INK
+    slag = T_(9, 10); halfarg = INK
     def hal(s, t): return 700, 1120, 98
     def text(s, p, t):
-        if t < 4.9 * S_ + s.forr: rader(p, [rad("Med på resan är"), rad("också en fransk"), rad("svampforskare", G_)], t, 262, 900, 122)
-        else: rader(p, [rad("Kom ihåg"), rad("honom", G_)], t - 4.9 * S_ - s.forr, 262, 900, 180)
+        if t < T_(4.9, 5) * S_ + s.forr: rader(p, [rad("Med på resan är"), rad("också en fransk"), rad("svampforskare", G_)], t, 262, 900, 122)
+        else: rader(p, [rad("Kom ihåg"), rad("honom", G_)], t - T_(4.9, 5) * S_ - s.forr, 262, 900, 180)
     def rita(s, p, t, sub):
         p.bg("0e7a4a", ("r", 540, 1100, 100, .45, 1300, -.75)); vi = kl(1 - abs(t - 5.6 * S_) / .22) if t > 0 else 0
         for i in range(16): a = i * 2.4; x = -560 + (i * 487) % 2200; y = 560 + (i * 331) % 1200; v = a + .10 * math.sin(t * 1.8 + i); L_ = 260; p.f(mjuk([(x, y), (x + math.cos(v - .35) * L_ * .5, y + math.sin(v - .35) * L_ * .5), (x + math.cos(v) * L_, y + math.sin(v) * L_), (x + math.cos(v + .35) * L_ * .5, y + math.sin(v + .35) * L_ * .5)]), ("16945a", "0a6440", "25ad6c")[i % 3], (x, y, -.6, x + math.cos(v) * L_, y + math.sin(v) * L_, .1))
@@ -99,7 +100,7 @@ class V5(Varld):
             p.flytt(0, 9 * math.sin(t * PI2 / S_ / 2)); p.f(mjuk([(-200, 2300), (-90, 1800), (140, 1620), (400, 1560), (680, 1560), (940, 1620), (1170, 1800), (1280, 2300)]), "2b3fbf", (100, 1600, .25, 1050, 1950, -.9)); p.f(mjuk([(300, 1560), (540, 1640), (780, 1560), (800, 1640), (540, 1740), (280, 1640)]), ROD, (0, 1560, .2, 0, 1740, -.8))
             p.f(mjuk([(250, 1060), (270, 1280), (540, 1500), (810, 1280), (830, 1060), (760, 880), (540, 850), (320, 880)]), HUD, (300, 1000, .3, 830, 1300, -.7)); [p.f(ell(540 + k * 292, 1150, 34, 58), mix(HUD, ROD, .16)) for k in (-1, 1)]
             p.f(mjuk([(262, 1180), (330, 1270), (430, 1290), (540, 1262), (650, 1290), (750, 1270), (818, 1180), (820, 1400), (720, 1580), (600, 1670), (540, 1690), (480, 1670), (360, 1580), (260, 1400)]), "d8602a", (300, 1250, .25, 780, 1600, -.9)); [p.l(mjuk([(360 + 60 * k, 1380 + 10 * abs(k - 3)), (400 + 46 * k, 1480), (450 + 30 * k, 1590 - 14 * abs(k - 3))], False), "b04818", 9) for k in range(7)]
-            p.f(mjuk([(540, 1290), (440, 1262), (330, 1310), (300, 1270), (380, 1230), (540, 1246), (700, 1230), (780, 1270), (750, 1310), (640, 1262)]), "b8481c"); le = .4 + .6 * ss((t - 4.9 * S_) / .3); p.f(mjuk([(460, 1340), (540, 1350), (620, 1340), (540, 1350 + 52 * le)]), "5a1424")
+            p.f(mjuk([(540, 1290), (440, 1262), (330, 1310), (300, 1270), (380, 1230), (540, 1246), (700, 1230), (780, 1270), (750, 1310), (640, 1262)]), "b8481c"); le = .4 + .6 * ss((t - T_(4.9, 5) * S_) / .3); p.f(mjuk([(460, 1340), (540, 1350), (620, 1340), (540, 1350 + 52 * le)]), "5a1424")
             p.f(mjuk([(496, 1210), (516, 1120), (564, 1120), (590, 1220), (540, 1262)]), mix(HUD, ROD, .28), (500, 1130, .2, 590, 1250, -.6))
             oga(p, 366, 1096, 62, "3a8ae0", None, vi, .48, hud=HUD); p.l(mjuk([(280, 990 - 14 * vi), (366, 962 + 10 * vi), (450, 996)], False), "b8481c", 28)
             p.f(mjuk([(206, 930), (150, 800), (300, 660), (560, 610), (820, 660), (920, 800), (850, 920), (540, 872)]), "26309c", (300, 680, .3, 850, 900, -.8)); p.l(ln((560, 616), (572, 566)), "26309c", 26); p.f(mjuk([(214, 900), (540, 846), (858, 900), (846, 960), (540, 906), (222, 962)]), "1c2478")
@@ -113,14 +114,14 @@ class V5(Varld):
 
 class V6(Varld):
     """ceremonin uppifrån som blir ett kalejdoskop"""
-    slag = 13; halfarg = "e9e2d0"; dyk = 1.1
+    slag = T_(13, 14); halfarg = "e9e2d0"; dyk = 1.1
     F = (ROD, G_, TEAL, ROSA, BLA, "ff7a1f", VIO, "c8f04a")
     def hal(s, t): return 540, 1080, 84
     def text(s, p, t):
-        if t < 4.4 * S_ + s.forr: rader(p, [rad("När mörkret faller"), rad("börjar ceremonin", G_)], t, 262, 900, 124)
-        else: rader(p, [rad("Wasson får en av"), rad("sitt livs starkaste"), rad("upplevelser", G_)], t - 4.4 * S_ - s.forr, 262, 900, 134)
+        if t < T_(4.4, 6) * S_ + s.forr: rader(p, [rad("När mörkret faller"), rad("börjar ceremonin", G_)], t, 262, 900, 124)
+        else: rader(p, [rad("Wasson får en av"), rad("sitt livs starkaste"), rad("upplevelser", G_)], t - T_(4.4, 6) * S_ - s.forr, 262, 900, 134)
     def rita(s, p, t, sub):
-        F = s.F; p.bg("120a30", ("r", 540, 1080, 150, .28, 900, -.4)); u = t - 4.0 * S_; w = ss(u / 1.0); cx, cy = 540, 1080
+        F = s.F; p.bg("120a30", ("r", 540, 1080, 150, .28, 900, -.4)); u = t - T_(4.0, 5.75) * S_; w = ss(u / 1.0); cx, cy = 540, 1080
         if u > -.1:      # ringarna föds i mitten och slungas utåt, i all evighet
             fas = 12.5 * ut(u / 1.25) + max(0, u) * (.9 + .14 * max(0, u)); N = 15; k0 = math.floor(fas); fr = fas - k0
             for j in range(N, -1, -1):
@@ -143,7 +144,7 @@ class V6(Varld):
         p.f(cirk(cx, cy, 104 + 6 * math.sin(t * PI2 / S_)), CREAM, ("r", cx, cy, 80, .2, 112, -.6)); sub()
 class V7(Varld):
     """labyrinten: allt grått, en vilsen man"""
-    slag = 6; halfarg = "0f6f70"
+    slag = T_(6, 8); halfarg = "0f6f70"
     def hal(s, t): return 540, 1130, 84
     def text(s, p, t): rader(p, [rad("CIA:s kemist", "e9e2d0"), rad("känner sig", "e9e2d0"), rad("mest vilsen", "ffb81c")], t, 262, 900, 138, "2b2838")
     def rita(s, p, t, sub):
@@ -159,7 +160,7 @@ class V8(Varld):
     """påsen och stämpeln"""
     slag = 10; halfarg = "ff9ccb"
     def hal(s, t): return 540, 1290, 118
-    def slog(s): return 4.7 * S_
+    def slog(s): return T_(4.7, 5) * S_
     def skak(s, t): u = t - s.slog(); return (26 * math.exp(-7 * u) * math.sin(u * 60), 34 * math.exp(-7 * u) * math.cos(u * 50), 0) if u > 0 else (0, 0, 0)
     def text(s, p, t):
         if t < s.slog() + s.forr: etikett(p, "HEMMA I LABBET", t); rader(p, [rad("Men han får"), rad("med sig en påse"), rad("svamp hem", G_)], t, 306, 900, 122)
@@ -184,11 +185,11 @@ class V9(Varld):
     slag = 10; halfarg = "7cc8ff"
     def hal(s, t): return 540, 1180, 96
     def text(s, p, t):
-        g = 4.7 * S_ + s.forr; etikett(p, "SAMTIDIGT I PARIS", t if t < g else 9)
+        g = T_(4.7, 5) * S_ + s.forr; etikett(p, "SAMTIDIGT I PARIS", t if t < g else 9)
         if t < g: rader(p, [rad("Fransmannen har"), rad("börjat odla"), rad("svampen", G_)], t, 306, 900, 122)
         else: rader(p, [rad("Han skickar den"), rad("till mannen"), rad("bakom LSD", G_)], t - g, 306, 900, 126)
     def rita(s, p, t, sub):
-        p.bg("ff86b8", (0, 100, -.35, 0, 1500, .55)); p.f(cirk(760, 1040, 330), "ffd65a", ("r", 700, 960, 60, .4, 340, -.2)); u = t - 4.4 * S_
+        p.bg("ff86b8", (0, 100, -.35, 0, 1500, .55)); p.f(cirk(760, 1040, 330), "ffd65a", ("r", 700, 960, 60, .4, 340, -.2)); u = t - T_(4.4, 4.7) * S_
         for i, (x, y, k) in enumerate(((-300, 700, 1.), (180, 820, .7), (1230, 760, 1.2))): X = x + 22 * t; [p.f(cirk(X + d * 76 * k, y, (70 - 16 * abs(d)) * k), "ffd9ea", (0, y - 60, .1, 0, y + 60, -.3)) for d in (-1, 0, 1)]
         with p:      # tornet
             p.flytt(300, 1560, 0, 1.12); c_ = "7a2a7a"; p.f(poly([(-10, -900), (10, -900), (26, -640), (60, -380), (200, 0), (110, 0), (30, -220), (-30, -220), (-110, 0), (-200, 0), (-60, -380), (-26, -640)]), c_, (-100, 0, .1, 160, 0, -.6)); p.f(ruta_(-92, -390, 184, 24), c_); p.f(ruta_(-46, -650, 92, 20), c_); p.f(ruta_(-140, -196, 280, 24), c_); [p.l(ln((-52 + 7 * m, -380 + 0), (44 - 4 * m, -470 - 40 * m)), "ff86b8", 5) for m in range(4)]; p.l(ln((0, -900), (0, -960)), c_, 8)
@@ -205,19 +206,19 @@ class V9(Varld):
                 sub()
 class V10(Varld):
     """Schweiz: cykeln och molekylen"""
-    slag = 10; halfarg = VIO
+    slag = T_(10, 12); halfarg = VIO
     AT = [("C", 0, 1), ("C", -.866, .5), ("C", -.866, -.5), ("C", 0, -1), ("C", .866, -.5), ("C", .866, .5), ("C", 1.817, .809), ("C", 2.405, 0), ("N", 1.817, -.809), ("O", 0, 2), ("P", -.85, 2.55), ("O", -1.65, 3.1), ("O", -1.5, 1.7), ("O", -.35, 3.45), ("C", 2.15, 1.78), ("C", 3.13, 1.99), ("N", 3.45, 2.95), ("C", 4.4, 3.2), ("C", 2.75, 3.68)]
     BI = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (5, 6), (6, 7), (7, 8), (8, 4), (0, 9), (9, 10), (10, 11), (10, 12), (10, 13), (6, 14), (14, 15), (15, 16), (16, 17), (16, 18)]
     def plats(s, i, t): a, x, y = s.AT[i]; q = ut((t - .15 - i * .045) / .55); k = 106; X, Y = 392 + (x + .85) * k, 1010 - (y - 2.55) * k; v = i * 2.4; return X + math.cos(v) * 1500 * (1 - q), Y + math.sin(v) * 1500 * (1 - q)
     def hal(s, t): return 392, 1010, 84
     def text(s, p, t):
-        g = 4.7 * S_ + s.forr; etikett(p, "SCHWEIZ", t if t < g else 9)
+        g = T_(4.7, 6) * S_ + s.forr; etikett(p, "SCHWEIZ", t if t < g else 9)
         if t < g: rader(p, [rad("Albert Hofmann"), rad("hittar ämnet"), rad("först", G_)], t, 306, 900, 126)
         else: rader(p, [rad("Han döper det till")], t - g, 312, 700, 90); rader(p, [rad("PSILOCYBIN", G_)], t - g - .30, 424, 900, 190, luft=1)
     def rita(s, p, t, sub):
         p.bg("49a6ff", (0, 100, -.45, 0, 1400, .45)); [p.f(poly([(x - b, 1600), (x, 1600 - h), (x + b, 1600)]), "2f6fd8", (x - b * .4, 0, .2, x + b * .5, 0, -.8)) or p.f(poly([(x - b * .30, 1600 - h * .70), (x, 1600 - h), (x + b * .30, 1600 - h * .70), (x + b * .13, 1600 - h * .75), (x + b * .02, 1600 - h * .66), (x - b * .12, 1600 - h * .74)]), "ffffff", (x, 0, 0, x + b * .3, 0, -.5)) for x, h, b in ((-420, 760, 520), (1480, 800, 560), (180, 560, 420), (860, 640, 460), (520, 460, 380))]
         p.f(mjuk([(-700, 1590), (-100, 1530), (540, 1600), (1200, 1530), (1800, 1590), (1800, 2300), (-700, 2300)]), "2fae5c", (0, 1530, .3, 0, 1900, -.8)); [p.f(cirk(-600 + (i * 263) % 2300, 1660 + (i * 97) % 300, 11), (CREAM, ROSA, G_)[i % 3]) for i in range(34)]
-        hop = 1 + .06 * math.exp(-5 * (t - 4.7 * S_)) * math.cos((t - 4.7 * S_) * 20) if t > 4.7 * S_ else 1; F_ = {"C": (CREAM, 31), "N": (BLA, 40), "O": (ROD, 42), "P": (G_, 100)}
+        hop = 1 + .06 * math.exp(-5 * (t - T_(4.7, 6) * S_)) * math.cos((t - T_(4.7, 6) * S_) * 20) if t > T_(4.7, 6) * S_ else 1; F_ = {"C": (CREAM, 31), "N": (BLA, 40), "O": (ROD, 42), "P": (G_, 100)}
         with p:
             p.flytt(392, 1010, 0, hop).flytt(-392, -1010); Q = [s.plats(i, t) for i in range(19)]
             if t > .9: [p.l(ln(Q[a], (Q[a][0] + (Q[b][0] - Q[a][0]) * w_, Q[a][1] + (Q[b][1] - Q[a][1]) * w_)), INK, 22) for m, (a, b) in enumerate(s.BI) for w_ in [ut((t - 1.0 - m * .02) / .25)] if w_ > 0]
@@ -225,7 +226,7 @@ class V10(Varld):
                 if t > -.1 or e == "P": f, r = F_[e]; x, y = Q[i] if e != "P" else (392, 1010); p.f(cirk(x, y, r + 8), INK); p.f(cirk(x, y, r), f, ("r", x - r * .3, y - r * .35, r * .1, .6, r * 1.2, -.75))
             sub()
         # cykelturen
-        X = -120 + 300 * (t + .3); Y = 1800 + 10 * math.sin(X * .02); v = t * 7
+        X = -120 + T_(300, 235) * (t + .3); Y = 1800 + 10 * math.sin(X * .02); v = t * 7
         with p:
             p.flytt(X, Y, .03 * math.sin(t * 5), 1.05)
             for wx in (-120, 130): p.l(cirk(wx, -78, 74), INK, 13); [p.l(ln((wx + math.cos(v + m * math.pi / 5) * 70, -78 + math.sin(v + m * math.pi / 5) * 70), (wx - math.cos(v + m * math.pi / 5) * 70, -78 - math.sin(v + m * math.pi / 5) * 70)), "fff1d6", 3, .8) for m in range(5)]; p.f(cirk(wx, -78, 11), INK)
@@ -235,7 +236,7 @@ class V10(Varld):
             with p: p.flytt(26, -398); p.f(ell(8, -36, 42, 46), HUD, (-20, -50, .2, 48, -10, -.6)); p.f(ell(50, -34, 15, 11), mix(HUD, ROD, .2)); p.f(mjuk([(-36, -34), (-34, -74), (0, -90), (34, -78), (40, -60), (0, -64), (-22, -40)]), "b9b4c8"); p.l(cirk(28, -40, 14), INK, 5); p.f(cirk(30, -40, 5), INK)
 class V11(Varld):
     """telefonen: nu får han beställa"""
-    slag = 7; halfarg = INK
+    slag = T_(7, 8); halfarg = INK
     def hal(s, t): return 540, 1235, 92
     def skak(s, t): return 5 * math.sin(t * 70) * (math.sin(t * PI2 / 1.0) > .2) * (t < 1.1), 0, 0
     def text(s, p, t): rader(p, [rad("Nu får CIA:s"), rad("kemist beställa"), rad("det av honom", G_)], t, 262, 900, 134)
@@ -254,9 +255,9 @@ class V11(Varld):
         su = .5 + .5 * math.sin(t * 3); gubbe(p, "kemist", 180, 1800, 1.12, 0, 0, 1, arm=2.5 - .1 * su, nick=.16 + .10 * su, prop=lambda q: (q.flytt(0, 0, .7), q.f(ruta_(-16, -60, 32, 120, 14), "ff5040"), q.f(ruta_(-26, -76, 40, 34, 12), "ff5040"), q.f(ruta_(-26, 42, 40, 34, 12), "ff5040"))); [p.f(ell(262, 1424 + (t * 150 + 60 * m) % 170, 8, 13), "9adcff", None, .9) for m in range(2)]
 class V12(Varld):
     """jorden under hatten, sedan flyger hatten"""
-    slag = 15; halfarg = "ff4a36"; dyk = 1.1
+    slag = T_(15, 16); halfarg = "ff4a36"; dyk = 1.1
     def hal(s, t): return 540, 1190, 84
-    G1, G2 = 4.6 * .5, 9.2 * .5
+    G1, G2 = T_(4.6, 4) * SLAG, T_(9.2, 9) * SLAG
     def text(s, p, t):
         a, b = s.G1 + s.forr, s.G2 + s.forr
         if t < a: rader(p, [rad("CIA ville ha"), rad("svampen för"), rad("sig själva", "ff6a4a")], t, 262, 900, 134)
