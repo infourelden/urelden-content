@@ -333,3 +333,15 @@
 - 28 dec 14:31: Toni sa ja till bytet. Inlägget 18:30 (6b3230176d3de8ff87e75f98) får v3.
 - 28 dec 18:45: CIA-filmen gick ut 18:33. TikTok tog bort #psilocybin från bildtexten (communityreglerna), filmen ligger kvar. Mitt fel: regeln fanns sedan 6 dec men videon bokades för hand utan kontroll. Nytt: verktyg/taggkoll.py, körs av hookkoll.py och krävs före varje video. Morgondagens bokade post kontrollerad, ren.
 - 28 dec 20:15: Toni: CIA-filmen blev för brusig på TikTok. Den publicerade filmen lämnas som den är. REGEL för alla kommande animerade filmer: slät toning i skuggorna, kornet svagt och stilla (idag är det grovt, hårt och byter 8 gånger i sekunden i zoom/korn.c och motor.py). Kör ett kort prov genom hård komprimering, ungefär som TikToks, och titta på det INNAN hela filmen ritas.
+
+## 2026-12-28 (kväll)
+- Visningar per post 27 dec (Zernio synkat 17:46Z den 28 dec, cirka ett dygn): 10:02 svampen & lyckopillren 908 (nya tittare 0 %, För dig 98,0 %, 0 följare, 3 delningar, slutläst 12,6 %, V4 bild); 12:02 svampen som stänger av sig själv 841 (0 %, 98,3 %, 0 följare, slutläst 8,1 %, V4 fraga); 18:48 videon Svampen blev narkotika 1997 1763 (0 %, 98,7 %, 2 följare, 3 kommentarer, 3 delningar, slutläst 15,0 %, video); 19:04 gå mot monstret 100 (0 %, 92,8 %, 1 följare, slutläst 7,2 %, V4 omslag, ute 16 min efter videon och strypt). Andelen nya tittare är fortfarande 0 för alla poster från 27 dec, fältet är inte ifyllt än.
+- Nya tittare nu ifyllt för 26 dec: färre migrändagar 834 (39 %), kopplingarna som växte 78 (29 %), svamparna som skakade Harvard 887 (24 %).
+- 28 dec, bara timmar gamla: 12:03 namnet ingen bad om 497 (För dig 98,8 %, slutläst 1,2 %), 17:31 Högsta domstolen friade svampen 348 efter en kvart (99,4 %, 1 kommentar, 1 sparning, slutläst 13,9 %), 18:32 CIA-filmen 115 efter en kvart.
+- Följare: 128 (Zernio 28 dec), Metricool 129 (27 dec, 4 nya sedan 22 dec). Följare per post: videon 1997 2, Harvard 1, monstret 1.
+- Lärdom (Metricool 14 dagar och analys.py): lag och svensk historia bär fortfarande kontot, videon om 1997 är bäst på allt (1763 visningar, 15 % slutläst, 2 följare). Frågestilen ger lägst slutläst igen (namnet 1,2 %, toleransen 8,1 %). Morgondagen har därför lag och historia i arkivstil och ett historiequiz.
+- data/poster.csv uppdaterad med Zernio 28 dec för 26 och 27 dec, tre nya rader för 28 dec (under 48 h). analys.py körd.
+- Frekvens: nivå 3, låst till 10 jan. Snittet för 26 till 28 dec ligger långt över 150. Ingen ändring.
+- 2026-12-29 (tisdag): 12:00 Svampen i skyltfönstret (HISTORIA #15, arkiv, dagens lagpost, Drugs Act 2005 s. 21), 17:30 QUIZ #5 Svampens historia i tre gåtor (historia), 19:00 Ordningen i kaoset (förbokad, HJÄRNAN #10, siffra). Rotationen sa arkiv 12:00 och omslag 19:00, men 19:00 är förbokad och tisdagens quiz tar 17:30, så dagen har inget omslag.
+- Musik: 12:00 calm piano (Tata Yamashita), 17:30 Silence (Dennis Korn).
+- Zernio: 6b32c519adaff061566f3636 (12:00), 6b32c52dc67e59879f17702f (17:30). Bakgrunder kvar: 110.
