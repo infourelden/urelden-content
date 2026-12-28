@@ -163,7 +163,7 @@ class V7(Varld):
 class V8(Varld):
     """påsen och stämpeln"""
     slag = 10; halfarg = "ff9ccb"
-    def hal(s, t): return 540, 1290, 118
+    def hal(s, t): return 540, 1405, 108
     def slog(s): return T_(4.7, 5) * S_
     def skak(s, t): u = t - s.slog(); return (26 * math.exp(-7 * u) * math.sin(u * 60), 34 * math.exp(-7 * u) * math.cos(u * 50), 0) if u > 0 else (0, 0, 0)
     def text(s, p, t):
@@ -177,13 +177,13 @@ class V8(Varld):
             p.flytt(540, 1690, 0, k * (2 - kn), k * kn)
             for i, (x, h, b, v, f) in enumerate(((-190, 420, 260, -.22, ROSA), (170, 470, 270, .20, "ff6a4a"), (-20, 540, 320, -.02, VIO), (-105, 330, 210, -.10, G_), (90, 330, 210, .12, TEAL))): svamp(p, x, -520 + 14 * math.sin(t * 4 + i), h * .92, b, f, v=v)
             p.f(mjuk([(-290, 0), (-272, -300), (-300, -600), (-200, -570), (-100, -606), (0, -574), (100, -606), (200, -570), (300, -600), (272, -300), (290, 0)], k=.35), "d9a25c", (-260, -300, .30, 290, -100, -.85)); p.l(mjuk([(-150, -540), (-170, -300), (-150, -40)], False), "b07a3a", 7); p.l(mjuk([(190, -540), (176, -280), (200, -60)], False), "b07a3a", 7)
-        if u > -.16:      # stämpeln
-            z = 1 + 3.2 * (kl(-u / .16)) ** 1.5; a = 1 if u > -.02 else .85
+        if u > -.14:      # stämpeln: hela märket faller rakt ner och sitter sedan i påsens papper
+            f_ = kl(-u / .14); z = 1 + .32 * f_; a = 1 - .75 * f_; Y0 = 1405
             with p:
-                p.flytt(540, 1290, -.10, z).flytt(-540, -1290); p.f(cirk(540, 1290, 212), "e02418", None, a) if u < 0 else None; p.l(cirk(540, 1290, 206), "e02418", 22, a); p.l(cirk(540, 1290, 132), "e02418", 14, a)
-                T_ = "HEMLIGT * HEMLIGT * "; [p.bild(mask(c, 54), 540 + 169 * math.cos(q), 1290 + 169 * math.sin(q), "e02418", 1, q + math.pi / 2, a) for i, c in enumerate(T_) if c != " " for q in [i / len(T_) * PI2 - 2.6]]
-                if u >= 0: p.f(cirk(540, 1290, 125), CREAM); sub()
-        if u > 0: [p.f(cirk(540 + math.cos(q) * (230 + 700 * ut(u / .5)), 1290 + math.sin(q) * (230 + 700 * ut(u / .5)), 22 * (1 - kl(u / .5)) + .1), CREAM) for q in np.arange(14) * PI2 / 14 if u < .5]
+                p.flytt(540, 1690, 0, k * (2 - kn), k * kn).flytt(-540, -1690); p.flytt(540, Y0, -.10, z).flytt(-540, -Y0); p.l(cirk(540, Y0, 189), "e02418", 20, a); p.l(cirk(540, Y0, 121), "e02418", 13, a)
+                O_ = "HEMLIGT * HEMLIGT * "; [p.bild(mask(c, 49), 540 + 155 * math.cos(q), Y0 + 155 * math.sin(q), "e02418", 1, q + math.pi / 2, a) for i, c in enumerate(O_) if c != " " for q in [i / len(O_) * PI2 - 2.6]]
+                p.f(cirk(540, Y0, 114), CREAM, None, max(.61, a)); sub()
+        if u > 0: [p.f(cirk(540 + math.cos(q) * (215 + 600 * ut(u / .5)), 1405 + math.sin(q) * (215 + 600 * ut(u / .5)), 20 * (1 - kl(u / .5)) + .1), CREAM) for q in np.arange(14) * PI2 / 14 if u < .5]
 class V9(Varld):
     """Paris: svampen växer, brevet flyger"""
     slag = 10; halfarg = "7cc8ff"

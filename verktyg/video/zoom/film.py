@@ -3,7 +3,7 @@ import sys, tempfile
 from multiprocessing import Pool
 from prov import *
 def bit(a):
-    i, n0, n1, mapp = a; F, p = Film([c() for c in KL]), P(); ut_ = f"{mapp}/b{i:02d}.mp4"; q = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-tune", "grain", "-crf", "23", "-maxrate", "13M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-threads", "1", ut_], stdin=subprocess.PIPE)
+    i, n0, n1, mapp = a; F, p = Film([c() for c in KL]), P(); ut_ = f"{mapp}/b{i:02d}.mp4"; q = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-tune", "grain", "-crf", "23", "-maxrate", "10M", "-bufsize", "15M", "-pix_fmt", "yuv420p", "-threads", "1", ut_], stdin=subprocess.PIPE)
     for n in range(n0, n1): q.stdin.write(cv2.cvtColor(F.ruta(n / FPS, p), cv2.COLOR_BGR2RGB).tobytes())
     q.stdin.close(); assert q.wait() == 0; return ut_
 if __name__ == "__main__":
