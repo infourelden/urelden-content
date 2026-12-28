@@ -1,0 +1,79 @@
+[
+  {
+    "id": "p1_skyltfonstret",
+    "tid": "12:00",
+    "stil": "arkiv",
+    "amne": "lag",
+    "hook": {
+      "stampel": "HISTORIA #15",
+      "rubrik": "Svampen såldes *lagligt* i över 400 brittiska butiker",
+      "under": "",
+      "plats": "London",
+      "ar": "2003",
+      "rad": "Inrikesministeriet skrev att en nyplockad svamp fick säljas om den inte",
+      "dolt": "förberetts på något sätt",
+      "stampeltext": "FÖRBJUDET 2005"
+    },
+    "hookbetyg": {
+      "stopp": 9,
+      "varfor": "Laglig svamp i hundratals vanliga butiker krockar med allt folk tror om svampen, och det överstrukna håller inne villkoret som gjorde det möjligt"
+    },
+    "slides": [
+      "Svampen såldes lagligt i över 400 brittiska butiker. Inrikesministeriet skrev att en nyplockad svamp fick säljas om den inte ███",
+      "Ämnet i svampen hade varit narkotika i Storbritannien sedan 1971\nMen domstolarna räknade bara svampen som narkotika om den *torkats* eller packats",
+      "Så butikerna sålde den färsk, oftast importerad\nTullen uppskattade importen 2004 till *8 till 16 ton*",
+      "I december 2004 stoppar en domstol åtalet mot två män som sålt färsk svamp i Gloucester\nTvå dagar senare skriver regeringen in svampen i en *ny lag*",
+      "Den 18 juli 2005 blir svampen narkotika av högsta klass, färsk som torkad\nI Sverige har toppslätskivlingen varit narkotika i *alla former* sedan 1997",
+      "Vad tror du hände med de *400 butikerna* dagen efter förbudet?"
+    ],
+    "title": "🏪 Svampen i skyltfönstret",
+    "caption": "🏪 Svampen i skyltfönstret\n\nI Storbritannien blev psilocin narkotika av klass A genom Misuse of Drugs Act 1971, men själva svampen omfattades bara om den var en beredning eller en produkt som innehöll ämnet. Vad det betydde fick domstolarna avgöra. 1978 slog House of Lords fast i målet Goodchild att den som har en växt med ett förbjudet ämne inte automatiskt har ämnet. 1986 dömdes en man vars svampar hade torkat i en papperspåse, och 1990 räknades frysta, förpackade och märkta svampar som en produkt. Färsk svamp låg kvar i en gråzon, och 2003 skrev inrikesministeriet i ett brev att det inte var olagligt att sälja eller ge bort en nyplockad svamp som inte förberetts på något sätt. Handeln växte snabbt, och regeringen räknade med att runt 180 000 britter mellan 16 och 59 år tog svamp under 2002 och 2003. Den 14 december 2004 stoppade domstolen i Gloucester åtalet mot två män som sålt färsk svamp i en butik, och två dagar senare lades paragraf 21 till i regeringens nya narkotikalag. Regeringen skrev att svampen kan orsaka verklig skada, särskilt för sårbara personer, och att öppen försäljning inte skulle tillåtas. Lagen fick ett undantag: den som har svampen växande vilt och oodlad på sin egen mark gör sig inte skyldig till innehav, men väl om den säljs. I Sverige gick det åt samma håll. Högsta domstolen friade 1995 en man som sålt torkad svamp eftersom svampen inte stod på listan, och i oktober 1997 blev toppslätskivlingen själv narkotika. Idag är den olaglig i alla former här.\n\nDela med någon som tror att lagen om svampen alltid varit solklar.\n\nKälla: Drugs Act 2005, section 21, med förklarande anmärkningar (legislation.gov.uk); Explanatory Memorandum till The Misuse of Drugs (Amendment) (No. 2) Regulations 2005, SI 2005/1653; Walsh, \"Magic Mushrooms\", Entertainment and Sports Law Journal 4(1); Stop the Drug War Chronicle, 22 juli 2005; NJA 1995 s. 219\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #välmående #historia",
+    "bakgrund": "kadri-vosumae-knB8BT2oPEU-unsplash.jpg"
+  },
+  {
+    "id": "p2_quizhistoria",
+    "tid": "17:30",
+    "format": "quiz",
+    "amne": "historia",
+    "hook": {
+      "stampel": "QUIZ #5",
+      "rubrik": "Du vet inte var ordet *psykedelisk* kommer ifrån",
+      "under": "En runda handlar om en helare som fick smaka svampen som piller"
+    },
+    "hookbetyg": {
+      "stopp": 8,
+      "varfor": "Anklagar tittaren för att inte kunna ett ord alla tror att de förstår, och helaren med svampen som piller är en oväntad scen man vill se svaret på"
+    },
+    "rundor": [
+      {
+        "pastaende": "Ordet psykedelisk hittades på av hippies på sextiotalet",
+        "svar": "MYT",
+        "forklaring": "Psykiatern Humphry Osmond lanserade det 1957, det betyder ungefär *sinnet blir synligt*"
+      },
+      {
+        "pastaende": "Mannen som först tog fram psilocybin blev över hundra år",
+        "svar": "FAKTA",
+        "forklaring": "Albert Hofmann isolerade ämnet 1958 och dog 2008, *102 år* gammal"
+      },
+      {
+        "pastaende": "Svampens mest kända helare tyckte att pillren dög lika bra",
+        "svar": "FAKTA",
+        "forklaring": "Vid gryningen sa María Sabina att pillren hade *samma kraft* som svampen"
+      }
+    ],
+    "avslut": "Hur många fick du rätt?\n*Skriv 2/3 i kommentarerna*\nVem känner du som skulle klara alla tre?",
+    "title": "❓ Svampens historia i tre gåtor",
+    "caption": "❓ Svampens historia i tre gåtor\n\nOrdet psykedelisk kom till i ett utbyte mellan psykiatern Humphry Osmond, som forskade i Weyburn i Kanada, och författaren Aldous Huxley. Huxley föreslog ordet phanerothyme i en rimvers om att göra den vardagliga världen sublim, och Osmond svarade med en egen vers och ordet psychedelic, av grekiskans psyche och deloun. Han förklarade det som att sinnet blir synligt och tyckte att ordet var fritt från andra associationer. Det presenterades vid New York Academy of Sciences 1957 och trycktes i akademins annaler i mars samma år, flera år innan hippierörelsen tog det till sig. Albert Hofmann, kemisten bakom LSD, isolerade psilocybin och psilocin ur svampen och publicerade fynden i tidskriften Experientia i mars 1958. Hösten 1962 reste han med sin fru Anita och Gordon Wasson till Huautla de Jiménez i Mexiko och lät María Sabina prova syntetiskt psilocybin i pillerform. Efter en halvtimme sa hon att pillren saknade svampens ande, eftersom de verkar långsammare än svampen, och fick fler. Ceremonin varade till gryningen, och då sa hon att det inte var någon skillnad och att hon nu kunde hjälpa folk även när ingen svamp växer. Hofmann gav henne en flaska piller som avskedsgåva. Han dog i sitt hem utanför Basel i april 2008, 102 år gammal.\n\nSkriv ditt resultat i kommentarerna och skicka quizet till någon som gillar historia.\n\nKälla: New York Academy of Sciences, \"The Origin of the Term Psychedelic\"; Osmond, \"A Review of the Clinical Effects of Psychotomimetic Agents\", Annals of the New York Academy of Sciences (mars 1957); Albert Hofmann, LSD: My Problem Child, kapitel 6; CBS News/AP 30 april 2008; Universität Zürich, Albert Hofmann (1906 till 2008)\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #självutveckling #psykedeliskhistoria",
+    "slides": [
+      "Du vet inte var ordet *psykedelisk* kommer ifrån. En runda handlar om en helare som fick smaka svampen som piller",
+      "Ordet psykedelisk hittades på av hippies på sextiotalet",
+      "MYT: Psykiatern Humphry Osmond lanserade det 1957, det betyder ungefär *sinnet blir synligt*",
+      "Mannen som först tog fram psilocybin blev över hundra år",
+      "FAKTA: Albert Hofmann isolerade ämnet 1958 och dog 2008, *102 år* gammal",
+      "Svampens mest kända helare tyckte att pillren dög lika bra",
+      "FAKTA: Vid gryningen sa María Sabina att pillren hade *samma kraft* som svampen",
+      "Hur många fick du rätt?\n*Skriv 2/3 i kommentarerna*\nVem känner du som skulle klara alla tre?"
+    ],
+    "bakgrund": "ahmet-yuksek-UpYqE8KINRM-unsplash.jpg"
+  }
+]
