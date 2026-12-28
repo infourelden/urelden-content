@@ -10,7 +10,7 @@ def koll(text):
     taggar = re.findall(r"#[^\s#]+", re.split(r"Källa:", text)[-1]); fel = []
     for t in re.findall(r"#[^\W\d][^\s#]*", text):
         s = [x for x in STAMMAR if x in t.lower()]
-        if s: fel.append(f"förbjuden hashtagg {t} (innehåller \"{s[0]}\"), TikTok tar bort den")
+        if s: fel.append(f"förbjuden hashtagg {t} (innehåller \"{s[0]}\"), TikTok kan ta bort den")
     if len(taggar) != 5: fel.append(f"{len(taggar)} hashtags (ska vara exakt fem)")
     return fel
 if __name__ == "__main__":
