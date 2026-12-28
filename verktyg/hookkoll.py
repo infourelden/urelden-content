@@ -221,6 +221,9 @@ def kolla(pj):
                   "legitimerade", "vårdpersonal", "professionell vägledning"]:
             if re.search(r"(?<![\wåäö])" + w + r"(?![\wåäö])", allt):
                 fel.append(f"{pid}: innehåller \"{w}\". Påstå aldrig att ämnet ska ges av utbildad personal eller jämför med vård, skriv om utan det")
+        # HASHTAGS (2026-12-28): TikTok tog bort #psilocybin från CIA-filmen, se taggkoll.py
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import taggkoll
+        fel += [f"{pid}: {x}" for x in taggkoll.koll(p.get("caption", ""))]
         # LÄNGD OCH SLUTFRÅGA (2026-12-14): vanliga poster 5 till 6 slides, sista sliden en fråga
         fmt = p.get("format")
         if fmt == "quiz":
