@@ -6,7 +6,7 @@ W_, G_ = CREAM, GULD
 def rad(s, f=W_): return [(o, f) for o in s.split()]
 class V1(Varld):
     """hooken: en svamp med ett öga, omringad av män i hatt"""
-    slag = 8; forr = 1.25; halfarg = INK
+    slag = 6; forr = 1.25; halfarg = INK
     def hal(s, t): return 540, 1122, 92
     def skak(s, t): return 0, 0, 0
     def text(s, p, t): rader(p, [rad("CIA vill göra"), rad("magisk svamp", G_) + rad("till"), rad("ett") + rad("sanningsserum", G_)], t, 262, 900, 138, luft=1.0)
@@ -17,7 +17,7 @@ class V1(Varld):
             p.flytt(540, 1640, .012 * math.sin(t * 2.2), pu, 2 - pu).flytt(-540, -1640); x, y = 540, 1640; p.f(mjuk([(440, 1700), (462, 1420), (440, 1240), (640, 1240), (622, 1420), (652, 1700)], k=.8), CREAM, (450, 0, .2, 650, 0, -.8)); p.skugga(ruta_(420, 1240, 250, 150), 0, 1240, -.85, 0, 1390, 0)
             p.f(ell(540, 1290, 420, 70), "2a1060"); [p.l(ln((540 + math.cos(a) * 90, 1290 + math.sin(a) * 16), (540 + math.cos(a) * 400, 1290 + math.sin(a) * 64)), "5a30b0", 5) for a in np.linspace(.1, 3.04, 26)]
             p.f(mjuk([(112, 1296), (150, 1120), (270, 920), (430, 770), (520, 700), (560, 700), (650, 770), (810, 920), (930, 1120), (968, 1296), (760, 1262), (540, 1252), (320, 1262)]), "7a34f0", (260, 860, .55, 900, 1260, -.95)); p.f(mjuk([(228, 1120), (300, 980), (420, 850), (470, 818), (400, 930), (310, 1060), (268, 1160)]), "ffffff", None, .22)
-            bl = kl(1 - abs(t - 2.55) / .13) if t > 0 else 0; oga(p, 540, 1122, 205, G_, sub, bl * .98, .45, hud="5a20c8")
+            bl = kl(1 - abs(t - 1.45) / .13) if t > 0 else 0; oga(p, 540, 1122, 205, G_, sub, bl * .98, .45, hud="5a20c8")
         p.f(mjuk([(-700, 1700), (-200, 1652), (300, 1640), (780, 1640), (1300, 1656), (1800, 1700), (1800, 2300), (-700, 2300)]), "3a0f2a", (0, 1640, 0, 0, 1900, -.8))
         for i, x in enumerate((-330, -120, 90, 300, 790, 990, 1200, 1410)):
             q = 1; g = 14 * abs(math.sin(t * math.pi / S_ + i * .9)); yy = 1790 - g + 30 * (i % 2)
@@ -50,7 +50,7 @@ class V3(Varld):
     """bankiren: nästa värld speglas i glasögonen"""
     slag = 7; halfarg = "ffc83a"
     def hal(s, t): return 704, 1118, 128
-    def text(s, p, t): etikett(p, "MEXIKO, 1956", t); rader(p, [rad("Bankiren"), rad("Gordon Wasson"), rad("vet var den finns", G_)], t, 306, 900, 118)
+    def text(s, p, t): etikett(p, "SOMMAREN 1956", t); rader(p, [rad("Bankiren"), rad("Gordon Wasson"), rad("ska dit och hämta den", G_)], t, 306, 900, 118)
     def rita(s, p, t, sub):
         p.bg("0fb8b0", (0, 200, -.35, 0, 1700, .45)); p.f(cirk(1120, 640, 210), "ffd65a", ("r", 1060, 580, 40, .5, 230, -.3))
         for i, (x, y, k) in enumerate(((-200, 760, 1.2), (330, 640, .8), (900, 880, 1.), (1400, 1040, 1.3), (-420, 1200, 1.))):
@@ -145,7 +145,7 @@ class V7(Varld):
     """labyrinten: allt grått, en vilsen man"""
     slag = 6; halfarg = "0f6f70"
     def hal(s, t): return 540, 1130, 84
-    def text(s, p, t): rader(p, [rad("CIA:s man", "e9e2d0"), rad("känner sig", "e9e2d0"), rad("mest vilsen", "ffb81c")], t, 262, 900, 138, "2b2838")
+    def text(s, p, t): rader(p, [rad("CIA:s kemist", "e9e2d0"), rad("känner sig", "e9e2d0"), rad("mest vilsen", "ffb81c")], t, 262, 900, 138, "2b2838")
     def rita(s, p, t, sub):
         p.bg("d9d1bd", ("r", 540, 1130, 200, .3, 1200, -.55)); g = "45405a"
         for i in range(9):
@@ -163,7 +163,7 @@ class V8(Varld):
     def skak(s, t): u = t - s.slog(); return (26 * math.exp(-7 * u) * math.sin(u * 60), 34 * math.exp(-7 * u) * math.cos(u * 50), 0) if u > 0 else (0, 0, 0)
     def text(s, p, t):
         if t < s.slog() + s.forr: etikett(p, "HEMMA I LABBET", t); rader(p, [rad("Men han får"), rad("med sig en påse"), rad("svamp hem", G_)], t, 306, 900, 122)
-        else: etikett(p, "HEMMA I LABBET", 9); rader(p, [rad("Ämnet i den ska"), rad("bli CIA:s"), rad("hemlighet", "ff6a4a")], t - s.slog() - s.forr, 306, 900, 126)
+        else: etikett(p, "HEMMA I LABBET", 9); rader(p, [rad("Nu vill CIA hitta"), rad("ämnet och hålla"), rad("det hemligt", "ff6a4a")], t - s.slog() - s.forr, 306, 900, 126)
     def rita(s, p, t, sub):
         u = t - s.slog(); p.bg("0d5560", ("r", 540, 1200, 200, .35, 1100, -.75)); p.f(poly([(540, -300), (-160, 1720), (1240, 1720)]), "fff1a8", None, .13); p.f(ruta_(-700, 900, 2500, 22), "083c48")
         for i, x in enumerate((-420, -250, -90, 60, 1010, 1170, 1330, 1490)): f = (ROSA, G_, TEAL, "ff6a4a")[i % 4]; p.f(mjuk([(x - 24, 790), (x - 24, 690), (x + 24, 690), (x + 24, 790), (x + 66, 896), (x - 66, 896)], k=.5), "bfe8e4", None, .5); p.f(mjuk([(x - 40, 838), (x + 40, 838), (x + 64, 896), (x - 64, 896)], k=.4), f, (x - 50, 840, .4, x + 60, 896, -.6)); [p.f(cirk(x + 12 * math.sin(t * 4 + i + m), 820 - (t * 90 + m * 50 + i * 20) % 170, 9 - m), f, None, .55) for m in range(3)]

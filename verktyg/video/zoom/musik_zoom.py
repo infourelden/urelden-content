@@ -34,7 +34,7 @@ def skriv(fil, ST, SLUT, bara_mix=False):
     # varje landning: cymbal och tyngd
     for q in B[:-1]: q in (v7, v11) or (T(q, 49, 112), TA(q, 40, 118))
     # 1 hooken
-    rulla(v1, v2, F1, HI); bas(v1, v2, ((0, 38), (4, 34), (6, 33))); blas(((v1, "Dm", .3, 118), (v1 + .75, "Dm", .2, 104), (v1 + 4, "Bb", .3, 116), (v1 + 6, "A", .3, 116), (v1 + 7, "A", .7, 120))); org(v1, v2, ((0, "Dm"), (4, "Bb"), (6, "A"))); dela(tema(FRAGA, v1, 60), 11, 104, 12); fill(v2)
+    rulla(v1, v2, F1, HI); bas(v1, v2, ((0, 38), (4, 33))); blas(((v1, "Dm", .3, 118), (v1 + .75, "Dm", .2, 104), (v1 + 4, "A", .3, 116), (v1 + 5, "A", .7, 120))); org(v1, v2, ((0, "Dm"), (4, "A"))); dela([q for q in tema(FRAGA, v1, 60) if q[0] < v2 - .3], 11, 104, 12); fill(v2)
     # 2 ledtråden
     rulla(v2, v3, LATT, HI, .9); bas(v2, v3, ((0, 38), (4, 36)), .9); pe_ = [pe.n(D, v2 + q * .5, (64, 63, 62, 64, 63, 63, 62, 64)[q % 8], .2, 84 - 14 * (q % 2)) for q in range(int((v3 - v2) * 2))]; bl.sjung(75, [(v2 + .5, 81, .9), (v2 + 1.5, 84, .4), (v2 + 2, 86, 1.4), (v2 + 4, 84, .4), (v2 + 4.5, 81, .4), (v2 + 5, 79, 1.6)], 108, .3, .8); vav(v2, v3, 108, (62, 69, 72, 76), 86); fill(v3)
     # 3 bankiren: soligt
@@ -63,7 +63,7 @@ def skriv(fil, ST, SLUT, bara_mix=False):
     for x, niva, rum, eko, br in ((ub, .140, 0, 0, 0), (kk, .125, .02, 0, 0), (dr, .115, .05, 0, 1), (X["pe"], .040, .1, .05, 1.3), (X["tk"], .070, .15, 0, 1), (Bq, .085, .02, 0, .4), (X["ke"], .060, .10, .10, 1.1), (X["kl"], .070, .15, .18, 1.4), (X["st"], .044, .25, 0, 1.3), (X["bl"], .078, .16, .08, .9)): m_ = x.mean(1, keepdims=True); M.lagg((m_ + (x - m_) * br) / rms(x) * niva, 0, 1., 0, rum, eko)
     F = lambda x, t, v_=1., p=0., r=.2, e_=0.: t >= -.5 and M.lagg(x, t, v_ * .30, p, r, e_); s_ = SLAG; sg = stig(SLUT, 7, SLUT); n = int(.04 * SR); sg[:n] *= np.linspace(0, 1, n); sg[-n:] *= np.linspace(1, 0, n); M.lagg(filt(np.tanh(sg * 1.4), [90, 3800], "band"), 0, .055, 0, .25)
     for q in ST[1:]: F(svep(1.0, 180, 3200, .86), q - .92, 1.25, 0, .3); F(virvel(.55, 900, 4600), q - .62, .22, 0, .3); q < SLUT - .1 and F(slag_(1.1, 44), q - .06, .9)
-    F(smatt(500), 2.42, .6); F(svep(1.3, 300, 900, .4), ST[1] - .3, .35, .4)      # blinkningen, snäckan
+    F(smatt(500), 1.32, .6); F(svep(1.3, 300, 900, .4), ST[1] - .3, .35, .4)      # blinkningen, snäckan
     for i in range(13): F(glimt((2490, 2795, 3135, 2217)[i % 4], 1.335, .25), ST[3] + .60 + i * .15, .22, -.5 + .05 * i, .3, .2)
     for q in range(16): F(spu(klivljud()), ST[3] + .1 + q * .27, .55, .4 * (-1) ** q, .2)
     F(glimt(2093, 1.498, .5), ST[4] + 5.5 * s_, .5, .2, .4, .3); F(eldandning(1.0), ST[5] + .05, .7, 0, .3); F(krasch(), ST[5] + 4 * s_, .7, 0, .4); F(svep(1.4, 140, 2600, .95), ST[5] + 4 * s_ - 1.35, 1.0)
