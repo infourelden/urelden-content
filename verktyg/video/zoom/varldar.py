@@ -217,6 +217,13 @@ class V10(Varld):
     def rita(s, p, t, sub):
         p.bg("49a6ff", (0, 100, -.45, 0, 1400, .45)); [p.f(poly([(x - b, 1600), (x, 1600 - h), (x + b, 1600)]), "2f6fd8", (x - b * .4, 0, .2, x + b * .5, 0, -.8)) or p.f(poly([(x - b * .30, 1600 - h * .70), (x, 1600 - h), (x + b * .30, 1600 - h * .70), (x + b * .13, 1600 - h * .75), (x + b * .02, 1600 - h * .66), (x - b * .12, 1600 - h * .74)]), "ffffff", (x, 0, 0, x + b * .3, 0, -.5)) for x, h, b in ((-420, 760, 520), (1480, 800, 560), (180, 560, 420), (860, 640, 460), (520, 460, 380))]
         p.f(mjuk([(-700, 1590), (-100, 1530), (540, 1600), (1200, 1530), (1800, 1590), (1800, 2300), (-700, 2300)]), "2fae5c", (0, 1530, .3, 0, 1900, -.8)); [p.f(cirk(-600 + (i * 263) % 2300, 1660 + (i * 97) % 300, 11), (CREAM, ROSA, G_)[i % 3]) for i in range(34)]
+        hop = 1 + .06 * math.exp(-5 * (t - 4.7 * S_)) * math.cos((t - 4.7 * S_) * 20) if t > 4.7 * S_ else 1; F_ = {"C": (CREAM, 31), "N": (BLA, 40), "O": (ROD, 42), "P": (G_, 100)}
+        with p:
+            p.flytt(392, 1010, 0, hop).flytt(-392, -1010); Q = [s.plats(i, t) for i in range(19)]
+            if t > .9: [p.l(ln(Q[a], (Q[a][0] + (Q[b][0] - Q[a][0]) * w_, Q[a][1] + (Q[b][1] - Q[a][1]) * w_)), INK, 22) for m, (a, b) in enumerate(s.BI) for w_ in [ut((t - 1.0 - m * .02) / .25)] if w_ > 0]
+            for i, (e, _x, _y) in enumerate(s.AT):
+                if t > -.1 or e == "P": f, r = F_[e]; x, y = Q[i] if e != "P" else (392, 1010); p.f(cirk(x, y, r + 8), INK); p.f(cirk(x, y, r), f, ("r", x - r * .3, y - r * .35, r * .1, .6, r * 1.2, -.75))
+            sub()
         # cykelturen
         X = -120 + 300 * (t + .3); Y = 1800 + 10 * math.sin(X * .02); v = t * 7
         with p:
@@ -226,13 +233,6 @@ class V10(Varld):
             for m in (0, 1): a = v + m * math.pi; fx, fy = math.cos(a) * 34, -82 + math.sin(a) * 34; kx, ky = 24 + fx * .4, -168 + (fy + 82) * .4; p.l(ln((-58, -222), (kx, ky), (fx, fy)), mix("4b5a8c", INK, .4 * (1 - m)), 28); p.l(ln((fx - 12, fy + 6), (fx + 26, fy + 6)), INK, 16)
             p.f(mjuk([(-96, -210), (-60, -330), (-10, -396), (40, -380), (34, -300), (-14, -210)]), "fff8ec", (-70, -340, .2, 30, -230, -.75)); p.f(mjuk([(-80, -250), (-150, -230 + 16 * math.sin(t * 9)), (-190, -260 + 20 * math.sin(t * 9 + 1)), (-120, -290)]), "fff8ec", (0, -290, .1, 0, -230, -.7)); p.l(ln((14, -366), (52, -300), (62, -250)), "e8e0e4", 26)
             with p: p.flytt(26, -398); p.f(ell(8, -36, 42, 46), HUD, (-20, -50, .2, 48, -10, -.6)); p.f(ell(50, -34, 15, 11), mix(HUD, ROD, .2)); p.f(mjuk([(-36, -34), (-34, -74), (0, -90), (34, -78), (40, -60), (0, -64), (-22, -40)]), "b9b4c8"); p.l(cirk(28, -40, 14), INK, 5); p.f(cirk(30, -40, 5), INK)
-        hop = 1 + .06 * math.exp(-5 * (t - 4.7 * S_)) * math.cos((t - 4.7 * S_) * 20) if t > 4.7 * S_ else 1; F_ = {"C": (CREAM, 31), "N": (BLA, 40), "O": (ROD, 42), "P": (G_, 100)}
-        with p:
-            p.flytt(392, 1010, 0, hop).flytt(-392, -1010); Q = [s.plats(i, t) for i in range(19)]
-            if t > .9: [p.l(ln(Q[a], (Q[a][0] + (Q[b][0] - Q[a][0]) * w_, Q[a][1] + (Q[b][1] - Q[a][1]) * w_)), INK, 22) for m, (a, b) in enumerate(s.BI) for w_ in [ut((t - 1.0 - m * .02) / .25)] if w_ > 0]
-            for i, (e, _x, _y) in enumerate(s.AT):
-                if t > -.1 or e == "P": f, r = F_[e]; x, y = Q[i] if e != "P" else (392, 1010); p.f(cirk(x, y, r + 8), INK); p.f(cirk(x, y, r), f, ("r", x - r * .3, y - r * .35, r * .1, .6, r * 1.2, -.75))
-            sub()
 class V11(Varld):
     """telefonen: nu får han beställa"""
     slag = 7; halfarg = INK

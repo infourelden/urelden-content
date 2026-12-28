@@ -87,11 +87,11 @@ def rader(p, L, t, y=300, bredd=900, st=128, ink="1b1238", x=None, slut=None, or
     if t < 0: return y
     n = 0; x0 = 540 - bredd / 2 if x is None else x
     for rad in L:
-        tx = " ".join(o for o, _ in rad); s_ = st; b = fnt(s_).getlength(tx)
+        tx = " ".join(o for o, _ in rad); s_ = st; b = fnt(s_).getlength(tx) + .07 * s_ * (len(rad) - 1)
         if b > bredd: s_ = int(st * bredd / b)
-        f = fnt(s_); xx = x0; mel = f.getlength(" ")
+        f = fnt(s_); xx = x0; mel = f.getlength(" ") + .07 * s_
         for o, fa in rad:
-            w = f.getlength(o); q = fj((t - n * ord_) * 1.0, 11, 16); n += 1
+            w = f.getlength(o); q = fj(t - n * ord_, 13, 15); n += 1
             if q > 0:
                 k = .35 + .65 * q; v = (1 - min(1, q)) * -.16; cx, cy = xx + w / 2, y + s_ * .62
                 for d in range(1, 8, 1): p.bild(mask(o, s_, 7), cx + d * 1.0, cy + d * 1.5, ink, k, v)
