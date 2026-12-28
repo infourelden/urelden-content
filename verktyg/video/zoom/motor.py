@@ -2,7 +2,7 @@
 Platta former i cairo, skuggor som korn. Egna figurer, allt ritat i kod."""
 import cairocffi as cairo, numpy as np, math, cv2, os, subprocess, ctypes, functools
 from PIL import Image, ImageDraw, ImageFont
-W, H, FPS, SLAG = 1080, 1920, 30, 60 / float(os.environ.get("ZOOM_BPM", 132)); HAR = os.path.dirname(os.path.abspath(__file__)); R_ALLT = math.hypot(W / 2, H / 2) + 6; PI2 = 2 * math.pi
+W, H, FPS, SLAG = 1080, 1920, 60, 60 / float(os.environ.get("ZOOM_BPM", 132)); HAR = os.path.dirname(os.path.abspath(__file__)); R_ALLT = math.hypot(W / 2, H / 2) + 6; PI2 = 2 * math.pi
 _so = "/tmp/korn2d.so"
 if not os.path.exists(_so) or os.path.getmtime(_so) < os.path.getmtime(HAR + "/korn.c"): subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", HAR + "/korn.c", "-o", _so], check=True)
 C_ = ctypes.CDLL(_so); _p = lambda a: a.ctypes.data_as(ctypes.c_void_p)
@@ -30,7 +30,8 @@ def ruta_(x, y, w, h, r=0.):
     return f
 class P:
     """penseln: samma form läggs i färgbilden och i skuggbilden"""
-    def __init__(s): s.cs = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); s.ks = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); s.c, s.k = cairo.Context(s.cs), cairo.Context(s.ks); s.djup = 0; s.b = (s.c, s.k); s.skak = (0, 0)
+    alfa = 1.
+    def __init__(s, w=W, h=H): s.cs = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); s.ks = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h); s.c, s.k = cairo.Context(s.cs), cairo.Context(s.ks); s.djup = 0; s.b = (s.c, s.k); s.skak = (0, 0)
     def f(s, form, farg, sk=None, a=1.):
         """sk = (x0, y0, v0, x1, y1, v1) rakt, eller ('r', x, y, r0, v0, r1, v1) runt. v: -1 mörkt, 0 inget, 1 ljust"""
         c, k = s.b; c.new_path(); form(c); c.set_source_rgba(*hx(farg), a); c.fill()
@@ -52,6 +53,10 @@ class P:
         g = cairo.LinearGradient(x0, y0, x1, y1)
         for o, v in ((0, v0), (1, v1)): g.add_color_stop_rgba(o, 0 if v < 0 else 1, 0 if v < 0 else 1, 0 if v < 0 else 1, abs(v))
         s.k.new_path(); form(s.k); s.k.set_source(g); s.k.fill()
+    def skymma(s, y0, y1, a, farg="120a30"):
+        """mjuk mörk himmel bakom texten där bilden är brokig"""
+        for c, q in ((s.c, hx(farg)), (s.k, (.502,) * 3)):
+            g = cairo.LinearGradient(0, y0, 0, y1); g.add_color_stop_rgba(0, *q, a); g.add_color_stop_rgba(.55, *q, a * .8); g.add_color_stop_rgba(1, *q, 0); c.new_path(); c.rectangle(-900, -500, 2900, y1 + 500); c.set_source(g); c.fill()
     def spara(s): [c.save() for c in s.b]
     def ater(s): [c.restore() for c in s.b]
     def flytt(s, x=0, y=0, v=0, sx=1., sy=None):
@@ -65,7 +70,7 @@ class P:
     def skala(s): m = s.c.get_matrix(); return math.hypot(m.xx, m.yx)
     def bild(s, M, x, y, farg, k=1., v=0., a=1.):
         """mask (A8-yta) som färg, mitten i x, y"""
-        ytan, w, h = M
+        ytan, w, h = M; a *= s.alfa
         for c, q in ((s.c, hx(farg)), (s.k, (.502,) * 3)): c.save(); c.translate(x, y); c.rotate(v); c.scale(max(1e-3, k), max(1e-3, k)); c.set_source_rgba(*q, a if c is s.c else (1. if a > .5 else 0.)); c.mask_surface(ytan, -w / 2, -h / 2); c.restore()
 # ---------- text
 FONT = HAR + "/../../fonts/Fraunces[SOFT,WONK,opsz,wght].ttf"
@@ -82,34 +87,40 @@ def mask(txt, st, fet=0, sparr=0):
         for t in txt: dr.text((x, pad), t, font=f, fill=255, stroke_width=fet, stroke_fill=255); x += f.getlength(t) + sparr
     else: dr.text((pad, pad), txt, font=f, fill=255, stroke_width=fet, stroke_fill=255)
     buf = bytearray(np.ascontiguousarray(np.asarray(im)).tobytes()); return cairo.ImageSurface.create_for_data(memoryview(buf), cairo.FORMAT_A8, w, h, w), w, h
-def rader(p, L, t, y=300, bredd=900, st=128, ink="1b1238", x=None, slut=None, ord_=.065, luft=.98):
-    """ord för ord, studsar in med en tung skugga. L = [[(ord, färg), ...], ...]"""
+def rader(p, L, t, y=222, bredd=880, st=104, ink="1b1238", x=None, slut=None, ord_=.055, luft=1.17):
+    """ord för ord med luft: egen spärrning, stora ordmellanrum, tunn kant och en liten skugga. L = [[(ord, färg), ...], ...]"""
     if t < 0: return y
-    n = 0; x0 = 540 - bredd / 2 if x is None else x
+    n = 0; x0 = 540 - bredd / 2 if x is None else x; SP = 2; br_ = lambda o, f: f.getlength(o) + SP * len(o)
+    f = fnt(st); b = max(sum(br_(o, f) for o, _ in rad) + .34 * st * (len(rad) - 1) for rad in L); s_ = min(st, int(st * bredd / b)); f = fnt(s_); mel = .34 * s_      # alla rader i samma storlek
     for rad in L:
-        tx = " ".join(o for o, _ in rad); s_ = st; b = fnt(s_).getlength(tx) + .07 * s_ * (len(rad) - 1)
-        if b > bredd: s_ = int(st * bredd / b)
-        f = fnt(s_); xx = x0; mel = f.getlength(" ") + .07 * s_
+        xx = x0
         for o, fa in rad:
-            w = f.getlength(o); q = fj(t - n * ord_, 13, 15); n += 1
-            if q > 0:
-                k = .35 + .65 * q; v = (1 - min(1, q)) * -.16; cx, cy = xx + w / 2, y + s_ * .62
-                for d in range(1, 8, 1): p.bild(mask(o, s_, 7), cx + d * 1.0, cy + d * 1.5, ink, k, v)
-                p.bild(mask(o, s_, 7), cx, cy, ink, k, v); p.bild(mask(o, s_), cx, cy, fa, k, v)
+            w = br_(o, f); u = t - n * ord_; n += 1
+            if u > 0:
+                q = ut(u / .30); k = .82 + .18 * q; a0 = p.alfa; p.alfa = a0 * kl(u / .12); cx, cy = xx + w / 2, y + s_ * .62 + 26 * (1 - q)
+                for d in (2, 4, 6): p.bild(mask(o, s_, 5, SP), cx + d * .8, cy + d, ink, k)
+                p.bild(mask(o, s_, 5, SP), cx, cy, ink, k); p.bild(mask(o, s_, 0, SP), cx, cy, fa, k); p.alfa = a0
             xx += w + mel
         y += s_ * luft
     return y
-def etikett(p, txt, t, y=236, farg="fff1d6", ink="1b1238", x=90):
-    q = ut(t / .3)
-    if q <= 0: return
-    f = fnt(40, 900); w = f.getlength(txt) + 6 * len(txt) + 44
-    with p: p.flytt(x, y, -.02); p.f(ruta_(0, 0, w * q, 62, 31), farg); q > .9 and p.bild(mask(txt, 40, 0, 6), w / 2 + 3, 31, ink)
 # ---------- kameran
 class Film:
     def __init__(s, varldar): s.v = varldar; s.st = np.cumsum([0] + [v.slag for v in varldar]) * SLAG; s.langd = float(s.st[-1]); s.n = len(varldar)
     def zoom(s, i, t):
         """hur långt in i cirkeln vi är: 0 = hela världen syns, 1 = nästa värld fyller bilden"""
-        v = s.v[i]; D = v.slag * SLAG; dyk = v.dyk; q = kl((t - (D - dyk)) / dyk); e = q ** 2.6 / (q ** 2.6 + (1 - q) ** 1.9) if 0 < q < 1 else q; return .035 * kl(t / D) * (1 - e) + e, e
+        v = s.v[i]; D = v.slag * SLAG; dyk = v.dyk; q = kl((t - (D - dyk)) / dyk); e = q ** 2.5 / (q ** 2.5 + (1 - q) ** 2.0) if 0 < q < 1 else q; return .035 * kl(t / D) * (1 - e) + e, e
+    def sikte(s, i, t):
+        """var nästa cirkel VERKLIGEN sitter just nu (gungning, lutning och puls inräknat), så att världsbytet blir helt skarvlöst"""
+        v = s.v[i]; x, y, r = v.hal(t); b = ss((t - (v.slag * SLAG - v.dyk)) / .3)
+        if b <= 0: return complex(x, y), r, 0.
+        if not hasattr(s, "noll"): s.noll = P(1, 1)
+        N = s.noll; svar = []
+        for c in N.b: c.identity_matrix(); c.reset_clip()
+        def stopp(): m = N.c.get_matrix(); svar.append((complex(*m.transform_point(x, y)), r * math.sqrt(abs(m.xx * m.yy - m.xy * m.yx)), math.atan2(m.yx, m.xx))); raise StopIteration
+        try: v.rita(N, t, stopp)
+        except StopIteration: pass
+        if not svar: return complex(x, y), r, 0.
+        C, R, a = svar[0]; h = complex(x, y); return h + (C - h) * b, r + (R - r) * b, a * b
     def rita(s, p, i, t, djup=0):
         """värld i vid sin egen tid t, i nuvarande koordinater"""
         v = s.v[i % s.n]; x, y, r = v.hal(t); D = v.slag * SLAG
@@ -120,22 +131,22 @@ class Film:
         v.rita(p, t, sub)
         if t < 0 and t > -v.forr and p.skala() > .05: v.text(p, t + v.forr)
     def ruta(s, T, p):
-        T = T % s.langd; i = int(np.searchsorted(s.st, T + 1e-9, "right") - 1); t = T - s.st[i]; v = s.v[i]; z, e = s.zoom(i, t); x, y, r = v.hal(t); g = r / R_ALLT; w = g ** z; cx = x + (W / 2 - x) * (w - g) / (1 - g); cy = y + (H / 2 - y) * (w - g) / (1 - g); sk = v.skak(t)
+        T = T % s.langd; i = int(np.searchsorted(s.st, T + 1e-9, "right") - 1); t = T - s.st[i]; v = s.v[i]; z, e = s.zoom(i, t); C, r, a = s.sikte(i, t); g = r / R_ALLT; lam = g * complex(math.cos(a), math.sin(a)); c0 = complex(W / 2, H / 2); F = (C - lam * c0) / (1 - lam); w = g ** z; sk = v.skak(t)
         for c in p.b: c.identity_matrix(); c.reset_clip()
-        with p: p.flytt(W / 2 + sk[0], H / 2 + sk[1], sk[2], 1 / w).flytt(-cx, -cy); s.rita(p, i, t)
-        # texten står still medan världen glider, och kastas utåt i dyket
-        k = g ** (-e * .55); a = 1 - ss((e - .10) / .22)
-        if a > 0:
-            with p: p.flytt(x, y, 0, k).flytt(-x, -y); v.text(p, t + v.forr)
-        p.cs.flush(); p.ks.flush(); A = np.frombuffer(p.cs.get_data(), np.uint8); K = np.frombuffer(p.ks.get_data(), np.uint8); im = np.empty((H, W, 3), np.uint8); C_.korn(_p(A), _p(K), _p(BRUS[int(T * 10) % 3]), _p(im), W * H)
-        zz, _ = s.zoom(i, max(0, t - 1 / FPS)); fart = (z - zz) * math.log(1 / g)      # zoomoskärpa i dyket
-        if fart > .035:
-            px, py = W / 2 + (x - cx) / w, H / 2 + (y - cy) / w; su = im.astype(np.uint16); n = 10
-            for j in range(1, n): q = 1 + fart * .55 * j / n; su += cv2.warpAffine(im, np.float32([[q, 0, px * (1 - q)], [0, q, py * (1 - q)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
-            im = (su // n).astype(np.uint8)
+        with p: p.flytt(sk[0], sk[1], sk[2]).flytt(F.real, F.imag, -a * z, 1 / w).flytt(-F.real, -F.imag); s.rita(p, i, t)
+        # texten står still medan världen glider, och åker ut förbi kameran i dyket
+        al = 1 - ss((e - .02) / .20)
+        if al > 0:
+            with p: p.alfa = al; p.flytt(F.real, F.imag, 0, g ** (-e)).flytt(-F.real, -F.imag); v.text(p, t + v.forr); p.alfa = 1.
+        p.cs.flush(); p.ks.flush(); A = np.frombuffer(p.cs.get_data(), np.uint8); K = np.frombuffer(p.ks.get_data(), np.uint8); im = np.empty((H, W, 3), np.uint8); C_.korn(_p(A), _p(K), _p(BRUS[int((min(t, v.slag * SLAG - v.dyk) + s.st[i]) * 8) % 3]), _p(im), W * H)
+        # äkta rörelseoskärpa: halva slutartiden, alltid i proportion till farten, hopvägd i dubblingar så att inga spökkanter syns
+        h = 1 / FPS; fart = (s.zoom(i, t + h / 2)[0] - s.zoom(i, max(0, t - h / 2))[0]) * math.log(1 / g) * .55; pix = fart * 1100
+        if pix > .8:
+            for m in range(min(6, math.ceil(math.log2(pix + 1)))):
+                d = fart / 2 ** (m + 2); A_, B_ = (cv2.warpAffine(im, np.float32([[q, 0, F.real * (1 - q)], [0, q, F.imag * (1 - q)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for q in (math.exp(d), math.exp(-d))); im = cv2.addWeighted(A_, .5, B_, .5, 0)
         return im
 class Varld:
-    slag = 8; dyk = .95; halfarg = "1b1238"; forr = .30
+    slag = 8; dyk = 1.15; halfarg = "1b1238"; forr = .38
     def hal(s, t): return 540, 1100, 90
     def skak(s, t): return 0, 0, 0
     def text(s, p, t): pass
