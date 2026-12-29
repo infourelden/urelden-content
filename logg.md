@@ -345,3 +345,16 @@
 - 2026-12-29 (tisdag): 12:00 Svampen i skyltfönstret (HISTORIA #15, arkiv, dagens lagpost, Drugs Act 2005 s. 21), 17:30 QUIZ #5 Svampens historia i tre gåtor (historia), 19:00 Ordningen i kaoset (förbokad, HJÄRNAN #10, siffra). Rotationen sa arkiv 12:00 och omslag 19:00, men 19:00 är förbokad och tisdagens quiz tar 17:30, så dagen har inget omslag.
 - Musik: 12:00 calm piano (Tata Yamashita), 17:30 Silence (Dennis Korn).
 - Zernio: 6b32c519adaff061566f3636 (12:00), 6b32c52dc67e59879f17702f (17:30). Bakgrunder kvar: 110.
+
+## 2026-12-29 (kväll)
+- Visningar per post 28 dec (Zernio synkat 19:04Z den 29 dec, cirka ett dygn): 12:03 namnet ingen bad om 742 (nya tittare 0 %, För dig 98,5 %, 0 följare, slutläst 1,4 %, V4 fraga); 17:31 Högsta domstolen friade svampen 902 (0 %, 98,7 %, 0 följare, 1 kommentar, 1 delning, 1 sparning, slutläst 13,5 %, V4 omslag); 18:32 CIA-filmen 858 (0 %, 97,5 %, 1 följare, 2 kommentarer, slutläst 1,4 %, video). Andelen nya tittare är inte ifylld än för 28 dec.
+- Nya tittare nu ifyllt för 27 dec: lyckopillren 916 (35 %), stänger av sig själv 847 (56 %), videon 1997 2149 (34 %, 3 följare, 4 kommentarer, 5 delningar), monstret 109 (18 %).
+- 29 dec, bara timmar gamla: 12:03 skyltfönstret 989 (För dig 99,7 %, slutläst 10,7 %, 1 kommentar, 1 sparning), 17:31 QUIZ #5 337 (100 %, slutläst 4,5 %).
+- PROBLEM: 19:00-posten Ordningen i kaoset (6b3174a7632c4066ceb72cf5) står som failed i Zernio: "TikTok did not confirm whether the post was published". Den syns inte i Zernios synk 19:04Z. Inte omförsökt, eftersom en omkörning kan dubbelposta om den ändå gick ut. Toni behöver titta på profilen eller i TikTok-inkorgen. Borttagen ur forbokat.
+- Följare: 131 (Zernio 29 dec), upp 3 sedan 28 dec. Metricool 129 (27 dec). Följare per post: videon 1997 3, CIA-filmen 1, monstret 1.
+- Lärdom (Metricool 14 dagar och analys.py): svensk lag och historia ligger kvar i topp (videon 1997 1575 i Metricool, karusellen om 1997 1175), musstudier och abstrakta poster lägst (dendritiska taggar 78, ONS 198, missbrukspotential 207). Frågestilen har lägst slutläst igen (namnet 1,4 %). Arkiv bäst bland stilarna (index 1,28, få poster).
+- data/poster.csv uppdaterad med Zernio 29 dec för 26 till 28 dec, två nya rader för 29 dec (under 48 h). analys.py körd.
+- Frekvens: nivå 3, låst till 10 jan. Snittet för 27 till 29 dec ligger långt över 150. Ingen ändring.
+- 2026-12-30 (onsdag): 12:00 Svampen som vann valet (HISTORIA #16, omslag, dagens lagpost, Denver 2019), 17:30 Hjärnans dolda dirigent (HJÄRNAN #11, siffra, klaustrum), 19:00 Svampen & magen (FORSKNING #9, fraga, risk). Rotationen följd: omslag 12:00, siffra 17:30, fraga 19:00.
+- Musik: 12:00 Lost in the Clouds (NyKuo), 17:30 Little Things (Adrián Berenguer), 19:00 calm piano (Tata Yamashita).
+- Zernio: 6b3416ef2bece1e9c126d492 (12:00), 6b34170d32e1b05d657a9228 (17:30), 6b34170e32e1b05d657a9244 (19:00). Bakgrunder kvar: 107.

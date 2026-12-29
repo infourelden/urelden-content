@@ -1,84 +1,84 @@
 [
-  {
-    "id": "p1_valnatten",
-    "tid": "12:00",
-    "stil": "omslag",
-    "amne": "lag",
-    "hook": {
-      "stampel": "HISTORIA #16",
-      "rubrik": "Svampen vann\nefter valnatten",
-      "under": "På valnatten låg förslaget nio procentenheter efter. Sedan räknades de sena rösterna"
-    },
-    "hookbetyg": {
-      "stopp": 8,
-      "varfor": "Svampen som vinner något krockar med att den är förbjuden överallt, och valnatten med nio procentenheter efter skapar ett drama man vill se slutet på"
-    },
-    "slides": [
-      "Svampen vann efter valnatten. På valnatten låg förslaget nio procentenheter efter. Sedan räknades de sena rösterna",
-      "[2019]\nDen 7 maj röstar staden Denver i USA om att sluta jaga vuxna för *svamp*\nKampanjen leds av en hemmapappa som säger att svampen hjälpt honom ur en depression",
-      "Klockan sju på kvällen kommer de första siffrorna\nFörslaget ligger *nio procentenheter* efter, och han säger att det nästan krossade hans hjärta",
-      "Dagen efter har de sena rösterna räknats\nFörslaget går om\n*2 291 röster* avgör, av nästan 178 000",
-      "Svampen blev inte laglig, polisen fick bara order att ge den *lägst prioritet*\nI Sverige är den narkotika, och sedan 1988 är redan bruket ett brott",
-      "Vad tror *du* skulle hända om Sverige röstade om samma sak?"
-    ],
-    "title": "🗳️ Svampen som vann valet",
-    "caption": "🗳️ Svampen som vann valet\n\nFörslaget hette Initiative 301 och drevs av gruppen Decriminalize Denver med Kevin Matthews som kampanjchef, en hemmapappa som berättade att svampen hjälpt honom med hans depression. Det gjorde personligt bruk och innehav av svamp med psilocybin hos vuxna från 21 år till stadens lägsta prioritet för polisen, och förbjöd staden att lägga resurser på straff för det. Försäljning förblev olaglig, och förslaget inrättade en panel på elva personer, bland dem representanter för polisen, åklagaren och försvarsadvokater, som skulle följa vad som hände. Borgmästaren Michael Hancock och distriktsåklagaren Beth McCann var emot. Kampanjen hade drygt 47 000 dollar att röra sig med. På valkvällen låg förslaget nio procentenheter efter, på morgonen efter fortfarande tre, och först när de sena rösterna räknats under onsdagen gick det om. Resultatet fastställdes den 16 maj med 90 097 röster mot 87 806, eller 50,64 mot 49,36 procent, och Denver blev den första staden i USA som tog ett sådant beslut. Ämnet var fortfarande förbjudet enligt både delstatens och den federala lagen, där psilocybin står i den strängaste klassen. I Sverige blev eget bruk av narkotika brottsligt 1988, och toppslätskivlingen blev själv narkotika 1997, så här gäller förbudet svampen i alla former.\n\nSkriv i kommentarerna hur du tror att en sådan omröstning skulle sluta i Sverige.\n\nKälla: Ballotpedia, Denver, Colorado, Psilocybin Mushroom Initiative (May 2019); Ballotpedia News 8 och 17 maj 2019; The Gazette 8 maj 2019; prop. 1987/88:71\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #mentalhälsa #historia",
-    "bakgrund": "ahmet-yuksek-YkYOWrCWMQg-unsplash.jpg"
+ {
+  "id": "p1_valnatten",
+  "tid": "12:00",
+  "stil": "omslag",
+  "amne": "lag",
+  "hook": {
+   "stampel": "HISTORIA #16",
+   "rubrik": "Svampen vann\nefter valnatten",
+   "under": "På valnatten låg förslaget nio procentenheter efter. Sedan räknades de sena rösterna"
   },
-  {
-    "id": "p2_dirigenten",
-    "tid": "17:30",
-    "stil": "siffra",
-    "amne": "hjarna",
-    "hook": {
-      "stampel": "HJÄRNAN #11",
-      "siffra": "30 %",
-      "rubrik": "Så mycket tystnar hjärnans dolda *dirigent* på svamp",
-      "under": "Den sitter gömd djupt i hjärnan. En känd forskare trodde att den skapar jaget"
-    },
-    "hookbetyg": {
-      "stopp": 8,
-      "varfor": "En dold dirigent i hjärnan som tystnar på svamp, och tanken att den skapar jaget, krockar med hur folk tänker på resan och håller inne vad som händer när den tystnar"
-    },
-    "slides": [
-      "30 % Så mycket tystnar hjärnans dolda dirigent på svamp. Den sitter gömd djupt i hjärnan. En känd forskare trodde att den skapar jaget",
-      "15 friska personer fick svampens ämne och en annan gång placebo, och låg sedan i en hjärnskanner\nAktiviteten i *klaustrum* sjönk med 15 till 30 procent",
-      "Namnet kommer från latinets ord för *gömd* eller instängd\nDet är ett tunt lager nervceller djupt inne i hjärnan, ett i varje hjärnhalva",
-      "Klaustrum har kontakt med delar som sköter hörsel, minne och uppmärksamhet\nFrancis Crick, en av dem som upptäckte hur DNA ser ut, trodde att den håller ihop *medvetandet och jaget*",
-      "Ju tystare klaustrum blev, desto starkare var *känslorna och de mystiska upplevelserna*\nSamtidigt minskade kontakten med hjärnans autopilot, standardnätverket",
-      "Hur skulle *du* beskriva känslan av att jaget släpper taget?"
-    ],
-    "title": "🧠 Hjärnans dolda dirigent",
-    "caption": "🧠 Hjärnans dolda dirigent\n\nStudien gjordes vid Johns Hopkins och publicerades i NeuroImage 2020 av Frederick Barrett, Samuel Krimmel, Roland Griffiths, David Seminowicz och Brian Mathur. Femton friska personer, tio män och fem kvinnor, fick vid ett tillfälle psilocybin, 10 milligram per 70 kilo kroppsvikt, och vid ett annat placebo. Efter 100 minuter mättes hjärnan i vila med funktionell magnetkamera. Både vänster och höger klaustrum visade tydligt lägre aktivitet, och ju starkare deltagarna upplevde ämnet, desto större var förändringen. Kopplingarna ändrades också. Höger klaustrum fick svagare kontakt med hörselnätverket och standardnätverket, den del av hjärnan som är aktiv när vi tänker på oss själva och vandrar i tankarna, men starkare kontakt med nätverket som styr uppmärksamhet och uppgifter. Vänster klaustrum fick i stället svagare kontakt med just det nätverket. 2005 föreslog Francis Crick och Christof Koch att klaustrum, som är kopplat till så stora delar av hjärnbarken, kan fungera som en dirigent för medvetandet. Barrett har beskrivit det som en växel, och att nätverk som normalt inte är igång samtidigt kan börja tävla om kontrollen när den tystnar. Det kan vara en del av förklaringen till varför gränsen mellan jaget och världen känns tunnare under en resa.\n\nSpara posten och visa den för någon som undrar vad som egentligen händer i hjärnan på svamp.\n\nKälla: Barrett m.fl., Psilocybin acutely alters the functional connectivity of the claustrum with brain networks that support perception, memory, and attention, NeuroImage 218 (2020) 116980; Johns Hopkins Medicine, 4 juni 2020; NOVA/PBS, 19 oktober 2022\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykologi #hjärnan",
-    "bakgrund": "rafael-peier-wNJhKeKkTH8-unsplash.jpg"
+  "hookbetyg": {
+   "stopp": 8,
+   "varfor": "Svampen som vinner något krockar med att den är förbjuden överallt, och valnatten med nio procentenheter efter skapar ett drama man vill se slutet på"
   },
-  {
-    "id": "p3_magen",
-    "tid": "19:00",
-    "stil": "fraga",
-    "amne": "risk",
-    "hook": {
-      "stampel": "FORSKNING #9",
-      "rubrik": "Mår alla illa av *svampen?*",
-      "fraga": "Mår alla illa av *svampen?*",
-      "svar": [
-        "Nej, men nästan hälften i en studie"
-      ]
-    },
-    "hookbetyg": {
-      "stopp": 8,
-      "varfor": "Illamående är det många är rädda för men ingen pratar om, och nästan hälften är en siffra som får den nyfikne att vilja veta varför"
-    },
-    "slides": [
-      "Mår alla illa av svampen? Nej, men nästan hälften i en studie",
-      "I en amerikansk studie fick 50 personer en hög dos av svampens ämne\n*48 procent* mådde illa under dagarna efter, mot 6 procent av dem som fick ett annat piller",
-      "I en annan stor studie mådde ungefär *var femte* illa på själva dagen för den höga dosen\nPå den allra lägsta dosen var det en av 79",
-      "Svaret kan ligga i *magen*\nRunt 90 procent av kroppens serotonin görs där, och svampens ämne liknar serotonin",
-      "Ämnet blir aktivt redan i magen och tarmen, där det finns gott om serotoninets mottagare\nForskare tror att svampen verkar *där också,* inte bara i hjärnan",
-      "Vad har *du* hört om svampen och magen?"
-    ],
-    "title": "🌀 Svampen & magen",
-    "caption": "🌀 Svampen & magen\n\nDen första siffran kommer från en studie i JAMA 2023 där Charles Raison och kollegor gav 51 vuxna med depression en enda dos på 25 milligram psilocybin och 53 ett piller med niacin, ett vitamin som ger värmekänsla och gör det svårare att gissa vad man fått. Under de första nio dagarna rapporterade 24 av 50 i psilocybingruppen illamående mot 3 av 54 med niacin, och huvudvärk var ännu vanligare, 66 mot 24 procent. Den andra studien publicerades i New England Journal of Medicine 2022 av Guy Goodwin och kollegor. Där mådde 17 av 79 illa på doseringsdagen med 25 milligram, 5 av 75 med 10 milligram och en av 79 med 1 milligram, och de vanligaste besvären började just den dagen. Att magen reagerar har en logik. Enligt Caltech görs uppskattningsvis 90 procent av kroppens serotonin i matsmältningskanalen, av så kallade enterokromaffina celler. Psilocybin omvandlas till psilocin redan i magen och tarmen, och en artikel i Trends in Pharmacological Sciences 2024 påpekar att serotoninets receptorer finns i särskilt stor mängd i mag och tarmkanalen och att psykedelika sannolikt verkar även där. Illamåendet är alltså en känd och oftast övergående del av upplevelsen, och något som är bra att känna till i förväg så att det inte skrämmer.\n\nSkriv i kommentarerna vad du har hört, så tar vi upp fler frågor om kroppen.\n\nKälla: Raison m.fl., JAMA 2023;330(9):843 till 853; Goodwin m.fl., N Engl J Med 2022;387:1637 till 1648; Caltech, Microbes Help Produce Serotonin in Gut (9 april 2015, Yano m.fl., Cell 2015); Trends in Pharmacological Sciences 45(2), 2024; Wojtas & Gołembiowska, Int J Mol Sci 2024;25(1):241\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykiskhälsa #vetenskap",
-    "bakgrund": "yoan-5WxUvOSdNW4-unsplash.jpg"
-  }
+  "slides": [
+   "Svampen vann efter valnatten. På valnatten låg förslaget nio procentenheter efter. Sedan räknades de sena rösterna",
+   "[2019]\nDen 7 maj röstar staden Denver i USA om att sluta jaga vuxna för *svamp*\nKampanjen leds av en hemmapappa som säger att svampen hjälpt honom ur en depression",
+   "Klockan sju på kvällen kommer de första siffrorna\nFörslaget ligger *nio procentenheter* efter, och han säger att det nästan krossade hans hjärta",
+   "Dagen efter har de sena rösterna räknats\nFörslaget går om\n*2 291 röster* avgör, av nästan 178 000",
+   "Svampen blev inte laglig, polisen fick bara order att ge den *lägst prioritet*\nI Sverige är den narkotika, och sedan 1988 är redan bruket ett brott",
+   "Vad tror *du* skulle hända om Sverige röstade om samma sak?"
+  ],
+  "title": "🗳️ Svampen som vann valet",
+  "caption": "🗳️ Svampen som vann valet\n\nFörslaget hette Initiative 301 och drevs av gruppen Decriminalize Denver med Kevin Matthews som kampanjchef, en hemmapappa som berättade att svampen hjälpt honom med hans depression. Det gjorde personligt bruk och innehav av svamp med psilocybin hos vuxna från 21 år till stadens lägsta prioritet för polisen, och förbjöd staden att lägga resurser på straff för det. Försäljning förblev olaglig, och förslaget inrättade en panel på elva personer, bland dem representanter för polisen, åklagaren och försvarsadvokater, som skulle följa vad som hände. Borgmästaren Michael Hancock och distriktsåklagaren Beth McCann var emot. Kampanjen hade drygt 47 000 dollar att röra sig med. På valkvällen låg förslaget nio procentenheter efter, på morgonen efter fortfarande tre, och först när de sena rösterna räknats under onsdagen gick det om. Resultatet fastställdes den 16 maj med 90 097 röster mot 87 806, eller 50,64 mot 49,36 procent, och Denver blev den första staden i USA som tog ett sådant beslut. Ämnet var fortfarande förbjudet enligt både delstatens och den federala lagen, där psilocybin står i den strängaste klassen. I Sverige blev eget bruk av narkotika brottsligt 1988, och toppslätskivlingen blev själv narkotika 1997, så här gäller förbudet svampen i alla former.\n\nSkriv i kommentarerna hur du tror att en sådan omröstning skulle sluta i Sverige.\n\nKälla: Ballotpedia, Denver, Colorado, Psilocybin Mushroom Initiative (May 2019); Ballotpedia News 17 maj 2019; The Gazette 8 maj 2019; Westberg & Karlson-Stiber, Läkartidningen 1999\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #mentalhälsa #historia",
+  "bakgrund": "ahmet-yuksek-YkYOWrCWMQg-unsplash.jpg"
+ },
+ {
+  "id": "p2_dirigenten",
+  "tid": "17:30",
+  "stil": "siffra",
+  "amne": "hjarna",
+  "hook": {
+   "stampel": "HJÄRNAN #11",
+   "siffra": "30 %",
+   "rubrik": "Så mycket tystnar hjärnans dolda *dirigent* på svamp",
+   "under": "Den sitter gömd djupt i hjärnan. En känd forskare trodde att den skapar jaget"
+  },
+  "hookbetyg": {
+   "stopp": 8,
+   "varfor": "En dold dirigent i hjärnan som tystnar på svamp, och tanken att den skapar jaget, krockar med hur folk tänker på resan och håller inne vad som händer när den tystnar"
+  },
+  "slides": [
+   "30 % Så mycket tystnar hjärnans dolda dirigent på svamp. Den sitter gömd djupt i hjärnan. En känd forskare trodde att den skapar jaget",
+   "15 friska personer fick svampens ämne och en annan gång placebo, och låg sedan i en hjärnskanner\nAktiviteten i *klaustrum* sjönk med 15 till 30 procent",
+   "Namnet kommer från latinets ord för *gömd* eller instängd\nDet är ett tunt lager nervceller djupt inne i hjärnan, ett i varje hjärnhalva",
+   "Klaustrum har kontakt med delar som sköter hörsel, minne och uppmärksamhet\nFrancis Crick, en av dem som upptäckte hur DNA ser ut, trodde att den håller ihop *medvetandet och jaget*",
+   "Ju tystare klaustrum blev, desto starkare var *känslorna och de mystiska upplevelserna*\nSamtidigt minskade kontakten med hjärnans autopilot, standardnätverket",
+   "Hur skulle *du* beskriva känslan av att jaget släpper taget?"
+  ],
+  "title": "🧠 Hjärnans dolda dirigent",
+  "caption": "🧠 Hjärnans dolda dirigent\n\nStudien gjordes vid Johns Hopkins och publicerades i NeuroImage 2020 av Frederick Barrett, Samuel Krimmel, Roland Griffiths, David Seminowicz och Brian Mathur. Femton friska personer, tio män och fem kvinnor, fick vid ett tillfälle psilocybin, 10 milligram per 70 kilo kroppsvikt, och vid ett annat placebo. Efter 100 minuter mättes hjärnan i vila med funktionell magnetkamera. Både vänster och höger klaustrum visade tydligt lägre aktivitet, och ju starkare deltagarna upplevde ämnet, desto större var förändringen. Kopplingarna ändrades också. Höger klaustrum fick svagare kontakt med hörselnätverket och standardnätverket, den del av hjärnan som är aktiv när vi tänker på oss själva och vandrar i tankarna, men starkare kontakt med nätverket som styr uppmärksamhet och uppgifter. Vänster klaustrum fick i stället svagare kontakt med just det nätverket. 2005 föreslog Francis Crick och Christof Koch att klaustrum, som är kopplat till så stora delar av hjärnbarken, kan fungera som en dirigent för medvetandet. Barrett har beskrivit det som en växel, och att nätverk som normalt inte är igång samtidigt kan börja tävla om kontrollen när den tystnar. Det kan vara en del av förklaringen till varför gränsen mellan jaget och världen känns tunnare under en resa.\n\nSpara posten och visa den för någon som undrar vad som egentligen händer i hjärnan på svamp.\n\nKälla: Barrett m.fl., Psilocybin acutely alters the functional connectivity of the claustrum with brain networks that support perception, memory, and attention, NeuroImage 218 (2020) 116980; Johns Hopkins Medicine, 4 juni 2020; NOVA/PBS, 19 oktober 2022\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykologi #hjärnan",
+  "bakgrund": "rafael-peier-wNJhKeKkTH8-unsplash.jpg"
+ },
+ {
+  "id": "p3_magen",
+  "tid": "19:00",
+  "stil": "fraga",
+  "amne": "risk",
+  "hook": {
+   "stampel": "FORSKNING #9",
+   "rubrik": "Mår alla illa av *svampen?*",
+   "fraga": "Mår alla illa av *svampen?*",
+   "svar": [
+    "Nej, men nästan hälften i en studie"
+   ]
+  },
+  "hookbetyg": {
+   "stopp": 8,
+   "varfor": "Illamående är det många är rädda för men ingen pratar om, och nästan hälften är en siffra som får den nyfikne att vilja veta varför"
+  },
+  "slides": [
+   "Mår alla illa av svampen? Nej, men nästan hälften i en studie",
+   "I en amerikansk studie fick 50 personer en hög dos av svampens ämne\n*48 procent* mådde illa under dagarna efter, mot 6 procent av dem som fick ett annat piller",
+   "I en annan stor studie mådde ungefär *var femte* illa på själva dagen för den höga dosen\nPå den allra lägsta dosen var det en av 79",
+   "Svaret kan ligga i *magen*\nRunt 90 procent av kroppens serotonin görs där, och svampens ämne liknar serotonin",
+   "Ämnet blir aktivt redan i magen och tarmen, där det finns gott om serotoninets mottagare\nForskare tror att svampen verkar *där också,* inte bara i hjärnan",
+   "Vad har *du* hört om svampen och magen?"
+  ],
+  "title": "🌀 Svampen & magen",
+  "caption": "🌀 Svampen & magen\n\nDen första siffran kommer från en studie i JAMA 2023 där Charles Raison och kollegor gav 51 vuxna med depression en enda dos på 25 milligram psilocybin och 53 ett piller med niacin, ett vitamin som ger värmekänsla och gör det svårare att gissa vad man fått. Under de första nio dagarna rapporterade 24 av 50 i psilocybingruppen illamående mot 3 av 54 med niacin, och huvudvärk var ännu vanligare, 66 mot 24 procent. Den andra studien publicerades i New England Journal of Medicine 2022 av Guy Goodwin och kollegor. Där mådde 17 av 79 illa på doseringsdagen med 25 milligram, 5 av 75 med 10 milligram och en av 79 med 1 milligram, och de vanligaste besvären började just den dagen. Att magen reagerar har en logik. Enligt Caltech görs uppskattningsvis 90 procent av kroppens serotonin i matsmältningskanalen, av så kallade enterokromaffina celler. Psilocybin omvandlas till psilocin redan i magen och tarmen, och en artikel i Trends in Pharmacological Sciences 2024 påpekar att serotoninets receptorer finns i särskilt stor mängd i magen och tarmarna och att psykedelika sannolikt verkar även där. Illamående är alltså en känd del av upplevelsen för många, och något som är bra att känna till i förväg så att det inte skrämmer.\n\nSkriv i kommentarerna vad du har hört, så tar vi upp fler frågor om kroppen.\n\nKälla: Raison m.fl., JAMA 2023;330(9):843 till 853; Goodwin m.fl., N Engl J Med 2022;387:1637 till 1648; Caltech, Microbes Help Produce Serotonin in Gut (9 april 2015, Yano m.fl., Cell 2015); Trends in Pharmacological Sciences 45(2), 2024; Wojtas & Gołembiowska, Int J Mol Sci 2024;25(1):241\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykiskhälsa #vetenskap",
+  "bakgrund": "yoan-5WxUvOSdNW4-unsplash.jpg"
+ }
 ]
