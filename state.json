@@ -628,11 +628,20 @@
         "amne": "lag",
         "zernio": "6b357587c46856e36a5c6d3b",
         "kalla": "kort 2D-klipp, verktyg/video/korta/, Tonis ja 30 dec 2026"
+      },
+      {
+        "tid": "15:00",
+        "stil": "omslag",
+        "id": "p2_tyskland",
+        "serie": "SVERIGE #5",
+        "amne": "lag",
+        "zernio": "6b3569b15046d6aed66c7394",
+        "kalla": "flyttad inom dagen"
       }
     ],
     "2027-01-01": [
       {
-        "tid": "17:30",
+        "tid": "19:00",
         "id": "kort_friad",
         "typ": "video",
         "amne": "lag",
@@ -642,23 +651,12 @@
     ],
     "2027-01-02": [
       {
-        "tid": "17:30",
+        "tid": "15:00",
         "id": "kort_butiken",
         "typ": "video",
         "amne": "lag",
         "zernio": "6b35758a3dcca3b06690f517",
         "kalla": "kort 2D-klipp, verktyg/video/korta/, Tonis ja 30 dec 2026"
-      }
-    ],
-    "2027-01-03": [
-      {
-        "tid": "17:30",
-        "stil": "omslag",
-        "id": "p2_tyskland",
-        "serie": "SVERIGE #5",
-        "amne": "lag",
-        "zernio": "6b3569b15046d6aed66c7394",
-        "kalla": "2026-12-31/p2_tyskland, flyttad för videon om flugsvampen"
       }
     ]
   }

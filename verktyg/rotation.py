@@ -13,10 +13,25 @@ START = date(2026, 12, 18)
 START3 = date(2026, 12, 28)  # testet med tre poster om dagen (Toni 2026-12-27)
 
 
+START4 = date(2026, 12, 31)  # fyra inlägg om dagen, varav ett videoklipp på roterande tid (Toni 2026-12-30)
+VIDEOTIDER = ["17:30", "19:00", "15:00", "10:00"]
+
+
+def videotid(datum):
+    """klippets tid: ny tid varje dag, efter fyra veckor har varje veckodag haft varje tid"""
+    return VIDEOTIDER[(date.fromisoformat(datum) - START4).days % 4]
+
+
 def plan(datum, niva=None):
     if niva is None:
         niva = json.load(open("frekvens.json"))["niva"]
     tider = NIVATIDER[niva]
+    if niva == 4 and date.fromisoformat(datum) >= START4:
+        v = videotid(datum); rest = [t for t in tider if t != v]; k = (date.fromisoformat(datum) - START4).days
+        k3 = k + k // 4  # förskjuts ett steg per varv så att stilarna inte fastnar på samma tid
+        p = {v: "VIDEOKLIPP (görs av den egna videokörningen)", rest[k3 % 3]: "fraga" if k % 2 == 0 else "bild (eller arkiv/siffra om serien kräver det)",
+             rest[(k3 + 1) % 3]: "omslag", rest[(k3 + 2) % 3]: "arkiv eller siffra"}
+        return {t: p[t] for t in tider}
     n = len(tider)
     if n == 3:
         # Omslag och arkiv/siffra varje dag på rullande tider, fråga och bild varannan dag på den tredje tiden

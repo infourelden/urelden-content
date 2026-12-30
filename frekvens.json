@@ -1,6 +1,7 @@
 {
- "niva": 3,
- "sedan": "2026-12-28",
- "last_till": "2027-01-10",
- "orsak": "Test beslutat med Toni 2026-12-27: tre poster om dagen i två veckor. Ändra inte nivån före last_till."
+ "niva": 4,
+ "sedan": "2026-12-31",
+ "last_till": "2027-01-27",
+ "video_per_dag": 1,
+ "orsak": "Toni 2026-12-30: fyra inlägg om dagen, varav ett kort 2D-klipp vars tid roterar. Ersätter testet med tre poster. Ändra inte nivån före last_till (fyra veckor = varje veckodag har fått varje tid)."
 }
