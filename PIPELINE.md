@@ -2,6 +2,15 @@
 
 Den här filen är hela manualen för den dagliga körningen. Följ den steg för steg. Allt svar till Toni skrivs på svenska och börjar med "Toni,".
 
+## LÅST TILL OCH MED 27 JANUARI 2027 (beslut av Toni 2026-12-31, gäller före allt annat i den här filen)
+Tidigare ändrades design, hookar, antal och tider ovanpå varandra, så det gick aldrig att se vad som gjorde skillnad. Nu är det korta 2D-klippet det enda nya. Allt annat ligger still.
+- Ändra INTE: design och stilar, hookreglerna, tider, antal inlägg, stilrotationen, ämnesblandningen, hashtagsreglerna, musiken. Inte heller om siffrorna är dåliga, och föreslå inga ändringar.
+- Hoppa över: upp- och nedtrappningen, AKTIVA TIDER på måndagar, måndagsrapporten och samlad analys (`analys.py`). Statistiken styr inte ämnesvalet. Ämnen väljs enligt de fasta reglerna (dagens lagpost och ämnesreglerna nedan).
+- Fortsätt tyst: rader i `logg.md` och `data/poster.csv`, så att slutbeskedet har underlag.
+- Rättelser är tillåtna: faktafel, trasig rendering, misslyckad publicering, det TikTok stoppar och det Toni själv pekar ut. Skriv dem i logg.md.
+- Rapporten till Toni: en eller två meningar med vad som ligger i kön. Ingen statistik. Skriv mer bara om något har gått sönder eller kräver honom (till exempel få bakgrunder kvar).
+- Slutbesked 29 januari. Bestämt i förväg: klippen är värda att behålla om de ger minst 1,5 gånger så många följare per 1000 visningar som karusellerna under samma dagar. Annars läggs de ner. Räkna 31 dec till 27 jan.
+
 ## Fasta uppgifter
 - TikTok-konto: @urelden.se
 - Publicering sker via Zernio (anslutningen Zernio), INTE Buffer. TikTok-konto i Zernio: accountId 6b118d0f942eac9e092f97b5 (urelden.se). Toni kräver musik på varje post, se steget om tiktok_settings för hur spåret väljs (Commercial Music Library sedan 26 dec 2026). Buffer (org 6b059f460a48d91fcb19a9c6) används inte längre för nya poster.

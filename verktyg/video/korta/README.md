@@ -2,6 +2,9 @@
 
 Beslut av Toni 2026-12-30: ett videoklipp om dagen i samma enkla stil som 1997-klippet, tillsammans med tre karuseller. Klippets tid roterar (`python3 verktyg/rotation.py <datum>`). Han vill att klippen maxas: förbättra dem hela tiden efter statistiken.
 
+## LÅST TILL OCH MED 27 JANUARI 2027 (Toni 2026-12-31, gäller före resten av filen)
+Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musikstil och uppbyggnad. Bara ämne, bilder, gång och tema varierar. Steg 2 är bara loggning, siffrorna styr inte nästa klipp. Rätta fel, men bygg inte om formatet. Rapporten till Toni är filmen, hooken och när den går ut, ingen statistik.
+
 ## Körningen, steg för steg
 1. `bash verktyg/video/korta/setup.sh`. Läs PIPELINE.md (innehållsreglerna gäller även klippen), logg.md (senaste veckan), `state.json` under `forbokat` och den här filen.
 2. Läs statistiken i Zernio för alla publicerade klipp (`retentionCurve`, `completionRate`, `follows`). Skriv en rad i logg.md: kvar efter 1, 3 och 10 sekunder, såg klart, följare, tid på dagen. Mål: över 56 procent kvar efter 3 sekunder (medianen på TikTok). 1997-klippet hade 49, CIA-filmen 30. Låt siffrorna styra nästa klipp.
