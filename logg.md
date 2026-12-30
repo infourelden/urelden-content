@@ -377,3 +377,4 @@
 - Ny motor: verktyg/video/korta/ (motor.py, musik.py, ett klipp per fil). Regler: hela påståendet eller första halvan syns på ruta 0, vändningen slår vid 1,0 s (folk sveper oftast vid 1,2 till 1,3 s), en sak i mitten, nytt var 2 till 3 s, 13 till 15 s, tystnad före varje slag, slutet går ihop med början, slutar i en fråga. Inget korn.
 - Tre klipp klara, bildtexter i videor/texter/, taggar godkända: flugsvamp, friad, butiken. Väntar på Tonis ja.
 - OBS: karusellerna 30 dec ligger mycket lågt (39, 107 och 64 visningar kl 19:43) mot 1118 och 800 dagen innan.
+- 30 dec 22:00: Toni: röd flugsvamp ska inte beskrivas som giftig rakt av. Giftinformationscentralen kallar den giftig men skriver att symtomen inte är livshotande, enstaka dödsfall finns beskrivna i litteraturen. REGEL: skriv vad den gör (yrsel, förvirring, i allvarliga fall kramper) i stället för bara ordet giftig. Skriv aldrig att den går att äta eller hur den tillreds, det är förbjudet.

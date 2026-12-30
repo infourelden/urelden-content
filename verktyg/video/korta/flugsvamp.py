@@ -27,6 +27,6 @@ class Klipp(Film):
         r(c, "Den innehåller", 270, t, b[1] + .05, b[2]); r(c, "*muskimol*", 400, t, b[1] + .35, b[2], 150)
         r(c, "Ämnet blev !narkotika!", 280, t, b[2] + .05, b[3], 98); r(c, "30 december *2025*", 400, t, b[2] + .55, b[3], 98)
         r(c, "Men svampen själv", 270, t, b[3] + .05, b[4], 104); r(c, "står *inte* på listan", 390, t, 9.6, b[4], 104)
-        r(c, "Giftig är den ändå", 262, t, b[4] + .05, 99, 100); r(c, "Var drar *du* gränsen?", 384, t, b[4] + .8, 99, 88); r(c, "Toppslätskivlingen är narkotika i Sverige", 520, t, b[4] + 1.3, 99, 42)
+        r(c, "Samma svamp, två *regler*", 262, t, b[4] + .05, 99, 88); r(c, "Var drar *du* gränsen?", 384, t, b[4] + .8, 99, 88); r(c, "Toppslätskivlingen är narkotika i Sverige", 520, t, b[4] + 1.3, 99, 42)
         if t > b[4] + .4: lagg(c, s.L, 84, 190, inut((t - b[4] - .4) / .3) * (1 - kl((t - s.sl + .12) / .12)))
 if __name__ == "__main__": kor("flugsvamp")
