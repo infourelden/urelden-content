@@ -378,3 +378,4 @@
 - Tre klipp klara, bildtexter i videor/texter/, taggar godkända: flugsvamp, friad, butiken. Väntar på Tonis ja.
 - OBS: karusellerna 30 dec ligger mycket lågt (39, 107 och 64 visningar kl 19:43) mot 1118 och 800 dagen innan.
 - 30 dec 22:00: Toni: röd flugsvamp ska inte beskrivas som giftig rakt av. Giftinformationscentralen kallar den giftig men skriver att symtomen inte är livshotande, enstaka dödsfall finns beskrivna i litteraturen. REGEL: skriv vad den gör (yrsel, förvirring, i allvarliga fall kramper) i stället för bara ordet giftig. Skriv aldrig att den går att äta eller hur den tillreds, det är förbjudet.
+- 30 dec 22:10: Toni vill välja mellan olika musik. musik.py har nu fem stilar: groove, thriller, hiphop, nordisk, elektronisk (skriv(fil, F, stil=...)). Provade på flugsvampsklippet, väntar på hans val.
