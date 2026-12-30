@@ -372,3 +372,8 @@
 - Bakgrund: arkivposten renderades om efter en textändring på slide 2 och fick då nästa bild (marco-grosso). thomas-drechsler är inte använd och ligger kvar i turordningen. Arkivstilen visar ingen polaroid eftersom bakgrunder/psykedeliska/ är tom.
 - Musik: 12:00 Silence (Dennis Korn), 17:30 Little Things (Adrián Berenguer), 19:00 Lost in the Clouds (NyKuo).
 - Zernio: 6b3569a0b9561045254e4767 (12:00), 6b3569b15046d6aed66c7394 (17:30), 6b3569c67b33bb5d2b5de501 (19:00). Bakgrunder kvar: 103.
+## 2026-12-30 (kväll, korta 2D-klipp)
+- Toni: satsa på enkla 2D-klipp som 1997-klippet. Statistik: 1997-klippet 2186 visningar, 49 % kvar efter 3 s, 25 % efter 10 s, 15 % klart, 3 följare. CIA-filmen 868, 30 % efter 3 s, 7 % efter 10 s, 1,5 % klart, 1 följare. Median på TikTok enligt MuseOn (10 000 klipp): 84 % efter 1 s, 56 % efter 3 s, 28 % efter 10 s. Läckan är öppningen.
+- Ny motor: verktyg/video/korta/ (motor.py, musik.py, ett klipp per fil). Regler: hela påståendet eller första halvan syns på ruta 0, vändningen slår vid 1,0 s (folk sveper oftast vid 1,2 till 1,3 s), en sak i mitten, nytt var 2 till 3 s, 13 till 15 s, tystnad före varje slag, slutet går ihop med början, slutar i en fråga. Inget korn.
+- Tre klipp klara, bildtexter i videor/texter/, taggar godkända: flugsvamp, friad, butiken. Väntar på Tonis ja.
+- OBS: karusellerna 30 dec ligger mycket lågt (39, 107 och 64 visningar kl 19:43) mot 1118 och 800 dagen innan.
