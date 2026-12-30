@@ -1,9 +1,5 @@
 {
-  "reserverade": {
-    "slides/2026-12-31/p1_falskapillret": "dasha-kroti-lG8r0pvTN-o-unsplash.jpg",
-    "slides/2026-12-31/p2_tyskland": "pen_ash-OZVmQFetELs-unsplash.jpg",
-    "slides/2026-12-31/p3_svampensomintefanns": "marco-grosso-74jqpkdd8uE-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -86,7 +82,10 @@
     "ahmet-yuksek-UpYqE8KINRM-unsplash.jpg",
     "rafael-peier-wNJhKeKkTH8-unsplash.jpg",
     "yoan-5WxUvOSdNW4-unsplash.jpg",
-    "ahmet-yuksek-YkYOWrCWMQg-unsplash.jpg"
+    "ahmet-yuksek-YkYOWrCWMQg-unsplash.jpg",
+    "dasha-kroti-lG8r0pvTN-o-unsplash.jpg",
+    "pen_ash-OZVmQFetELs-unsplash.jpg",
+    "marco-grosso-74jqpkdd8uE-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -589,14 +588,32 @@
       "id": "p1_valnatten",
       "tid": "12:00",
       "zernio": "6b3416ef2bece1e9c126d492"
+    },
+    {
+      "datum": "2026-12-31",
+      "id": "p1_falskapillret",
+      "tid": "12:00",
+      "zernio": "6b3569a0b9561045254e4767"
+    },
+    {
+      "datum": "2026-12-31",
+      "id": "p2_tyskland",
+      "tid": "17:30",
+      "zernio": "6b3569b15046d6aed66c7394"
+    },
+    {
+      "datum": "2026-12-31",
+      "id": "p3_svampensomintefanns",
+      "tid": "19:00",
+      "zernio": "6b3569c67b33bb5d2b5de501"
     }
   ],
   "serier": {
     "NYHET": 10,
-    "FORSKNING": 9,
+    "FORSKNING": 10,
     "MYT": 7,
-    "HISTORIA": 16,
-    "SVERIGE": 4,
+    "HISTORIA": 17,
+    "SVERIGE": 5,
     "QUIZ": 5,
     "INIFRÅN": 9,
     "HJÄRNAN": 11,
