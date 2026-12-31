@@ -658,6 +658,16 @@
         "zernio": "6b35758a3dcca3b06690f517",
         "kalla": "kort 2D-klipp, verktyg/video/korta/, Tonis ja 30 dec 2026"
       }
+    ],
+    "2027-01-03": [
+      {
+        "tid": "10:00",
+        "id": "kort_bruket",
+        "typ": "video",
+        "amne": "lag",
+        "zernio": "6b3642563549483be8bf8167",
+        "kalla": "kort 2D-klipp, verktyg/video/korta/, egen videokörning 31 dec 2026"
+      }
     ]
   }
 }

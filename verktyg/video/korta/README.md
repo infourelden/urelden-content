@@ -39,4 +39,4 @@ Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musiksti
 - Sju svampar som startade Harvards skandal (slides/2026-12-20 p2_cuernavaca)
 - Psilocybin testades i Sverige långt före förbudet (slides/2026-12-15 p1_svenskarna)
 - Den falska svampresan: 33 studenter, tomma piller (slides/2026-12-31 p1_falskapillret, tidigast 8 januari)
-- Eget bruk blev brottsligt 1988 (slides/2026-12-04 p4_lagen1988)
+- GJORT (kort_bruket, 3 jan): Eget bruk blev brottsligt 1988
