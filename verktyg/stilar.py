@@ -23,9 +23,10 @@ TOP, BOTTOM, RIGHT = 290, 1470, 920
 # HUVUDRADEN (Toni 2026-12-27): logga, arkivrad och serierad ska ligga i linje med TikToks räknare "1/6" och aldrig
 # nudda sökfältet. TikTok visar bilden i två lägen. Utan låtrad under bildtexten: sökfältet slutar vid y 286 och räknaren
 # har mitten vid 347. Med låtrad (♫) flyttas bilden upp 38 px: sökfältet slutar vid 325 och räknaren har mitten vid 385.
-# Vi kan inte styra vilket läge det blir, så mitten på raden ligger vid HUVUD = 362 som fungerar i båda.
-# Flytta inte raden på grund av en enskild skärmdump utan att först kolla om låtraden syns i den.
-HUVUD = 362
+# Toni 2026-12-31: kompromissen 362 låg fel i båda lägena (24 px för högt med låtrad). Våra poster har alltid musik,
+# så raden följer läget med låtrad: mätt i hans skärmdump 31 dec har räknaren mitten vid 385. Utan låtrad hamnar loggan
+# lite under räknaren men nuddar aldrig sökfältet. Ingen ny kompromiss.
+HUVUD = 385
 LOGO_Y = HUVUD - 16
 
 
