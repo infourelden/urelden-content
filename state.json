@@ -1,5 +1,9 @@
 {
-  "reserverade": {},
+  "reserverade": {
+    "slides/2027-01-01/p1_fjardejuli": "thomas-drechsler-2Bxb3A993fI-unsplash.jpg",
+    "slides/2027-01-01/p2_kanada": "brice-cooper-dG9YzeQt0ho-unsplash.jpg",
+    "slides/2027-01-01/p3_quizhjarnan": "dave-hoefler-eYljsG91DAo-unsplash.jpg"
+  },
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
