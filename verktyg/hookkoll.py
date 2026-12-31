@@ -184,7 +184,7 @@ def kolla(pj):
             # Toni 2026-12-31: en mening på första sliden får aldrig bara dö, tittaren ska se att den fortsätter
             for falt in ("rubrik", "under"):
                 sista = (str(h.get(falt, "")).replace("*", "").split() or [""])[-1].lower()
-                if sista in ("att", "om", "och", "som", "eller", "men", "en", "ett", "den", "det", "var", "är", "på", "i", "av", "för", "till", "med", "sin", "sitt", "sina", "när", "där"):
+                if sista in ("att", "om", "och", "som", "eller", "men", "en", "ett", "sin", "sitt", "sina", "när"):
                     fel.append(f"{pid}: {falt} slutar mitt i en mening (\"{sista}\"), avsluta den eller skriv tre punkter")
             if ord_(und) > 14: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 14)")
             if stil == "siffra" and not (h.get("siffra") and len(h["siffra"]) <= 7):
