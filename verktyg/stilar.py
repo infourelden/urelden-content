@@ -346,29 +346,31 @@ def arkiv_header(d, h, size=42, y=HUVUD - 31):
 
 
 def typed(img, rad, dolt, y, size, reveal):
-    """Skriver rad + dolt med skrivmaskin, dolt som svart balk eller avslöjat med gul markering."""
+    """Skriver rad med skrivmaskin. Första sliden (reveal=False) slutar med tre punkter och raden
+    "Fortsätter på nästa bild", slide 2 (reveal=True) skriver hela meningen med slutet i gult.
+    Toni 2026-12-31: den svarta balken är BORTTAGEN, den såg ut som ett fel och meningen bara dog."""
     tf = mono(size)
     d = ImageDraw.Draw(img)
-    words = rad.split() + ["\x00"]
+    rad = rad.rstrip(" .…")
     lines, cur = [], ""
-    for w in words:
-        if w == "\x00":
-            lines.append(cur); break
+    for w in (rad if reveal else rad + "...").split():
         t = (cur + " " + w).strip()
         if tf.getlength(t) > RIGHT - 80: lines.append(cur); cur = w
         else: cur = t
+    lines.append(cur)
     lh = int(size * 1.4)
     for i, l in enumerate(lines):
         d.text((80, y), l, font=tf, fill=(40, 32, 24))
         if i < len(lines) - 1: y += lh
+    if not reveal:
+        y += int(lh * 1.45)
+        d.text((80, y), "Fortsätter på nästa bild", font=mono(int(size * 0.84)), fill=RED)
+        return y + lh
     x = 80 + tf.getlength(lines[-1] + " ")
     dw = tf.getlength(dolt)
     if x + dw > RIGHT: y += lh; x = 80
-    if reveal:
-        aa_rrect(img, (x - 8, y + size * 0.3, x + dw + 8, y + size * 1.15), 5, fill=(255, 214, 92, 255))
-        ImageDraw.Draw(img).text((x, y), dolt, font=tf, fill=(40, 32, 24))
-    else:
-        ImageDraw.Draw(img).rectangle([x, y + 4, x + dw + 10, y + size * 1.16], fill=(18, 16, 14))
+    aa_rrect(img, (x - 8, y + size * 0.3, x + dw + 8, y + size * 1.15), 5, fill=(255, 214, 92, 255))
+    ImageDraw.Draw(img).text((x, y), dolt, font=tf, fill=(40, 32, 24))
     return y + lh
 
 

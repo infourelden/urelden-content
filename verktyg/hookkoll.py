@@ -181,12 +181,18 @@ def kolla(pj):
                 fel.append(f"{pid}: okänd stil \"{stil}\" (bild, omslag, arkiv, siffra eller fraga)")
             maxr = 4 if stil == "omslag" else 8
             if stil != "fraga" and ord_(rub.replace("&", "")) > maxr: fel.append(f"{pid}: rubriken har {ord_(rub)} ord (max {maxr} för stil {stil})")
+            # Toni 2026-12-31: en mening på första sliden får aldrig bara dö, tittaren ska se att den fortsätter
+            for falt in ("rubrik", "under"):
+                sista = (str(h.get(falt, "")).replace("*", "").split() or [""])[-1].lower()
+                if sista in ("att", "om", "och", "som", "eller", "men", "en", "ett", "den", "det", "var", "är", "på", "i", "av", "för", "till", "med", "sin", "sitt", "sina", "när", "där"):
+                    fel.append(f"{pid}: {falt} slutar mitt i en mening (\"{sista}\"), avsluta den eller skriv tre punkter")
             if ord_(und) > 14: fel.append(f"{pid}: undertexten har {ord_(und)} ord (max 14)")
             if stil == "siffra" and not (h.get("siffra") and len(h["siffra"]) <= 7):
                 fel.append(f"{pid}: stil siffra kräver \"siffra\" på högst 7 tecken")
             if stil == "arkiv":
                 for k in ("plats", "ar", "rad", "dolt", "stampeltext"):
                     if not h.get(k): fel.append(f"{pid}: stil arkiv saknar \"{k}\"")
+                if "█" in json.dumps(p, ensure_ascii=False): fel.append(f"{pid}: svarta balkar (█) är borttagna sedan 2026-12-31, skriv tre punkter")
                 if ord_(h.get("dolt", "")) > 4: fel.append(f"{pid}: det dolda i arkivet är för långt (max 4 ord)")
             if stil == "fraga":
                 if not h.get("fraga") or not h.get("svar"): fel.append(f"{pid}: stil fraga kräver \"fraga\" och \"svar\"")
