@@ -388,3 +388,17 @@
 - 31 dec 12:35: Toni: arkivets svarta balk i "Svampen i skyltfönstret" (29 dec) såg ut som ett fel, meningen dog efter "om den inte". Balken borttagen i stilar.py, i stället tre punkter och "Fortsätter på nästa bild" i rött. hookkoll.py stoppar rubriker och undertexter som slutar mitt i en mening. Kvällens arkivpost 19:00 omritad (01b.jpg). Räknas som rättelse, låset gäller i övrigt. Den publicerade posten är orörd.
 - 31 dec 12:47: Toni: loggan låg inte i linje med räknaren 1/6. Inget var återställt, HUVUD = 362 från 27 dec var en kompromiss som låg 24 px för högt när låtraden syns. Nu 385, mätt i hans skärmdump. Dagens 15:00 och 19:00 omrenderade (bilderna med c i namnet).
 - 31 dec 12:55 (videokörningen): kort_bruket bokat 3 jan 10:00 (6b3642563549483be8bf8167). Hook: Att vara hög var inte ett brott i Sverige före 1988. Källor lästa: prop. 1992/93:142, prop. 1987/88:71, Brå Kortanalys 1/2016. Ingen statistikrad, inget av de nya klippen har gått ut än.
+
+## 2026-12-31 (kväll)
+- Visningar per post 30 dec (Zernio synkat 20:17Z den 31 dec, cirka 26 till 33 timmar): 12:01 svampen som vann valet 60 (nya tittare 0 %, För dig 90,3 %, slutläst 4,2 %, 0 följare, V4 omslag); 17:31 hjärnans dolda dirigent 305 (0 %, 98,2 %, slutläst 4,9 %, 0 följare, V4 siffra); 19:00 svampen & magen 314 (0 %, 98,5 %, slutläst 5,0 %, 1 kommentar, 0 följare, V4 fraga). Andelen nya tittare är inte ifylld än för 30 dec.
+- Nya tittare nu ifyllt för 29 dec: svampen i skyltfönstret 1133 (24 %, slutläst 11,0 %), QUIZ #5 803 (25 %, slutläst 4,8 %).
+- 31 dec, bara timmar gamla: 10:02 det falska svamppillret 913 (För dig 99,3 %, slutläst 17,0 %, 3 kommentarer, V4 bild); 15:01 Tyskland sa ja 254 (99,3 %, slutläst 5,9 %, V4 omslag); 17:31 klippet Får plockas men inte ätas 221 (99,5 %, kvar efter 1 s 63 %, 3 s 31 %, 10 s 19 %, såg klart 15,2 %, 0 följare); 19:03 svampen som inte fanns 4 efter en kvart (V4 arkiv). Zernio visar klippets media som "platform_withheld", men det har visningar och ligger ute. Videokörningen får hålla koll.
+- Följare: 131 (Zernio 31 dec), upp 1 sedan 30 dec. Metricool TKEV07 gav 0 för perioden (inte synkat). Inga nya följare per post.
+- Rättelse i state.json: falska pillret gick 10:00 och Tyskland 15:00 den 31 dec (stod 12:00 och 17:30).
+- data/poster.csv uppdaterad med Zernio 31 dec för 29 och 30 dec, fyra nya rader för 31 dec (under 48 h). analys.py inte körd (låst till 27 jan).
+- Frekvens: nivå 4, låst till 27 jan. Ingen ändring.
+- 2027-01-01 (fredag, nyårsdagen): 10:00 Nedräkningen till 4 juli (NYHET #11, siffra, lag), 15:00 Kanadas ja till svampen (HISTORIA #18, omslag, behandling), 17:30 QUIZ #6 Tre gåtor om hjärnan (hjarna), 19:00 klippet 360 svampar & en friande dom (förbokat, lag). Rotationen: arkiv eller siffra 10:00, omslag flyttat från 17:30 till 15:00 eftersom fredagens quiz har 17:30, klippet 19:00.
+- Musik: 10:00 Silence (Dennis Korn), 15:00 Little Things (Adrián Berenguer), 17:30 Lost in the Clouds (NyKuo).
+- Zernio: 6b36bbaf15ee43fc2ad02d3a (10:00), 6b36bbda15ee43fc2ad02e77 (15:00), 6b36bbdbfd1c1405206ba57e (17:30).
+- Bakgrund: Kanadaposten renderades om efter att sista sliden fick "?." (frågetecknet låg inuti stjärnorna) och fick då nästa bild (brice-cooper). ryan-hoffman är inte använd och ligger kvar i turordningen. Bakgrunder kvar: 100.
+- Research: PubMed svarade inte (behörighetsfrågan obesvarad), så abstrakten lästes via QxMD och PMC. Synestesistudien (Hartman & Hollister 1963) gick inte att läsa och kom därför inte med i quizet.
