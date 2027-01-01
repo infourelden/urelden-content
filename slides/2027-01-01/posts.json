@@ -29,22 +29,24 @@
   {
     "id": "p2_kanada",
     "tid": "15:00",
-    "stil": "rod",
+    "stil": "omslag",
     "amne": "behandling",
     "hook": {
-      "rubrik": "Om du var döende, skulle du vilja testa psykedelisk svamp? Fyra cancersjuka fick lov av sin minister, och en av dem har berättat vad som hände"
+      "stampel": "HISTORIA #18",
+      "rubrik": "Om du var döende,\nskulle du testa\nsvampen?",
+      "under": "Fyra cancersjuka fick lov av sin minister, och en av dem har berättat vad som hände"
     },
     "hookbetyg": {
       "stopp": 9,
       "varfor": "en fråga om ens egen död, något förbjudet och en människa som berättar"
     },
     "slides": [
-      "Om du var döende, skulle du vilja testa psykedelisk svamp? Fyra cancersjuka fick lov av sin minister, och en av dem har berättat vad som hände",
-      "Thomas var 52 år och hade cancer som inte gick att operera\nSvampen var förbjuden, men 2020 gjorde Kanadas minister ett undantag för honom och tre till",
-      "En vecka senare låg han hemma i gästrummet med ögonbindel och hörlurar\nMusiken byggde rum runt honom. Han sa att han inte var i rummen, han var rummen",
-      "Tre månader senare sa han att ångestens tankar hade blivit väldigt tysta\nHan ville dö med cancer, inte av cancer",
-      "79 personer hann få samma undantag\nSedan ändrades reglerna, och veckorna efter fick ingen ny ja",
-      "I Sverige är svampen narkotika\nVem tycker du ska bestämma om den som är döende får prova?"
+      "Om du var döende, skulle du testa svampen? Fyra cancersjuka fick lov av sin minister, och en av dem har berättat vad som hände",
+      "Thomas var 52 år och hade cancer som inte gick att operera\nSvampen var förbjuden, men 2020 gjorde Kanadas minister ett *undantag* för honom och tre till",
+      "En vecka senare låg han hemma i gästrummet med ögonbindel och hörlurar\nMusiken byggde rum runt honom. Han sa att han inte var i rummen, *han var rummen*",
+      "Tre månader senare sa han att ångestens tankar hade blivit *väldigt tysta*\nHan ville dö med cancer, inte av cancer",
+      "79 personer hann få samma undantag\nSedan ändrades reglerna, och veckorna efter fick *ingen ny* ja",
+      "I Sverige är svampen narkotika. Vem tycker du ska *bestämma* om den som är döende får prova?"
     ],
     "title": "🍁 Kanadas ja till svampen",
     "caption": "🍁 Kanadas ja till svampen\n\nThomas Hartle fick sin diagnos 2016, och när tumörerna kom tillbaka gick de inte längre att operera. Han sa att han försökte göra sitt allra bästa för att dö med cancer, inte av cancer. Kanadas narkotikalag har en paragraf, avsnitt 56, som låter hälsoministern göra undantag. Fyra cancersjuka i sent skede hade ansökt tillsammans 2017 och fått nej i mars 2020. De ansökte sedan var för sig och fick inom några månader ja av hälsoministern Patty Hajdu, av medkänsla. En vecka senare låg Hartle i gästrummet i sitt hem med ögonbindel och hörlurar, och han beskrev hur musiken skapade rum i tre dimensioner som han inte befann sig i, han var dem. Tre månader senare sa han att de stressade och meningslösa tankarna som hör till ångest hade blivit väldigt tysta för honom. I mitten av november 2020 hade tolv patienter fått undantag, och fram till februari 2022 hade 79 fått det. Den 5 januari 2022 ändrade Health Canada reglerna, och enligt CBC hade ingen ny patient fått undantag sedan dess, medan minst åtta hade fått nej. I Sverige är svampen narkotika.\n\nDela med någon som borde höra Thomas historia.\n\nKälla: The Tyee, Curt Petrovich, 25 november 2020; McMillan LLP, augusti 2020; CBC Go Public, 28 februari 2022\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #välmående #historia",
@@ -56,7 +58,9 @@
     "tid": "17:30",
     "amne": "hjarna",
     "hook": {
-      "rubrik": "Vem är du när känslan av att vara du försvinner? På svamp kan det hända på riktigt, och forskare har sett i hjärnan vad det är som släpper"
+      "stampel": "HJÄRNAN #12",
+      "rubrik": "Vem är du när känslan av att vara *du* försvinner?",
+      "under": "På svamp kan det hända på riktigt, och forskare har sett i hjärnan vad det är som släpper"
     },
     "hookbetyg": {
       "stopp": 8,
@@ -65,15 +69,15 @@
     "title": "🧠 När jaget släpper",
     "caption": "🧠 När jaget släpper\n\nI studien om ansikten, publicerad i Biological Psychiatry 2012, fick 17 friska frivilliga fyra olika dagar i slumpad ordning och utan att veta vad de fått: placebo, psilocybin, ämnet ketanserin eller psilocybin tillsammans med ketanserin. Psilocybin gjorde dem sämre på att känna igen negativa ansiktsuttryck och lyfte humöret. Ketanserin ensamt gjorde ingenting, men blockerade både humörlyftet och förändringen i hur ansiktena lästes. Forskarna drog slutsatsen att receptorn 5-HT2A är central för att svampens ämne drar känslorna mot det positiva. I studien om jaget, i Human Brain Mapping 2015, låg 15 friska frivilliga i hjärnskanner både med psilocybin och med saltlösning. Ju starkare de beskrev att gränsen mellan dem själva och världen löstes upp, desto mer hade kontakten mellan djupa delar av tinningloben och hjärnans högre områden minskat. Forskarna såg också att salience network, nätverket som avgör vad som är viktigt att lägga märke till, föll isär, och att de två hjärnhalvorna kommunicerade mindre. Titeln på studien sammanfattar det: att hitta jaget genom att förlora det.\n\nSkicka denna till någon som alltid vill ha lite för mycket kontroll.\n\nKälla: Kometer m.fl., \"Psilocybin biases facial recognition, goal-directed behavior, and mood state toward positive relative to negative emotions through different serotonergic subreceptors\", Biological Psychiatry (2012); Lebedev m.fl., \"Finding the self by losing the self: Neural correlates of ego-dissolution under psilocybin\", Human Brain Mapping (2015)\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykologi #hjärnan",
     "slides": [
-      "Vem är du när känslan av att vara du försvinner? På svamp kan det hända på riktigt, och forskare har sett i hjärnan vad det är som släpper",
-      "15 personer låg i hjärnskannern med svampens ämne i kroppen\nJu mer gränsen mellan dem och världen löstes upp, desto mer tappade djupa delar av tinningloben kontakten med andra delar av hjärnan",
-      "Nätverket som avgör vad som är viktigt att lägga märke till föll isär\nOch de två hjärnhalvorna pratade mindre med varandra",
-      "I en annan studie fick 17 personer titta på ansikten\nDe blev sämre på att se negativa känslor hos andra, och själva blev de gladare",
-      "Men när forskarna blockerade en enda receptor i hjärnan kom glädjen aldrig",
-      "Har du någon gång känt att du försvann en stund?"
+      "Vem är du när känslan av att vara *du* försvinner? På svamp kan det hända på riktigt, och forskare har sett i hjärnan vad det är som släpper",
+      "15 personer låg i hjärnskannern med svampens ämne i kroppen\nJu mer gränsen mellan dem och världen löstes upp, desto mer tappade djupa delar av *tinningloben* kontakten med andra delar av hjärnan",
+      "Nätverket som avgör vad som är viktigt att lägga märke till *föll isär*\nOch de två hjärnhalvorna pratade mindre med varandra",
+      "I en annan studie fick 17 personer titta på ansikten\nDe blev sämre på att se negativa känslor hos andra, och själva blev de *gladare*",
+      "Men när forskarna blockerade *en enda receptor* i hjärnan kom glädjen aldrig",
+      "Har du någon gång känt att du *försvann* en stund?"
     ],
     "bakgrund": "dave-hoefler-eYljsG91DAo-unsplash.jpg",
-    "stil": "rod",
+    "stil": "bild",
     "framlingstest": "Man kan tappa känslan av sig själv på svamp, och forskare vet vad som släpper"
   }
 ]
