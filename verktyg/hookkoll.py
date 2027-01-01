@@ -190,8 +190,8 @@ def kolla(pj):
             if stil != "fraga" and ord_(ren_rub) > maxr: fel.append(f"{pid}: rubriken har {ord_(ren_rub)} ord (max {maxr} för stil {stil})")
             if stil == "omslag" and any(len(r) > 20 for r in h.get("rubrik", "").replace("*", "").split("\n")):
                 fel.append(f"{pid}: omslagets rubrik måste radbrytas med \\n, högst 20 tecken per rad")
-            if not re.search(r"svamp|psykedel|psilocyb|tryff|lsd|toppis|toppslätskivling|ayahuasca|dmt|mdma", alltsammans.lower()):
-                fel.append(f"{pid}: en främling ser inte vad första sliden handlar om (magiska svampar, psykedelika)")
+            if not re.search(r"magisk|psykedel|psilocyb|tryff|lsd|toppis|toppslätskivling|flugsvamp|ayahuasca|dmt|mdma|narkotika|trip|rus", alltsammans.lower()):
+                fel.append(f"{pid}: det kan vara vilken svamp som helst, skriv magiska svampar, psykedelisk svamp eller liknande")
             if not re.search(r"\b(du|dig|din|ditt|dina|man|någon|folk|alla|ingen|jag|svensk\w*|sverige\w*)\b", alltsammans.lower()):
                 fel.append(f"{pid}: inget på första sliden rör tittaren")
             if not str(p.get("framlingstest") or "").strip():
