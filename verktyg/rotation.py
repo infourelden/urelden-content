@@ -27,6 +27,8 @@ def plan(datum, niva=None):
         niva = json.load(open("frekvens.json"))["niva"]
     tider = NIVATIDER[niva]
     if niva == 4 and date.fromisoformat(datum) >= START4:
+        if datum >= "2027-01-02":  # Toni 2027-01-01: röda formatet, inga stilar att rotera
+            return {t: ("VIDEOKLIPP (görs av den egna videokörningen)" if t == videotid(datum) else "karusell, stil rod") for t in tider}
         v = videotid(datum); rest = [t for t in tider if t != v]; k = (date.fromisoformat(datum) - START4).days
         k3 = k + k // 4  # förskjuts ett steg per varv så att stilarna inte fastnar på samma tid
         p = {v: "VIDEOKLIPP (görs av den egna videokörningen)", rest[k3 % 3]: "fraga" if k % 2 == 0 else "bild (eller arkiv/siffra om serien kräver det)",

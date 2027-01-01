@@ -55,7 +55,7 @@ def tidigare_hooks(egen_fil):
             for p in json.load(open(f)):
                 h = p.get("hook")
                 if h:
-                    ut.append((f, ren(h["rubrik"] + " " + h["under"])))
+                    ut.append((f, ren(h["rubrik"] + " " + h.get("under", ""))))
                 elif p.get("slides"):
                     ut.append((f, ren(p["slides"][0])))
         except Exception:
@@ -120,7 +120,13 @@ def kolla(pj):
         st += [x["stil"] for x in fb if x.get("stil")]
     except Exception:
         pass
-    if any(st):
+    try: dag = os.path.basename(os.path.dirname(os.path.abspath(pj)))
+    except Exception: dag = ""
+    if dag >= "2027-01-02":     # Toni 2027-01-01: röda formatet är det enda
+        for p in posts:
+            if p.get("stil") != "rod" or p.get("format"):
+                fel.append(f"{p.get('id')}: ska ha \"stil\": \"rod\" och inget \"format\" (RÖDA FORMATET i PIPELINE.md)")
+    if any(st) and "rod" not in st:
         from collections import Counter
         c = Counter(x for x in st if x)
         if None in st: fel.append("alla vanliga poster ska ha \"stil\" (bild, omslag, arkiv, siffra, fraga)")
@@ -175,7 +181,24 @@ def kolla(pj):
         stil = p.get("stil"); fmt0 = p.get("format")
         extra = " ".join([h.get("fraga", "")] + list(h.get("svar", [])) + [h.get("rad", ""), h.get("dolt", ""), h.get("siffra", "")])
         hel = f"{rub} {und} {ren(extra)}".lower()
-        if stil or fmt0:
+        if stil == "rod":
+            # RÖDA FORMATET (Toni 2027-01-01): hela meningar som en främling förstår, inte fragment
+            n0 = ord_(h.get("rubrik", ""))
+            if not 18 <= n0 <= 28: fel.append(f"{pid}: hooken har {n0} ord (ska vara 18 till 28, hela meningar)")
+            for k in ("under", "siffra", "stampel"):
+                if h.get(k): fel.append(f"{pid}: röda formatet har ingen \"{k}\"")
+            man = r"januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december"
+            forsta = " ".join(rub.split()[:6]).lower()
+            if re.search(rf"\b\d{{1,2}} ({man})\b", rub.lower()): fel.append(f"{pid}: datum i hooken, säger inget för den som inte redan följer")
+            if re.search(r"\b(1[5-9]|20)\d\d\b", forsta): fel.append(f"{pid}: hooken börjar med ett årtal, börja i tittaren")
+            if re.search(r"\b(fda|comp360|compass|bfarm|dea|incb|usona)\b", rub.lower()): fel.append(f"{pid}: bolag eller myndighet i hooken som en främling inte känner till")
+            if not re.search(r"svamp|psykedel|psilocyb|tryff|lsd|toppis|toppslätskivling", rub.lower()): fel.append(f"{pid}: ämnet syns inte i hooken, en främling vet inte vad den handlar om")
+            if not re.search(r"\b(du|dig|din|ditt|dina|man|folk|någon|alla|ingen|svensk\w*|sverige\w*)\b", rub.lower()): fel.append(f"{pid}: hooken har ingenting som rör tittaren")
+            if len(rub.split()) and p.get("slides") and ren(p["slides"][0]) != rub: fel.append(f"{pid}: slides[0] ska vara samma text som hooken")
+            for j, t in enumerate(p.get("slides", [])[1:], 2):
+                if ord_(t) > 36: fel.append(f"{pid}: slide {j} har {ord_(t)} ord (max 36)")
+            if not str((p.get("framlingstest") or "")).strip(): fel.append(f"{pid}: saknar \"framlingstest\": vad en 25-åring som aldrig sett kanalen förstår på två sekunder")
+        elif stil or fmt0:
             # V4 (Toni 2026-12-16): korta hooks som läses på en halv sekund. Du-öppning krävs inte längre.
             if not fmt0 and stil not in ("bild", "omslag", "arkiv", "siffra", "fraga"):
                 fel.append(f"{pid}: okänd stil \"{stil}\" (bild, omslag, arkiv, siffra eller fraga)")
@@ -238,10 +261,10 @@ def kolla(pj):
             if len(p.get("steg", [])) > 3: fel.append(f"{pid}: upplev har {len(p['steg'])} steg (max 3)")
         else:
             n = len(p.get("slides", []))
-            if not 5 <= n <= 6: fel.append(f"{pid}: {n} slides (ska vara 5 till 6)")
+            if not (4 if stil == "rod" else 5) <= n <= 6: fel.append(f"{pid}: {n} slides (ska vara 5 till 6)")
             if n and "?" not in ren(p["slides"][-1])[-3:]: fel.append(f"{pid}: sista sliden är ingen fråga till tittaren")
         # SERIENUMMER (2026-12-14): stämpeln ska ha löpnummer, till exempel "MYT #4"
-        if not re.search(r"#\d+$", h.get("stampel", "")): fel.append(f"{pid}: stämpeln saknar serienummer (t.ex. \"MYT #4\")")
+        if stil != "rod" and not re.search(r"#\d+$", h.get("stampel", "")): fel.append(f"{pid}: stämpeln saknar serienummer (t.ex. \"MYT #4\")")
         for t in (h.get("rubrik", ""), h.get("under", "")):
             if t.count("*") % 2: fel.append(f"{pid}: udda antal * i \"{t}\", markeringen blir fel")
             if re.search(r"\*[^*]+\*[.,!?:;]", t): fel.append(f"{pid}: skiljetecken efter avslutande * i \"{t}\", skriv *ord.* i stället för *ord*.")
