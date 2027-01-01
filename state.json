@@ -1,9 +1,5 @@
 {
-  "reserverade": {
-    "slides/2027-01-02/p1_hjartklaffarna": "ryan-hoffman-QbwlBlhm2Ao-unsplash.jpg",
-    "slides/2027-01-02/p2_coloradoroster": "marek-piwnicki-nnShHKOHvKA-unsplash.jpg",
-    "slides/2027-01-02/p3_utfryst": "jake-weirick-U7C1eoN8x04-unsplash.jpg"
-  },
+  "reserverade": {},
   "anvanda": [
     "fabrizio-conti-cvOidhGZW7A-unsplash.jpg",
     "anton-atanasov-plfhjPZX1kw-unsplash.jpg",
@@ -92,7 +88,9 @@
     "marco-grosso-74jqpkdd8uE-unsplash.jpg",
     "thomas-drechsler-2Bxb3A993fI-unsplash.jpg",
     "brice-cooper-dG9YzeQt0ho-unsplash.jpg",
-    "dave-hoefler-eYljsG91DAo-unsplash.jpg"
+    "dave-hoefler-eYljsG91DAo-unsplash.jpg",
+    "marek-piwnicki-nnShHKOHvKA-unsplash.jpg",
+    "jake-weirick-U7C1eoN8x04-unsplash.jpg"
   ],
   "publicerat": [
     {
@@ -631,30 +629,38 @@
       "id": "p3_quizhjarnan",
       "tid": "17:30",
       "zernio": "6b36bbdbfd1c1405206ba57e"
+    },
+    {
+      "datum": "2027-01-02",
+      "id": "p1_hjartklaffarna",
+      "tid": "10:00",
+      "zernio": "6b380d7edcdd59f1253acff9"
+    },
+    {
+      "datum": "2027-01-02",
+      "id": "p2_coloradoroster",
+      "tid": "17:30",
+      "zernio": "6b380db2dcdd59f1253ad0d6"
+    },
+    {
+      "datum": "2027-01-02",
+      "id": "p3_utfryst",
+      "tid": "19:00",
+      "zernio": "6b380dc5a18712c48bbb243c"
     }
   ],
   "serier": {
     "NYHET": 11,
     "FORSKNING": 10,
-    "MYT": 7,
-    "HISTORIA": 18,
+    "MYT": 8,
+    "HISTORIA": 19,
     "SVERIGE": 5,
     "QUIZ": 5,
     "INIFRÅN": 9,
-    "HJÄRNAN": 12,
+    "HJÄRNAN": 13,
     "UPPLEV": 2
   },
   "forbokat": {
-    "2027-01-01": [
-      {
-        "tid": "19:00",
-        "id": "kort_friad",
-        "typ": "video",
-        "amne": "lag",
-        "zernio": "6b357588738402af5228dce3",
-        "kalla": "kort 2D-klipp, verktyg/video/korta/, Tonis ja 30 dec 2026"
-      }
-    ],
     "2027-01-02": [
       {
         "tid": "15:00",
