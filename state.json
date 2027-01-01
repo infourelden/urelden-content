@@ -670,6 +670,16 @@
         "zernio": "6b3642563549483be8bf8167",
         "kalla": "kort 2D-klipp, verktyg/video/korta/, egen videokörning 31 dec 2026"
       }
+    ],
+    "2027-01-04": [
+      {
+        "tid": "17:30",
+        "id": "kort_pillren",
+        "typ": "video",
+        "amne": "historia",
+        "zernio": "6b37950834fd8bf233371d8a",
+        "kalla": "kort 2D-klipp, verktyg/video/korta/, egen videokörning 1 jan 2027"
+      }
     ]
   }
 }

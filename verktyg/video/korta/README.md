@@ -35,8 +35,8 @@ Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musiksti
 - Svampen som låg under på valnatten och vann på morgonen, Denver 2019 (slides/2026-12-30 p1_valnatten)
 - Hofmann gav svampceremonins mästare ett piller i stället för svampen (slides/2026-12-29 p2_quizhistoria)
 - Rubriken Wasson inte ville ha: Magic Mushroom, 1957 (slides/2026-12-20 p4_namnet)
-- Svampen såldes som rosa piller av ett läkemedelsbolag (slides/2026-12-13 p2_rosapillren)
 - Sju svampar som startade Harvards skandal (slides/2026-12-20 p2_cuernavaca)
 - Psilocybin testades i Sverige långt före förbudet (slides/2026-12-15 p1_svenskarna)
 - Den falska svampresan: 33 studenter, tomma piller (slides/2026-12-31 p1_falskapillret, tidigast 8 januari)
 - GJORT (kort_bruket, 3 jan): Eget bruk blev brottsligt 1988
+- GJORT (kort_pillren, 4 jan): Svampens ämne blev rosa piller på ett läkemedelsbolag

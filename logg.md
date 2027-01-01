@@ -402,3 +402,5 @@
 - Zernio: 6b36bbaf15ee43fc2ad02d3a (10:00), 6b36bbda15ee43fc2ad02e77 (15:00), 6b36bbdbfd1c1405206ba57e (17:30).
 - Bakgrund: Kanadaposten renderades om efter att sista sliden fick "?." (frågetecknet låg inuti stjärnorna) och fick då nästa bild (brice-cooper). ryan-hoffman är inte använd och ligger kvar i turordningen. Bakgrunder kvar: 100.
 - Research: PubMed svarade inte (behörighetsfrågan obesvarad), så abstrakten lästes via QxMD och PMC. Synestesistudien (Hartman & Hollister 1963) gick inte att läsa och kom därför inte med i quizet.
+- 1 jan 12:59 (videokörningen): kort_pillren bokat 4 jan 17:30 (6b37950834fd8bf233371d8a). Hook: Svampens ämne blev rosa piller på ett läkemedelsbolag. Källor lästa: Hofmann LSD My Problem Child kap. 5 och 6, Time 16 juni 1958 och 29 mars 1963, Erowid Psilocybin Timeline (enda källan till den rosa färgen), NJA 1995 s. 219 (psilocybin narkotika 1966, SFS 1966:694). Ingen källa säger att pillren såldes, karusellen 13 dec skrev det i hooken, använd inte ordet igen.
+- Klippstatistik (Zernio 1 jan, cirka 19 timmar): kort_flugsvamp 31 dec 17:30: 295 visningar, kvar efter 1 s 63 %, 3 s 30 %, 10 s 18 %, såg klart 15,1 %, 0 följare.
