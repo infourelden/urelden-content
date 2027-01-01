@@ -3,6 +3,7 @@ import os
 Stoppar en post vars första slide är en mall, en kopia, för lång eller saknar Du-öppning.
 Kan också köras fristående: python3 verktyg/hookkoll.py slides/<datum>/posts.json"""
 import sys, os, re, json, glob, difflib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Formuleringar som är mallar eller platta formatbeskrivningar. Får aldrig stå i en hook.
 FORBJUDNA = [
@@ -120,7 +121,17 @@ def kolla(pj):
         st += [x["stil"] for x in fb if x.get("stil")]
     except Exception:
         pass
-    if any(st):
+    import rotation
+    _dag = os.path.basename(os.path.dirname(os.path.abspath(pj)))
+    TEST = bool(re.fullmatch(r"\d{4}-\d\d-\d\d", _dag)) and rotation.TESTSTART.isoformat() <= _dag <= rotation.TESTSLUT.isoformat()
+    if TEST:      # DESIGNTESTET (Toni 2027-01-01): designen styrs av schemat, aldrig av ämnet
+        _plan, _lag = rotation.testplan(_dag)
+        for p in posts:
+            if p.get("format"): fel.append(f"{p.get('id')}: quiz och upplev vilar under designtestet, skriv en vanlig post")
+            elif p.get("tid") not in _plan: fel.append(f"{p.get('id')}: \"tid\" ska vara en av {', '.join(_plan)}")
+            elif p.get("stil") != _plan[p["tid"]]: fel.append(f"{p.get('id')}: designtestet säger stil \"{_plan[p['tid']]}\" klockan {p['tid']}, inte \"{p.get('stil')}\"")
+            if (p.get("amne") == "lag") != (p.get("stil") == _lag): fel.append(f"{p.get('id')}: dagens enda lagpost ska ha stil \"{_lag}\" (ämnet fördelas jämnt mellan designerna)")
+    elif any(st):
         from collections import Counter
         c = Counter(x for x in st if x)
         if None in st: fel.append("alla vanliga poster ska ha \"stil\" (bild, omslag, arkiv, siffra, fraga)")
@@ -177,7 +188,7 @@ def kolla(pj):
         hel = f"{rub} {und} {ren(extra)}".lower()
         if stil or fmt0:
             # V4 (Toni 2026-12-16): korta hooks som läses på en halv sekund. Du-öppning krävs inte längre.
-            if not fmt0 and stil not in ("bild", "omslag", "arkiv", "siffra", "fraga"):
+            if not fmt0 and stil not in ("bild", "omslag", "arkiv", "siffra", "fraga", "enkel"):
                 fel.append(f"{pid}: okänd stil \"{stil}\" (bild, omslag, arkiv, siffra eller fraga)")
             # HOOKFORMELN (Toni 2027-01-01): tillbaka till hela meningar som börjar i tittaren. Utseendet är oförändrat.
             ren_rub = ren(h.get("rubrik", "")).replace("&", "")

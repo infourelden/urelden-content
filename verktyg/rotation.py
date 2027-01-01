@@ -22,10 +22,34 @@ def videotid(datum):
     return VIDEOTIDER[(date.fromisoformat(datum) - START4).days % 4]
 
 
+# DESIGNTESTET (Toni 2027-01-01): hookformeln hålls fast och bara det visuella varierar. Tre designer, alla tre varje dag,
+# så att varje dag är sin egen jämförelse. Tiden och lagposten fördelas jämnt mellan designerna.
+TESTSTART, TESTSLUT = date(2027, 1, 2), date(2027, 1, 27)
+DESIGNER = ["bild", "arkiv", "enkel"]
+
+
+def testplan(datum):
+    """{tid: design}, design som får dagens lagpost. Samma svar varje gång för samma datum."""
+    import itertools
+    from datetime import timedelta
+    n = {}; lag = {d: 0 for d in DESIGNER}; dag = TESTSTART; mal = date.fromisoformat(datum)
+    while dag <= mal:
+        rest = [t for t in NIVATIDER[4] if t != videotid(dag.isoformat())]
+        val = min(itertools.permutations(DESIGNER), key=lambda p: (sum((n.get((d, t), 0) + 1) ** 2 - n.get((d, t), 0) ** 2 for d, t in zip(p, rest)), p))
+        for d, t in zip(val, rest): n[(d, t)] = n.get((d, t), 0) + 1
+        l = min(DESIGNER, key=lambda d: (lag[d], DESIGNER.index(d))); lag[l] += 1
+        ut = dict(zip(rest, val)), l
+        dag += timedelta(days=1)
+    return ut
+
+
 def plan(datum, niva=None):
     if niva is None:
         niva = json.load(open("frekvens.json"))["niva"]
     tider = NIVATIDER[niva]
+    if niva == 4 and TESTSTART <= date.fromisoformat(datum) <= TESTSLUT:
+        d, l = testplan(datum)
+        return {t: (d[t] + (" + dagens LAGPOST (amne lag)" if d[t] == l else "")) if t in d else "VIDEOKLIPP (görs av den egna videokörningen)" for t in tider}
     if niva == 4 and date.fromisoformat(datum) >= START4:
         v = videotid(datum); rest = [t for t in tider if t != v]; k = (date.fromisoformat(datum) - START4).days
         k3 = k + k // 4  # förskjuts ett steg per varv så att stilarna inte fastnar på samma tid

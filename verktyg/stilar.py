@@ -535,10 +535,67 @@ def fraga_slide(bg, h, text, nr, tot, sista):
 
 
 # ================= Dispatch =================
+ROD = (214, 48, 39)
+
+
+def _rod_rader(text, f, maxw):
+    """Bryter så att raderna blir ungefär lika långa, aldrig ett ensamt ord sist."""
+    def wrap(mw):
+        ut, cur = [], ""
+        for w in text.split():
+            t = (cur + " " + w).strip()
+            if cur and f.getlength(t) > mw: ut.append(cur); cur = w
+            else: cur = t
+        return ut + [cur]
+    n = len(wrap(maxw)); mw = maxw
+    while mw > maxw * 0.6 and len(wrap(mw - 10)) == n: mw -= 10
+    return wrap(mw)
+
+
+def rod_block(img, rader, cy, f, size, bg, alpha=255, cx=500):
+    """TikToks egen textruta: raderna ligger i mitten och rutorna sitter ihop."""
+    lh, px, r, S = int(size * 1.36), int(size * .42), int(size * .24), 2
+    lag = Image.new("L", (W * S, H * S), 0); d = ImageDraw.Draw(lag)
+    y0 = cy - lh * len(rader) / 2
+    bx = [(cx - f.getlength(t) / 2 - px, y0 + i * lh, cx + f.getlength(t) / 2 + px, y0 + (i + 1) * lh) for i, t in enumerate(rader)]
+    for i, b in enumerate(bx):
+        d.rounded_rectangle([v * S for v in b], r * S, fill=255)
+        if i:
+            a = bx[i - 1]; d.rectangle([max(a[0], b[0]) * S, (b[1] - r) * S, min(a[2], b[2]) * S, (b[1] + r) * S], fill=255)
+    lag = lag.resize((W, H), Image.LANCZOS).point(lambda v: int(v * alpha / 255))
+    img.paste(Image.new("RGB", (W, H), bg), (0, 0), lag)
+    d = ImageDraw.Draw(img)
+    for b, t in zip(bx, rader): d.text((cx, (b[1] + b[3]) / 2), t, font=f, fill=(255, 255, 255), anchor="mm")
+    return lh * len(rader)
+
+
+def enkel_post(bg, p):
+    """Stil "enkel" (designtestet 2027-01-01): fotot och TikToks egna textrutor, som om någon gjort det i appen.
+    Första sliden: rubriken i röda rutor, undertexten i svarta. Ingen logga, stämpel eller markering."""
+    bg = bg.convert("RGB"); ut = []; ren = lambda t: t.replace("*", "").replace("\n", " ").strip()
+
+    def rita(block):   # block: [(text, storlek, färg, alpha)]
+        im = bg.copy(); rs = []
+        for t, size, farg, al in block:
+            f = tt(size, 700); rs.append((_rod_rader(t, f, 780), f, size, farg, al))
+        h = sum(len(r) * int(s * 1.36) for r, _, s, _, _ in rs) + 44 * (len(rs) - 1); y = 820 - h / 2
+        for r, f, s, farg, al in rs:
+            hh = len(r) * int(s * 1.36); rod_block(im, r, y + hh / 2, f, s, farg, al); y += hh + 44
+        return im
+    h = p["hook"]; forsta = [(ren(h["rubrik"]), 74, ROD, 255)]
+    if h.get("under"): forsta.append((ren(h["under"]), 54, (0, 0, 0), 175))
+    ut.append(rita(forsta))
+    for t in p["slides"][1:]:
+        ut.append(rita([(ren(x), 54, (0, 0, 0), 175) for x in t.split("\n") if x.strip()]))
+    return ut
+
+
 def render_post(bg, p, datum):
     h = p["hook"]; stil = p.get("stil", "bild")
     rest = p["slides"][1:]
     tot = len(p["slides"])
+    if stil == "enkel":
+        return enkel_post(bg, p)
     if stil == "bild":
         ims = [bild_hook(bg, h)] + [bild_slide(bg, t, i, tot) for i, t in enumerate(rest, 2)]
     elif stil == "omslag":

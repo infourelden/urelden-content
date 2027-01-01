@@ -19,9 +19,21 @@ Exempel på formeln (kopieras aldrig): "Om du var döende, skulle du testa svamp
 
 SLIDES: talat språk, som man berättar för en kompis, inte som en filmtrailer eller en studie.
 
+## DESIGNTESTET (beslut av Toni 2027-01-01, 2 till 27 januari, GÄLLER FÖRE ALLT ANNAT om design, stil, tider per stil och format)
+Toni: "Ditt arbete är att experimentera med hur det visuella skiljer sig medan du behåller hookformeln, för nu har vi många olika designer, därför kan resultatet hoppa och vi behöver en stor mängd data." I november, med en design och en formel, låg åtta av tio poster mellan 630 och 953 visningar. Sedan 16 december, med åtta olika format, mellan 197 och 921.
+
+- HÅLLS FAST: HOOKFORMELN, antal, ämnesreglerna, 5 till 6 slides, slutfråga, captionformat, hashtags, musikrutinen.
+- VARIERAR: bara det visuella. Tre designer, alla tre varje dag: `bild`, `arkiv` och `enkel`. `omslag`, `siffra`, `fraga`, QUIZ och UPPLEV vilar och kan bli utmanare i nästa omgång.
+- SCHEMAT BESTÄMMER: kör `python3 verktyg/rotation.py <datum>`. Det säger vilken design som går ut vilken tid och vilken som får dagens enda lagpost. Välj ALDRIG design efter ämnet ("historia blir arkiv" gäller inte), då går det inte att veta om det var designen eller ämnet som gjorde det. hookkoll.py stoppar avsteg.
+- `enkel`: fotot och TikToks egna textrutor, ingen logga eller stämpel på bilden. Samma hook-objekt som `bild` (`stampel`, `rubrik`, `under`), stämpeln syns inte men skrivs för numreringen.
+- `arkiv` används för alla ämnen: `plats` och `ar` är studiens, lagens eller händelsens, `stampeltext` ett kort sant ord eller årtal. Hela hooken är `rubrik` plus `rad` plus `dolt`.
+- Skriv de tre posternas hooks lika starka. Lägg aldrig den bästa på en viss design.
+- Stilkolumnen i `data/poster.csv` måste fyllas för varje post, annars räknas inte dagen.
+- DÖM INTE I FÖRTID: inga slutsatser om designerna i logg eller rapport före 29 januari. Då körs `python3 verktyg/designtest.py`. Vinnaren stannar och möter nya utmanare. Är det oavgjort fortsätter testet, ingen vinnare utses på känsla.
+
 ## LÅST TILL OCH MED 27 JANUARI 2027 (beslut av Toni 2026-12-31, gäller före allt annat i den här filen)
 Tidigare ändrades design, hookar, antal och tider ovanpå varandra, så det gick aldrig att se vad som gjorde skillnad. Nu är det korta 2D-klippet det enda nya. Allt annat ligger still.
-- Ändra INTE: design och stilar, hookreglerna (HOOKFORMELN ovan gäller från 1 januari), tider, antal inlägg, stilrotationen, ämnesblandningen, hashtagsreglerna, musiken. Inte heller om siffrorna är dåliga, och föreslå inga ändringar.
+- Ändra INTE: hookreglerna (HOOKFORMELN ovan gäller från 1 januari), designerna i DESIGNTESTET, tider, antal inlägg, stilrotationen, ämnesblandningen, hashtagsreglerna, musiken. Inte heller om siffrorna är dåliga, och föreslå inga ändringar.
 - Hoppa över: upp- och nedtrappningen, AKTIVA TIDER på måndagar, måndagsrapporten och samlad analys (`analys.py`). Statistiken styr inte ämnesvalet. Ämnen väljs enligt de fasta reglerna (dagens lagpost och ämnesreglerna nedan).
 - Fortsätt tyst: rader i `logg.md` och `data/poster.csv`, så att slutbeskedet har underlag.
 - Rättelser är tillåtna: faktafel, trasig rendering, misslyckad publicering, det TikTok stoppar och det Toni själv pekar ut. Skriv dem i logg.md.
