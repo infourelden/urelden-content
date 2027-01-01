@@ -535,10 +535,65 @@ def fraga_slide(bg, h, text, nr, tot, sista):
 
 
 # ================= Dispatch =================
+ROD = (214, 48, 39)
+
+
+def _rod_rader(text, f, maxw):
+    """Bryter så att raderna blir ungefär lika långa, aldrig ett ensamt ord sist."""
+    def wrap(mw):
+        ut, cur = [], ""
+        for w in text.split():
+            t = (cur + " " + w).strip()
+            if cur and f.getlength(t) > mw: ut.append(cur); cur = w
+            else: cur = t
+        return ut + [cur]
+    n = len(wrap(maxw)); mw = maxw
+    while mw > maxw * 0.6 and len(wrap(mw - 10)) == n: mw -= 10
+    return wrap(mw)
+
+
+def rod_block(img, rader, cy, f, size, bg, alpha=255, cx=500):
+    """TikToks egen textruta: raderna ligger i mitten och rutorna sitter ihop."""
+    lh, px, r, S = int(size * 1.36), int(size * .42), int(size * .24), 2
+    lag = Image.new("L", (W * S, H * S), 0); d = ImageDraw.Draw(lag)
+    y0 = cy - lh * len(rader) / 2
+    bx = [(cx - f.getlength(t) / 2 - px, y0 + i * lh, cx + f.getlength(t) / 2 + px, y0 + (i + 1) * lh) for i, t in enumerate(rader)]
+    for i, b in enumerate(bx):
+        d.rounded_rectangle([v * S for v in b], r * S, fill=255)
+        if i:
+            a = bx[i - 1]; d.rectangle([max(a[0], b[0]) * S, (b[1] - r) * S, min(a[2], b[2]) * S, (b[1] + r) * S], fill=255)
+    lag = lag.resize((W, H), Image.LANCZOS).point(lambda v: int(v * alpha / 255))
+    img.paste(Image.new("RGB", (W, H), bg), (0, 0), lag)
+    d = ImageDraw.Draw(img)
+    for b, t in zip(bx, rader): d.text((cx, (b[1] + b[3]) / 2), t, font=f, fill=(255, 255, 255), anchor="mm")
+    return lh * len(rader)
+
+
+def rod_post(bg, p):
+    """Det röda formatet (Toni 2027-01-01: tillbaka). Första sliden: hela hooken i röda textrutor på fotot.
+    Resten: vit text i svarta genomskinliga rutor. Ingen logga, stämpel, siffra, undertext eller markering."""
+    bg = bg.convert("RGB"); ut = []
+    hook = p["hook"]["rubrik"].replace("*", "")
+    for size in range(72, 53, -2):
+        f = tt(size, 700); rader = _rod_rader(hook, f, 780)
+        if len(rader) * size * 1.36 <= 760: break
+    im = bg.copy(); rod_block(im, rader, 800, f, size, ROD); ut.append(im)
+    for t in p["slides"][1:]:
+        im = bg.copy(); size = 54; f = tt(size, 700); lh = int(size * 1.36)
+        st = [_rod_rader(x, f, 780) for x in t.replace("*", "").split("\n") if x.strip()]
+        h = sum(len(x) for x in st) * lh + 44 * (len(st) - 1); y = 840 - h / 2
+        for x in st:
+            rod_block(im, x, y + len(x) * lh / 2, f, size, (0, 0, 0), 175); y += len(x) * lh + 44
+        ut.append(im)
+    return ut
+
+
 def render_post(bg, p, datum):
     h = p["hook"]; stil = p.get("stil", "bild")
     rest = p["slides"][1:]
     tot = len(p["slides"])
+    if stil == "rod":
+        return rod_post(bg, p)
     if stil == "bild":
         ims = [bild_hook(bg, h)] + [bild_slide(bg, t, i, tot) for i, t in enumerate(rest, 2)]
     elif stil == "omslag":
