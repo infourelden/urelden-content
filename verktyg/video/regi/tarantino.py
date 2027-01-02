@@ -82,7 +82,7 @@ def doktor(c, t, t0):
         bort = mj((u - 1.9) / .6); px, py = px + 700 * bort, py + 500 * bort
         with Vid(c, px, py, .74, r=.16):      # fjäderpennan och handen
             c.set_source_rgba(*f01(SV)); FJ = [(70, -120, 1), (40, -230), (80, -400), (190, -560), (330, -640, 1), (350, -520), (320, -420, 1), (290, -410, 1), (300, -360), (250, -280, 1), (222, -276, 1), (226, -230), (160, -150)]; kurva(c, FJ); fyll(c, VIT); kurva(c, FJ); c.set_line_width(7); c.set_line_join(1); c.set_source_rgba(*f01(SV)); c.stroke(); c.move_to(0, 0); c.curve_to(60, -120, 150, -400, 330, -640); c.set_line_width(9); c.stroke(); [(c.move_to(96 + 34 * i, -210 - 74 * i), c.line_to(60 + 40 * i, -290 - 70 * i), c.move_to(96 + 34 * i, -210 - 74 * i), c.line_to(176 + 32 * i, -250 - 66 * i), c.set_line_width(4), c.stroke()) for i in range(5)]
-            kurva(c, [(22, -50), (64, -74), (120, -40), (170, 20), (260, 110), (420, 330, 1), (270, 420, 1), (150, 210), (70, 120), (40, 60), (30, 10)]); fyll(c, SV); kurva(c, [(250, 120, 1), (330, 70, 1), (520, 330, 1), (330, 460, 1)]); fyll(c, CR); kurva(c, [(300, 200, 1), (430, 130, 1), (900, 760, 1), (600, 860, 1)]); fyll(c, ROD)
+            kurva(c, [(22, -50), (64, -74), (120, -40), (170, 20), (260, 110), (420, 330, 1), (270, 420, 1), (150, 210), (70, 120), (40, 60), (30, 10)]); fyll(c, SV); kurva(c, [(250, 120, 1), (330, 70, 1), (520, 330, 1), (330, 460, 1)]); fyll(c, CR); kurva(c, [(300, 200, 1), (430, 130, 1), (1750, 2060, 1), (1450, 2160, 1)]); fyll(c, ROD)
     if u < T(1.5): block(c, ("Doktorn skriver att", "svampen är *giftig*"), 250, 86, 1.14, namn=A, farg=SV, mark=ROD)
     else: block(c, ("Men alla fem", "*blir friska*"), 250, 96, 1.14, namn=A, farg=SV, mark=ROD)
 def ruta(c, t):
