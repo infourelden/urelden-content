@@ -10,6 +10,7 @@ Toni om "4 juli. Då avgör USA om svampens ämne blir medicin": "Det finns inge
 - Krocka det med ett konkret faktum eller en händelse, gärna svensk lag, svenska läkare eller svensk historia. Antyd att svaret finns på nästa slide, men avslöja det inte.
 - Ämnet ska förstås direkt: magiska svampar, psykedelisk svamp, psilocybin. "Svampen" ensamt räcker inte om inget annat visar vilken sorts svamp det gäller.
 - Tre frågor, alla ska få ja: Väcker den spänning? Gör den mig nyfiken på nästa bild? Handlar den om mig?
+- Ingen mekanism på första sliden (receptorer, "fäster vid", nätverk i hjärnan), det låter som en biologilektion. Säg vad som står på spel och håll inne svaret. Sortera inte bort dem som aldrig tagit svamp ("Du som mikrodoserar").
 - FRÄMLINGSTESTET (obligatoriskt, skrivs i fältet `"framlingstest"`): vad förstår en 25-åring som aldrig har hört talas om kanalen på två sekunder, och varför rör det honom eller henne? Går det inte att svara, skriv om.
 - En siffra får gärna stå stort, men den måste betyda något för en främling tillsammans med resten av sliden. Ett datum, ett bolag eller en myndighet får aldrig vara det enda som bär hooken.
 - Skriv minst fem hooks per post och välj den starkaste.
