@@ -91,6 +91,20 @@ def grain(img, amt=10, seed=1):
     return Image.blend(img.convert("RGB"), Image.merge("RGB", (n, n, n)), 0.06)
 
 
+def _hand(img, x0, y0, x1, y1, fill, amp, seed):
+    """Ruta eller markering som ser dragen ut för hand: ojämna kanter och lite lutning, aldrig en perfekt rundad ruta
+    (Toni 2027-01-02: bort från standardinställningarna som avslöjar AI)."""
+    r = random.Random(seed); S = 3; n = max(4, int((x1 - x0) / 70)); lut = r.uniform(-1, 1) * amp * 0.8
+    topp = [(x0 + (x1 - x0) * i / n, y0 + r.uniform(-amp, amp) + lut * (i / n - 0.5) * 2) for i in range(n + 1)]
+    bott = [(x0 + (x1 - x0) * i / n, y1 + r.uniform(-amp, amp) + lut * (i / n - 0.5) * 2) for i in range(n, -1, -1)]
+    topp[0] = (topp[0][0] + r.uniform(-amp, amp) * 1.4, topp[0][1]); bott[0] = (bott[0][0] + r.uniform(-amp, amp) * 1.4, bott[0][1])
+    bx = (int(x0 - 3 * amp), int(y0 - 3 * amp)); w, h = int(x1 - x0 + 6 * amp) + 2, int(y1 - y0 + 6 * amp) + 2
+    m = Image.new("L", (w * S, h * S), 0)
+    ImageDraw.Draw(m).polygon([((px - bx[0]) * S, (py - bx[1]) * S) for px, py in topp + bott], fill=fill[3])
+    lag = Image.new("RGBA", (w, h), fill[:3] + (0,)); lag.putalpha(m.resize((w, h), Image.LANCZOS))
+    full = Image.new("RGBA", img.size, (0, 0, 0, 0)); full.paste(lag, bx); img.alpha_composite(full)
+
+
 def draw_lines(img, lines, font, x, y, color, lh, hl=None):
     """hl: ('box', bg, fg) | ('marker', färg) | ('text', färg)."""
     d = ImageDraw.Draw(img)
@@ -109,10 +123,10 @@ def draw_lines(img, lines, font, x, y, color, lh, hl=None):
                 if hl[0] == "box":
                     pad = font.size * 0.16
                     if i: cx += font.size * 0.07          # luft mellan rutan och orden bredvid
-                    aa_rrect(img, (cx - pad, y + font.size * 0.08, cx + sw + pad, y + asc + desc * 0.55), font.size * 0.12, fill=hl[1] + (255,))
+                    _hand(img, cx - pad, y + font.size * 0.1, cx + sw + pad, y + asc + desc * 0.5, hl[1] + (255,), font.size * 0.028, s)
                     col = hl[2]
                 else:
-                    aa_rrect(img, (cx - 6, y + asc * 0.45, cx + sw + 6, y + asc + desc * 0.35), 4, fill=hl[1] + (255,))
+                    _hand(img, cx - 9, y + asc * 0.42, cx + sw + 11, y + asc + desc * 0.3, hl[1] + (205,), font.size * 0.05, s)
                     col = color
                 text.append((cx, y, s, col))
                 cx += sw + sp + (font.size * 0.09 if hl[0] == "box" else 0); i = j
@@ -167,8 +181,6 @@ def bild_hook(bg, h):
         uw -= 30; ulines = wrap(h.get("under", ""), uf, uw)
     y = BOTTOM - 20 - lh * len(lines) - 60 * len(ulines) - 40
     d = ImageDraw.Draw(img)
-    d.text((80, y - 78), h["stampel"], font=tt(36, 800), fill=(255, 255, 255))
-    d.line([(80, y - 24), (180, y - 24)], fill=RED, width=6)
     y = draw_lines(img, lines, f, 80, y, (255, 255, 255), lh, ("box", RED, (255, 255, 255)))
     d = ImageDraw.Draw(img); y += 30
     for l in ulines:
@@ -181,15 +193,10 @@ def bild_fraga(bg, text):
     """Sista sliden när den är en fråga (Toni 2026-12-27): ska bryta mönstret så att tittaren stannar och tänker ut
     ett svar. Fotot är skarpt och mörkt, frågan är stor utan svarta rutor och nyckelorden ligger i en gul ruta."""
     img = ImageEnhance.Color(ImageEnhance.Brightness(bg).enhance(0.40)).enhance(0.55).convert("RGBA")
-    q = Image.new("RGBA", (W, H), (0, 0, 0, 0)); qf = tt(1250, 900, 92)
-    ImageDraw.Draw(q).text((W / 2 + 120, 880), "?", font=qf, fill=GOLD + (34,), anchor="mm"); img = Image.alpha_composite(img, q)
     f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 900, 92), 840, 720, 118, 1.16, 0.4)
     y = (HUVUD + 90 + BOTTOM - th) / 2 - 30
-    d = ImageDraw.Draw(img); lab = "DIN TUR"; lf = tt(36, 800)
-    aa_rrect(img, (80, y - 96, 80 + lf.getlength(lab) + 44, y - 36), 30, fill=RED + (255,)); ImageDraw.Draw(img).text((102, y - 88), lab, font=lf, fill=(255, 255, 255))
     for b in blocks:
-        y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("box", GOLD, INK)) + int(f.size * 0.4)
-    ImageDraw.Draw(img).text((80, y + 8), "Tänk efter en sekund. Vad svarar du?", font=tt(44, 500), fill=(214, 206, 192))
+        y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("box", RED, (255, 255, 255))) + int(f.size * 0.4)
     logo(ImageDraw.Draw(img), img, 80, LOGO_Y, 30, (255, 255, 255), FL_CREAM)
     return img
 
@@ -203,7 +210,7 @@ def bild_slide(bg, text, nr, tot):
         for line in b:
             lw = f.getlength(plain(line))
             aa_rrect(img, (62, y - 4, 98 + lw, y + f.size * 1.34), 14, fill=(0, 0, 0, 190))
-            draw_lines(img, [line], f, 80, y + 4, (255, 255, 255), lh, ("text", GOLD))
+            draw_lines(img, [line], f, 80, y + 4, (255, 255, 255), lh)
             y += lh
         y += int(f.size * 0.66)
     d = ImageDraw.Draw(img)
@@ -281,13 +288,29 @@ def omslag_slide(bg, h, text, nr, tot):
 
 
 # ================= C: ARKIVET =================
-def paper_bg():
-    p = grain(Image.new("RGB", (W, H), (233, 222, 196)), 60)
-    v = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(v).ellipse([-300, -200, W + 300, H + 200], fill=255)
-    v = v.filter(ImageFilter.GaussianBlur(260))
-    p = Image.composite(p, Image.blend(p, Image.new("RGB", (W, H), (150, 120, 80)), 0.55), v)
-    return p.convert("RGBA")
+PAPPER = [(229, 228, 222), (221, 226, 221), (226, 222, 212), (219, 223, 228), (233, 229, 226)]
+
+
+def paper_bg(seed="", nr=1):
+    """Kopierat papper med egen nyans per post, vikning, fläckar och kopieringsdamm (2027-01-02).
+    Den gräddgula ytan med mjuk skugga i kanterna var en av sakerna som såg ut som AI."""
+    import numpy as np
+    r = random.Random(str(seed)); farg = PAPPER[r.randrange(len(PAPPER))]; rs = np.random.RandomState(r.randrange(10 ** 6) + nr)
+    a = np.ones((H, W, 3)) * np.array(farg, float)
+    for sk, amp in ((6, 5.0), (40, 3.0), (270, 2.6)):      # ojämn ton, pappersfiber
+        n = np.asarray(Image.fromarray((rs.rand(H // sk + 2, W // sk + 2) * 255).astype("uint8")).resize((W, H), Image.BICUBIC), float) / 255 - 0.5
+        a += (n * 2 * amp)[..., None]
+    a += rs.randn(H, W)[..., None] * 2.2
+    yy, xx = np.mgrid[0:H, 0:W]
+    vy, vx = r.randint(900, 1010), r.randint(480, 600)     # vikt en gång på längden och en gång på bredden
+    for d0, styrka in ((yy - vy - (xx - W / 2) * 0.006, 1), (xx - vx - (yy - H / 2) * 0.004, 0.6)):
+        a -= (np.exp(-(d0 / 2.2) ** 2) * 15 * styrka)[..., None]; a += (np.exp(-((d0 - 7) / 5.0) ** 2) * 7 * styrka)[..., None]
+    img = Image.fromarray(a.clip(0, 255).astype("uint8")).convert("RGBA"); d = ImageDraw.Draw(img, "RGBA")
+    for _ in range(95):                                    # damm och prickar från kopiatorn
+        px, py, s = rs.randint(0, W), rs.randint(0, H), rs.choice([1, 1, 2, 2, 3])
+        if 64 < px < 960 and 330 < py < 1480: continue      # aldrig i texten, där ser en prick ut som ett skiljetecken
+        d.ellipse([px, py, px + s, py + s], fill=(40, 40, 42, int(rs.randint(60, 170))))
+    return img
 
 
 def stamp(img, text, cx, cy, ang=-12, size=70, col=RED, seed=7):
@@ -344,7 +367,7 @@ def ram(img, h, x, y, w, ang):
 
 def arkiv_header(d, h, size=42, y=HUVUD - 31):
     mf = mono(size)
-    for l in ["UR ELDENS ARKIV", f"PLATS: {h['plats'].upper()}", f"ÅR: {h['ar']}"]:
+    for l in ["Ur Eldens arkiv", f"{h['plats'].capitalize()} {h['ar']}"]:
         d.text((80, y), l, font=mf, fill=SEPIA); y += int(size * 1.1)
 
 
@@ -372,30 +395,34 @@ def typed(img, rad, dolt, y, size, reveal):
     x = 80 + tf.getlength(lines[-1] + " ")
     dw = tf.getlength(dolt)
     if x + dw > RIGHT: y += lh; x = 80
-    aa_rrect(img, (x - 8, y + size * 0.3, x + dw + 8, y + size * 1.15), 5, fill=(255, 214, 92, 255))
+    _hand(img, x - 9, y + size * 0.32, x + dw + 11, y + size * 1.16, (250, 208, 70, 205), size * 0.05, dolt)
     ImageDraw.Draw(img).text((x, y), dolt, font=tf, fill=(40, 32, 24))
     return y + lh
 
 
+ARKIV_RAD = 1.11                                          # lite mer luft mellan raderna (Toni 2027-01-02, var 1.04)
+ARKIV_FONT = lambda s: tt(s, 900, 92)                     # byts när Toni valt typsnitt
+
+
 def arkiv_hook(bg, h):
-    img = paper_bg()
+    img = paper_bg(h["rubrik"], 1)
     ram(img, h, 540, TOP + 80, 340, -6)
     arkiv_header(ImageDraw.Draw(img), h)
-    f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], RIGHT - 80, 3, 112, 80)
-    y = draw_lines(img, wrap(h["rubrik"], f, RIGHT - 80), f, 80, 820, INK, int(f.size * 1.04))
+    f = fit_font(ARKIV_FONT, h["rubrik"], RIGHT - 80, 3, 112, 80)
+    y = draw_lines(img, wrap(h["rubrik"], f, RIGHT - 80), f, 80, 800, INK, int(f.size * ARKIV_RAD))
     y = typed(img, h["rad"], h["dolt"], y + 50, 50, False)
     # Stämpeln ligger alltid uppe till vänster bredvid polaroiden, så den aldrig krockar med rubrik
     # eller överstrykning hur många rader de än blir (rättat 2026-12-17)
     sz = 80
     while tt(sz, 900, 90).getlength(h["stampeltext"]) > 400 and sz > 44: sz -= 4
-    stamp(img, h["stampeltext"], 290, TOP + 380, ang=-9, size=sz)
+    stamp(img, h["stampeltext"], 290, TOP + 380, ang=random.Random(h["rubrik"]).choice([-11, -7, -5, 4]), size=sz)
     return img
 
 
 def arkiv_slide(bg, h, text, nr, tot, reveal=False):
-    img = paper_bg()
+    img = paper_bg(h["rubrik"], nr)
     d = ImageDraw.Draw(img)
-    d.text((80, HUVUD - 27), f"UR ELDENS ARKIV · {h['plats'].upper()} · {h['ar']}", font=mono(36), fill=SEPIA)
+    d.text((80, HUVUD - 27), f"Ur Eldens arkiv, {h['plats'].capitalize()} {h['ar']}", font=mono(36), fill=SEPIA)
     y = TOP + 140
     if reveal:
         y = typed(img, h["rad"], h["dolt"], y, 54, True) + 80
