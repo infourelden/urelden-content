@@ -3,7 +3,7 @@
 Beslut av Toni 2026-12-30: ett videoklipp om dagen i samma enkla stil som 1997-klippet, tillsammans med tre karuseller. Klippets tid roterar (`python3 verktyg/rotation.py <datum>`). Han vill att klippen maxas: förbättra dem hela tiden efter statistiken.
 
 ## PAUSAT 2 JANUARI 2027 (Toni, gäller före ALLT annat i filen)
-Gör INGET klipp och boka inget. Toni underkände stilen ("katastrof", "AI-slop"): det gick för snabbt, var rörigt, saknade röd tråd och det ambienta ljudet passade inte en berättelse om människor. Ett nytt sätt tas fram i Content-chatten. Så länge det här avsnittet står kvar: avsluta körningen direkt med en mening till Toni om att klippen är pausade. kort_butiken, kort_bruket, kort_pillren och kort_frukosten ligger som utkast i Zernio och ska inte bokas om.
+Gör INGET klipp och boka inget. Toni underkände stilen ("katastrof", "AI-slop"): det gick för snabbt, var rörigt, saknade röd tråd och det ambienta ljudet passade inte en berättelse om människor. Ett nytt sätt tas fram i Content-chatten: fem stilar skickades till Toni 2 januari och reglerna står i `verktyg/video/REGI.md`, men han har inte valt än. Så länge det här avsnittet står kvar: avsluta körningen direkt med en mening till Toni om att klippen är pausade. kort_butiken, kort_bruket, kort_pillren och kort_frukosten ligger som utkast i Zernio och ska inte bokas om.
 
 ## LÅST TILL OCH MED 27 JANUARI 2027 (Toni 2026-12-31, gäller före resten av filen)
 Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musikstil och uppbyggnad. Bara ämne, bilder, gång och tema varierar. Steg 2 är bara loggning, siffrorna styr inte nästa klipp. Rätta fel, men bygg inte om formatet. Rapporten till Toni är filmen, hooken och när den går ut, ingen statistik.
