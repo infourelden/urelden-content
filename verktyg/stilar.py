@@ -236,8 +236,8 @@ def omslag_hook(bg, h, datum):
         d.text((x, 360), c, font=mf, fill=CREAM); x += mf.getlength(c) + tr
     d.line([(80, 555), (W - 80, 555)], fill=CREAM, width=2)
     sf = tt(30, 700)
-    serie, _, nr = h["stampel"].rpartition("#")
-    d.text((80, 569), f"{serie.strip()} · NR {nr.strip()}", font=sf, fill=CREAM)
+    serie = h["stampel"].split("#")[0]
+    d.text((80, 569), serie.strip(), font=sf, fill=CREAM)
     y_, m_, _ = datum.split("-")
     s2 = f"{MANADER[int(m_) - 1]} {y_}"
     d.text((W - 80 - sf.getlength(s2), 569), s2, font=sf, fill=CREAM)
@@ -274,8 +274,8 @@ def omslag_slide(bg, h, text, nr, tot):
     img.paste(strip, (0, H - 460))
     d = ImageDraw.Draw(img)
     sf = tt(30, 700)
-    serie, _, n = h["stampel"].rpartition("#")
-    d.text((80, HUVUD - 19), f"{serie.strip()} · NR {n.strip()}", font=sf, fill=INK)
+    serie = h["stampel"].split("#")[0]
+    d.text((80, HUVUD - 19), serie.strip(), font=sf, fill=INK)
     d.line([(80, HUVUD + 27), (RIGHT - 20, HUVUD + 27)], fill=INK, width=2)
     y0 = HUVUD + 72; y = y0
     text = med_punkt(text)
@@ -442,7 +442,7 @@ def svart():
 
 def siffra_hook(bg, h):
     img = svart(); d = ImageDraw.Draw(img)
-    d.text((80, 500), h["stampel"], font=tt(36, 800), fill=EMBER)
+    d.text((80, 500), h["stampel"].split("#")[0].strip(), font=tt(36, 800), fill=EMBER)
     sz = 380
     while tt(sz, 900, 85).getlength(h["siffra"]) > RIGHT - 70: sz -= 10
     d.text((62, 520 + (380 - sz) * 0.6), h["siffra"], font=tt(sz, 900, 85), fill=CREAM)

@@ -19,14 +19,14 @@ Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musiksti
 10. Skicka filmen till Toni med SendUserFile och skriv när den går ut, så att han kan stoppa den i tid. Håller klippet inte måttet: boka inget, skriv vad som är fel.
 
 ## Regler för klippen
-- 13 till 15 sekunder, 60 bilder per sekund, 120 slag i minuten (ett slag = 0,5 s). Scenbyten och slag ligger på slagen.
+- 13 till 15 sekunder, 60 bilder per sekund, scenbyten och slag ligger på jämna halvsekunder.
 - Ruta 0 visar ett färdigt påstående och en färdig bild. Inget tonas in. Vändningen SMÄLLER vid 1,0 s, för folk sveper oftast vid 1,2 till 1,3 s.
 - En sak i mitten (OX, OY). Nästa scen landar där blicken redan är. Text överst, aldrig något bakom den som stör. Nederkanten hålls tom för TikToks text.
 - Något nytt var 2 till 3 sekund, ingen scen över 3 sekunder. Slutet går ihop med början.
 - Sista scenen är en fråga som går att svara på med ett ord eller en åsikt.
 - Slät toning, inget korn (kornet blev brus på TikTok). Inga ovala flikar. Inga kända figurer eller varumärken. Ingen AI-röst.
 - Alla rader i samma block lika stora om det går, inga bindestreck eller tankstreck, inga punkter i slutet.
-- Musik: `stil="groove"` (musik 1, Tonis val 2026-12-30). Ny gång, nytt tema och ny tonart per klipp i GANG, TEMA och SKALA. De andra stilarna finns i musik.py men används bara om Toni säger det.
+- Ljud (Toni 2027-01-02, ersätter groove-musiken som kändes orytmisk, digital och AI-gjord): bara ambient ljud som i den allra första videon. `ambient.py`, stil "original", läggs på automatiskt av motor.py. Ingen takt, inga trummor, ingen melodi. Fem andra ambienta stilar finns (skog, skalar, djup, orgel, eld) men används bara om Toni väljer dem. GANG, TEMA och SKALA behövs inte längre. Klippen klipps fortfarande på samma tider som förut.
 - Hooken får inte likna de fem senaste klippens. Variera miljö och färg i `Varld`.
 - Om riskerna: skriv vad som händer i kroppen, inte bara ordet giftig (Toni 2026-12-30).
 

@@ -151,8 +151,8 @@ def kor(mod):
     sys.modules.setdefault(mod, sys.modules["__main__"]); K = sys.modules["__main__"].Klipp; mal = sys.argv[1]
     if mal.endswith(".jpg"):
         F = K(); I = [cv2.resize(F.ruta(int(float(q) * FPS)), (432, 768), interpolation=cv2.INTER_AREA) for q in sys.argv[2].split(",")]; n = 7; I += [I[0] * 0] * (-len(I) % n); cv2.imwrite(mal, np.vstack([np.hstack(I[k:k + n]) for k in range(0, len(I), n)])); return
-    import tempfile; from multiprocessing import Pool; import musik; F = K(); N = round(F.sl * FPS); m = tempfile.mkdtemp(); g = np.linspace(0, N, 7).round().astype(int)
+    import tempfile; from multiprocessing import Pool; import musik, ambient; F = K(); N = round(F.sl * FPS); m = tempfile.mkdtemp(); g = np.linspace(0, N, 7).round().astype(int)
     with Pool(2) as p: L = p.map(_del, [(mod, i, int(g[i]), int(g[i + 1]), f"{m}/{i}.mp4") for i in range(6)], chunksize=1)
-    open(m + "/l.txt", "w").write("".join(f"file '{q}'\n" for q in L)); musik.skriv(m + "/m.wav", F)
+    open(m + "/l.txt", "w").write("".join(f"file '{q}'\n" for q in L)); ambient.skriv(m + "/m.wav", F)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", m + "/l.txt", "-i", m + "/m.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", str(F.sl), "-movflags", "+faststart", mal], check=True); print("klar", mal)
 SLUT_SMA = [("Toppslätskivlingen är narkotika i Sverige", 34, 1.0)]

@@ -176,7 +176,7 @@ def hook_slide(bg, hook, total):
     hl = wrap(hook["rubrik"], fh, W - 260); sl = wrap(hook["under"], fs, W - 260)
     lhh = int(fh.size * 1.18); lhs = int(fs.size * 1.34)
     h_stat = int(statf.size * 1.05) if stat else 0
-    chip = hook.get("stampel")
+    chip = (hook.get("stampel") or "").split("#")[0].strip()      # numren visas aldrig (Toni 2027-01-02)
     header = 175 + (90 if chip else 0)
     card_h = header + h_stat + len(hl) * lhh + 36 + len(sl) * lhs + 110
     y0 = int(H / 2 - card_h / 2)
