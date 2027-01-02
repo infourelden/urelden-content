@@ -430,3 +430,4 @@
 - 2 jan 03:06: Serienumren (MYT #8, FORSKNING #12, NR 5) tas bort ur alla bilder. Toni förstod dem inte och de blir fel när inlägg raderas.
 - 2 jan 03:04: Toni: behåll ljudet från den första videon till klippen. ambient.py stil "original" är standard i motor.py. De tre bokade klippen har bytt ljud (kort_*_ambient.mp4). Fem andra ambienta förslag skickade.
 - 2 jan 03:07: Toni gillar inte Fraunces, varken i loggan eller i rubriker. Tio förslag skickade, väntar på val. Byts det ska det bytas i loggan (notes_render.py), omslag-stilen OCH på hemsidan.
+- 2 jan 03:12: Toni: loggan preliminärt i Rozha One (inte bestämt), och loggan ska ha ett annat typsnitt än rubriker och text. Tio rubriktypsnitt skickade ihop med Rozha-loggan. Hemsidan (infourelden/urelden, GitHub Pages, Fraunces i --display) ändras först när han har bestämt. Lapp och pil: fem varianter skickade igen i en bild.
