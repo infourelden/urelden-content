@@ -3,7 +3,7 @@ Stilar: "bild" (A, standard), "omslag" (B), "arkiv" (C), "siffra" (D), "fraga" (
 render_post(bg, p) -> lista med PIL-bilder (1080x1920). Se PIPELINE.md, avsnittet VISUELLT SYSTEM V4.
 """
 import os, random
-from PIL import Image, ImageDraw, ImageFilter, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance, ImageOps
 from designs5 import vfont, TT, FR
 from notes_render import aa_rrect, logo, logo_width, FL_DARK, FL_CREAM, CREAM
 
@@ -23,9 +23,11 @@ TOP, BOTTOM, RIGHT = 290, 1470, 920
 # HUVUDRADEN (Toni 2026-12-27): logga, arkivrad och serierad ska ligga i linje med TikToks räknare "1/6" och aldrig
 # nudda sökfältet. TikTok visar bilden i två lägen. Utan låtrad under bildtexten: sökfältet slutar vid y 286 och räknaren
 # har mitten vid 347. Med låtrad (♫) flyttas bilden upp 38 px: sökfältet slutar vid 325 och räknaren har mitten vid 385.
-# Toni 2026-12-31: kompromissen 362 låg fel i båda lägena (24 px för högt med låtrad). Våra poster har alltid musik,
-# så raden följer läget med låtrad: mätt i hans skärmdump 31 dec har räknaren mitten vid 385. Utan låtrad hamnar loggan
-# lite under räknaren men nuddar aldrig sökfältet. Ingen ny kompromiss.
+# Toni 2027-01-02: loggan hamnade snett mot räknaren för femte gången. Räknaren FLYTTAR SIG 38 px i förhållande till bilden
+# beroende på om låtraden syns, så ingen fast höjd kan vara i linje i båda lägena. Loggan och arkivraden ligger därför
+# ALDRIG i räknarens rad längre, de sitter ihop med texten (LOGO_LUFT ovanför första textraden). Flytta inte tillbaka dem.
+# HUVUD används bara av de vilande stilarna.
+LOGO_LUFT = 62
 HUVUD = 385
 LOGO_Y = HUVUD - 16
 
@@ -173,19 +175,19 @@ def bild_hook(bg, h):
     img = grad(img, 0, 1500, 0, 210)      # börjar på 0 överst, annars syns en hård kant (2027-01-02)
     f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], 840, 4, 124, 84)
     lines = wrap(h["rubrik"], f, 840)
-    lh = int(f.size * 1.11)
+    lh = int(f.size * 1.17)      # så att j och g inte nuddar den röda rutan under (Granskaren 2027-01-02)
     uf = tt(46, 500)
     uw = 840
     ulines = wrap(h.get("under", ""), uf, uw) if h.get("under") else []
     while len(ulines) > 1 and len(ulines[-1]) == 1 and uw > 560:
         uw -= 30; ulines = wrap(h.get("under", ""), uf, uw)
     y = BOTTOM - 20 - lh * len(lines) - 60 * len(ulines) - 40
-    d = ImageDraw.Draw(img)
+    d = ImageDraw.Draw(img); topp = y
     y = draw_lines(img, lines, f, 80, y, (255, 255, 255), lh, ("box", RED, (255, 255, 255)))
     d = ImageDraw.Draw(img); y += 30
     for l in ulines:
         d.text((80, y), plain(l), font=uf, fill=(255, 255, 255)); y += 60
-    logo(d, img, 80, LOGO_Y, 34, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, topp - LOGO_LUFT + 6, 34, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -194,10 +196,10 @@ def bild_fraga(bg, text):
     ett svar. Fotot är skarpt och mörkt, frågan är stor utan svarta rutor och nyckelorden ligger i en gul ruta."""
     img = ImageEnhance.Color(ImageEnhance.Brightness(bg).enhance(0.40)).enhance(0.55).convert("RGBA")
     f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 900, 92), 840, 720, 118, 1.16, 0.4)
-    y = (HUVUD + 90 + BOTTOM - th) / 2 - 30
+    y = (HUVUD + 90 + BOTTOM - th) / 2 - 30; topp = y
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("box", RED, (255, 255, 255))) + int(f.size * 0.4)
-    logo(ImageDraw.Draw(img), img, 80, LOGO_Y, 30, (255, 255, 255), FL_CREAM)
+    logo(ImageDraw.Draw(img), img, 80, topp - LOGO_LUFT + 10, 30, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -205,7 +207,7 @@ def bild_slide(bg, text, nr, tot):
     if nr == tot and text.strip().endswith("?"): return bild_fraga(bg, text)
     img = ImageEnhance.Brightness(bg).enhance(0.62).filter(ImageFilter.GaussianBlur(3)).convert("RGBA")
     f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), 840, 1000, 64, 1.5, 0.66)
-    y = (TOP + 80 + BOTTOM - th) / 2
+    y = (TOP + 80 + BOTTOM - th) / 2; topp = y
     for b in blocks:
         for line in b:
             lw = f.getlength(plain(line))
@@ -214,7 +216,7 @@ def bild_slide(bg, text, nr, tot):
             y += lh
         y += int(f.size * 0.66)
     d = ImageDraw.Draw(img)
-    logo(d, img, 80, LOGO_Y, 30, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, topp - LOGO_LUFT, 30, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -365,10 +367,8 @@ def ram(img, h, x, y, w, ang):
     return False
 
 
-def arkiv_header(d, h, size=42, y=HUVUD - 31):
-    mf = mono(size)
-    for l in ["Ur Eldens arkiv", f"{h['plats'].capitalize()} {h['ar']}"]:
-        d.text((80, y), l, font=mf, fill=SEPIA); y += int(size * 1.1)
+def arkiv_header(d, h, size=36, y=464):
+    d.text((80, y), f"Ur Eldens arkiv, {h['plats'].capitalize()} {h['ar']}", font=mono(size), fill=SEPIA)
 
 
 def typed(img, rad, dolt, y, size, reveal):
@@ -400,8 +400,8 @@ def typed(img, rad, dolt, y, size, reveal):
     return y + lh
 
 
-ARKIV_RAD = 1.11                                          # lite mer luft mellan raderna (Toni 2027-01-02, var 1.04)
-ARKIV_FONT = lambda s: tt(s, 900, 92)                     # byts när Toni valt typsnitt
+ARKIV_RAD = 1.16                                          # lite mer luft mellan raderna (Toni 2027-01-02, var 1.04)
+ARKIV_FONT = lambda s: ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "LibreFranklin-800.ttf"), int(s * 0.95))   # valt av Toni 2027-01-02
 
 
 def arkiv_hook(bg, h):
@@ -415,27 +415,23 @@ def arkiv_hook(bg, h):
     # eller överstrykning hur många rader de än blir (rättat 2026-12-17)
     sz = 80
     while tt(sz, 900, 90).getlength(h["stampeltext"]) > 400 and sz > 44: sz -= 4
-    stamp(img, h["stampeltext"], 290, TOP + 380, ang=random.Random(h["rubrik"]).choice([-11, -7, -5, 4]), size=sz)
+    stamp(img, h["stampeltext"], 290, TOP + 388, ang=random.Random(h["rubrik"]).choice([-11, -7, -5, 4]), size=sz)
     return img
 
 
 def arkiv_slide(bg, h, text, nr, tot, reveal=False):
     img = paper_bg(h["rubrik"], nr)
     d = ImageDraw.Draw(img)
-    d.text((80, HUVUD - 27), f"Ur Eldens arkiv, {h['plats'].capitalize()} {h['ar']}", font=mono(36), fill=SEPIA)
-    y = TOP + 140
+    y = 550; rad = lambda yy: ImageDraw.Draw(img).text((80, yy), "Ur Eldens arkiv", font=mono(36), fill=SEPIA)
     if reveal:
-        y = typed(img, h["rad"], h["dolt"], y, 54, True) + 80
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 600), RIGHT - 80, BOTTOM - y - (380 if reveal else 0), 60 if reveal else 72, 1.36, 0.55)
-    if not reveal: y = max(TOP + 140, (TOP + 140 + BOTTOM - th) / 2 - 40)
+        rad(y - 86)
+        y = typed(img, h["rad"], h["dolt"], y, 54, True) + 90
+    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 600), RIGHT - 80, BOTTOM - y - (60 if reveal else 0), 68 if reveal else 72, 1.36, 0.55)
+    if not reveal: y = max(550, (TOP + 140 + BOTTOM - th) / 2 - 40); rad(y - 86)
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, INK, lh, ("marker", (255, 214, 92))) + int(f.size * 0.55)
-    if reveal:
-        py = min(max(y + 20, 1000), BOTTOM - 420)
-        if ram(img, h, 540, py, 300, 5):
-            stamp(img, "ÖPPNAT", 300, py + 220, ang=-7, size=72)
-        else:
-            stamp(img, "ÖPPNAT", 420, py + 160, ang=-7, size=80)
+    if reveal:                                            # stämpeln "ÖPPNAT" togs bort 2027-01-02: inget är förseglat längre, så den betydde ingenting
+        ram(img, h, 540, min(max(y + 20, 1000), BOTTOM - 420), 300, 5)
     return img
 
 

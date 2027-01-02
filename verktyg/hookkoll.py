@@ -205,6 +205,8 @@ def kolla(pj):
                 fel.append(f"{pid}: det kan vara vilken svamp som helst, skriv magiska svampar, psykedelisk svamp eller liknande")
             if not re.search(r"\b(du|dig|din|ditt|dina|man|någon|folk|alla|ingen|jag|svensk\w*|sverige\w*)\b", alltsammans.lower()):
                 fel.append(f"{pid}: inget på första sliden rör tittaren")
+            if not [u for u in p.get("kallor", []) if str(u).startswith("http")]:
+                fel.append(f"{pid}: saknar \"kallor\": länkarna till originalkällorna som lästes, Granskaren öppnar dem")
             if not str(p.get("skrolltest") or "").strip():
                 fel.append(f"{pid}: saknar \"skrolltest\": vad en 25-åring som aldrig sett kanalen förstår på två sekunder, och varför det rör honom eller henne")
             # Toni 2026-12-31: en mening på första sliden får aldrig bara dö, tittaren ska se att den fortsätter
@@ -218,6 +220,10 @@ def kolla(pj):
             if stil == "arkiv":
                 for k in ("plats", "ar", "rad", "dolt", "stampeltext"):
                     if not h.get(k): fel.append(f"{pid}: stil arkiv saknar \"{k}\"")
+                # Toni 2027-01-02: "vad hänger texten ihop med stämpeln? Det måste finnas en logik i den"
+                if not str(h.get("stampellogik") or "").strip(): fel.append(f"{pid}: saknar \"stampellogik\": en mening om varför just den stämpeln hör till rubriken (se STÄMPELREGELN)")
+                if re.fullmatch(r"[\d\s]+", str(h.get("stampeltext", "")).strip()): fel.append(f"{pid}: stämpeln är bara ett årtal, det säger inget om rubriken")
+                if str(h.get("stampeltext", "")).upper() in ("INTE TESTAT", "ÖPPNAT", "ARKIV", "HEMLIGT", "DOLT"): fel.append(f"{pid}: stämpeln \"{h['stampeltext']}\" passar vad som helst, skriv vad den säger om just den här rubriken")
                 if "█" in json.dumps(p, ensure_ascii=False): fel.append(f"{pid}: svarta balkar (█) är borttagna sedan 2026-12-31, skriv tre punkter")
                 if ord_(h.get("dolt", "")) > 4: fel.append(f"{pid}: det dolda i arkivet är för långt (max 4 ord)")
             if stil == "fraga":

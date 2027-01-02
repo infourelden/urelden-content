@@ -1,110 +1,129 @@
 [
-  {
-    "id": "p1_hjartklaffarna",
-    "tid": "10:00",
-    "stil": "arkiv",
-    "amne": "risk",
-    "hook": {
-      "stampel": "MYT #8",
-      "rubrik": "Skulle du våga ta lite *magiska svampar* varje vecka?",
-      "under": "",
-      "plats": "SCHWEIZ",
-      "ar": "2024",
-      "rad": "Ingen vet om det är ofarligt, och det som oroar forskare är inte hjärnan. Det är",
-      "dolt": "ditt hjärta",
-      "stampeltext": "INTE TESTAT"
-    },
-    "hookforslag": [
-      "Du som mikrodoserar magiska svampar för hjärnan, glöm inte hjärtat. 1997 drogs två bantningsmedel in i USA när läkare såg att de skadade hjärtats klaffar",
-      "Mikrodosering av magiska svampar sägs vara ofarligt. Ett bantningsmedel som fäste vid samma receptor drogs in 1997",
-      "Du tar en liten bit magisk svamp varje vecka för fokus. Ingen har kollat vad det gör med hjärtat i längden",
-      "Din mikrodos av magiska svampar träffar en receptor på hjärtklaffarna. Samma receptor fick miljoner amerikaner att sluta med ett piller",
-      "Har du mikrodoserat magiska svampar i månader? Forskare varnar för en risk som nästan ingen pratar om, och den sitter i hjärtat"
-    ],
-    "hookbetyg": {
-      "stopp": 8,
-      "varfor": "en fråga alla kan svara på, och svaret hotar något man har i kroppen"
-    },
-    "skrolltest": "Folk tar lite svamp varje vecka, ingen vet om det är ofarligt och något annat än hjärnan är i riskzonen",
-    "slides": [
-      "Skulle du våga ta lite magiska svampar varje vecka? Ingen vet om det är ofarligt, och det som oroar forskare är inte hjärnan. Det är ditt hjärta",
-      "1997 drogs två bantningsmedel in i USA. Ungefär var tredje som undersöktes hade *förändrade hjärtklaffar*\nBoven var en receptor som sitter på klaffarna",
-      "Psilocin, ämnet som svampen blir i kroppen, fäster vid *samma receptor*\nEnligt en genomgång från 2024 fäster det ännu hårdare där än där själva resan startar",
-      "Oron gäller inte en enstaka resa\nDen gäller framför allt den som tar små mängder *flera gånger i veckan*, i månader eller år",
-      "Än har inga larm kommit om skadade klaffar hos folk som mikrodoserar\nMen ingen studie har gjorts som kan *visa att det är säkert*",
-      "Vilken risk skulle *du* acceptera för något som får dig att må bättre?"
-    ],
-    "title": "🫀 Hjärtat & mikrodoseringen",
-    "caption": "🫀 Hjärtat & mikrodoseringen\n\nBantningsmedlen fenfluramin och dexfenfluramin, som ofta togs tillsammans med fentermin, hade skrivits ut på omkring 14 miljoner recept i USA sedan 1995, och mellan 1,2 och 4,7 miljoner människor beräknas ha tagit dem. I juli 1997 rapporterades 24 kvinnor med skadade hjärtklaffar, och den 15 september samma år drogs medlen tillbaka. Fram till slutet av september hade myndigheten fått in 113 fall som höll för granskning, och 27 av dem behövde opereras. I fem undersökningar med ultraljud hade sammanlagt 32,8 procent av användarna förändringar i klaffarna, och ju längre de hade tagit medlen, desto vanligare var det: 22 procent bland dem som tagit dem kortare än tre månader mot 35 procent efter minst sex månader. Förklaringen som forskarna lutar sig mot idag är receptorn 5-HT2B. Cellerna i hjärtklaffarna har gott om den, och när den stimuleras om och om igen kan cellerna föröka sig och lägga sig i klaffarna. Av samma skäl drogs Parkinsonmedlet pergolid in 2007. En genomgång från universitetet i Fribourg 2024 visar att psilocin fäster hårdare vid 5-HT2B än vid 5-HT2A, receptorn som startar själva upplevelsen, och en annan genomgång 2023 kom fram till att psilocybin, LSD, DMT, meskalin och MDMA alla kan fästa där. Ingen studie har ännu gjorts som kan svara på frågan, och forskarna skriver att risken är möjlig men att den måste undersökas. De föreslår uppehåll och att den som mikrodoserar under lång tid låter kontrollera hjärtat med ultraljud.\n\nDela med någon som mikrodoserar.\n\nKälla: CDC, MMWR 46(45), 14 november 1997; Time, Dieting Can Kill, 8 juli 1997; Rouaud, Calder & Hasler, Journal of Psychopharmacology 38(3) (2024); Tagen m.fl., Journal of Psychopharmacology 37(9) (2023)\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #välmående #hjärthälsa",
-    "bakgrund": "",
-    "bakgrund_not": "arkivstilen visar inget foto, ryan-hoffman-QbwlBlhm2Ao-unsplash.jpg lämnades tillbaka till turordningen"
+ {
+  "id": "p1_hjartklaffarna",
+  "tid": "10:00",
+  "stil": "arkiv",
+  "amne": "risk",
+  "hook": {
+   "stampel": "MYT #8",
+   "rubrik": "Vågar du ta lite *magiska svampar* flera gånger i veckan?",
+   "under": "",
+   "plats": "SCHWEIZ",
+   "ar": "2024",
+   "rad": "Ingen vet om det är ofarligt. Det som oroar forskare är inte hjärnan. Det är",
+   "dolt": "ditt hjärta",
+   "stampeltext": "OKÄND RISK",
+   "stampellogik": "Rubriken frågar om man vågar, stämpeln säger varför man borde tveka: risken är inte undersökt"
   },
-  {
-    "id": "p2_coloradoroster",
-    "tid": "17:30",
-    "stil": "bild",
-    "amne": "lag",
-    "hook": {
-      "stampel": "HISTORIA #19",
-      "rubrik": "Hade du röstat ja till *magiska svampar* om du fick chansen?",
-      "under": "1,3 miljoner människor i en amerikansk delstat gjorde det, och det ändrade vad vuxna får göra hemma"
-    },
-    "hookforslag": [
-      "Hade du röstat ja till magiska svampar om du fick chansen? 1,3 miljoner människor i en amerikansk delstat gjorde det, och det ändrade vad vuxna får göra hemma",
-      "Du kan dömas för narkotikabrott för en enda magisk svamp i Sverige. I en amerikansk delstat får vuxna ge bort dem gratis sedan 2022",
-      "Din granne i USA kan lagligt ge dig magiska svampar, så länge han inte tar betalt. I Sverige kan samma sak ge fängelse",
-      "Tycker du att vuxna ska få bestämma över magiska svampar själva? En amerikansk delstat lät folket rösta, och marginalen blev 175 000 röster",
-      "Du får inte ha en enda magisk svamp hemma i Sverige. I en amerikansk delstat röstade folket för motsatsen, men det finns en hake"
-    ],
-    "hookbetyg": {
-      "stopp": 8,
-      "varfor": "En direkt fråga om vad tittaren själv hade röstat på ett förbjudet ämne, följt av att över en miljon människor faktiskt gjorde det och att det ändrade vad som är lagligt hemma. Polariserande och svaret finns på nästa bild"
-    },
-    "skrolltest": "Skulle jag rösta ja till magiska svampar, och vad hände där folk faktiskt röstade ja? Det rör alla som har en åsikt om vad vuxna ska få göra",
-    "slides": [
-      "Hade du röstat ja till magiska svampar om du fick chansen? 1,3 miljoner människor i en amerikansk delstat gjorde det, och det ändrade vad vuxna får göra hemma",
-      "I november 2022 röstade Colorado om magiska svampar, och *53,6 procent* sa ja\nSedan dess får alla över 21 ha och använda dem, och ge bort dem utan att ta betalt",
-      "Men ingen får *sälja* dem\nDen som vill ha en guide bredvid sig går till ett center med licens från delstaten",
-      "På ett av de första centren i Denver kostar förberedelsen, själva resan och samtalet efteråt *3 500 dollar*\nOch då ingår inte svampen",
-      "I Sverige är samma svamp narkotika. Enligt lagen räcker det att *inneha eller bruka* den\nÄven ringa narkotikabrott kan ge fängelse i upp till sex månader",
-      "Vad skulle få *dig* att rösta ja eller nej om Sverige fick frågan?"
-    ],
-    "title": "🗳️ Colorado röstade ja",
-    "caption": "🗳️ Colorado röstade ja\n\nProposition 122, som förespråkarna kallade Natural Medicine Health Act, gick till folkomröstning den 8 november 2022. Den slutliga räkningen gav 1 296 992 röster för och 1 121 124 emot, alltså 53,64 mot 46,36 procent. Kampanjen för ja samlade in omkring 5,8 miljoner dollar, den för nej runt 51 000. Lagen gäller psilocybin och psilocin, men också DMT, ibogain och meskalin som inte kommer från peyote. Vuxna över 21 får använda, inneha och dela ut dem gratis, men det finns ingen laglig försäljning i butik. Den som är under 21 kan dömas för en lindrig förseelse, och straffet är högst fyra timmar gratis information eller samtal om droger. Den som tidigare dömts för eget bruk kan ansöka om att få sin dom förseglad. Bredvid det byggdes ett reglerat system där licensierade center tar emot klienter, och fram till 1 juni 2026 fick bara psilocybin och psilocin användas där. Kommunerna får inte förbjuda centren men får bestämma var och när de får ligga. Samtalen till giftinformationen om svamp ökade efter att lagarna ändrades, och i USA:s federala lag är psilocybin fortfarande i den strängaste klassen. I Sverige säger narkotikastrafflagen att den som olovligen innehar eller brukar narkotika döms för narkotikabrott till fängelse i högst tre år, och ett ringa brott ger böter eller fängelse i högst sex månader.\n\nSkriv i kommentarerna hur du hade röstat.\n\nKälla: Ballotpedia, Colorado Proposition 122 (2022); Colorado Politics, 11 november 2022; Colorado Sun, 29 maj 2025; CPR/KFF Health News, 24 mars 2025; Axios, 21 oktober 2026; Narkotikastrafflag (1968:64) 1 och 2 §§\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykiskhälsa #svensklag",
-    "bakgrund": "marek-piwnicki-nnShHKOHvKA-unsplash.jpg"
+  "hookforslag": [
+   "Du som mikrodoserar magiska svampar för hjärnan, glöm inte hjärtat. 1997 drogs två bantningsmedel in i USA när läkare såg att de skadade hjärtats klaffar",
+   "Mikrodosering av magiska svampar sägs vara ofarligt. Ett bantningsmedel som fäste vid samma receptor drogs in 1997",
+   "Du tar en liten bit magisk svamp varje vecka för fokus. Ingen har kollat vad det gör med hjärtat i längden",
+   "Din mikrodos av magiska svampar träffar en receptor på hjärtklaffarna. Samma receptor fick miljoner amerikaner att sluta med ett piller",
+   "Har du mikrodoserat magiska svampar i månader? Forskare varnar för en risk som nästan ingen pratar om, och den sitter i hjärtat"
+  ],
+  "hookbetyg": {
+   "stopp": 8,
+   "varfor": "en fråga alla kan svara på, och svaret hotar något man har i kroppen"
   },
-  {
-    "id": "p3_utfryst",
-    "tid": "19:00",
-    "stil": "enkel",
-    "amne": "hjarna",
-    "hook": {
-      "stampel": "HJÄRNAN #13",
-      "rubrik": "Du blir utfryst av gänget och det gör ont på riktigt",
-      "under": "Forskare frös medvetet ut folk som fått ämnet i magiska svampar och tittade in i hjärnan"
-    },
-    "hookforslag": [
-      "Du blir utfryst av gänget och det gör ont på riktigt. Forskare frös medvetet ut folk som fått ämnet i magiska svampar och tittade in i hjärnan",
-      "Att bli bortvald gör lika ont varje gång. Forskare gav folk magiska svampars ämne och lät dem bli utfrysta i ett spel",
-      "Din kropp reagerar på att bli utfryst som på smärta. I Zürich testade forskare vad magiska svampar gör med just den smärtan",
-      "Har du blivit lämnad utanför och känt det i magen i flera dagar? Ett experiment med magiska svampar mätte var det sitter",
-      "Du kan inte sluta tänka på den som ignorerade dig. Forskare såg att ämnet i magiska svampar påverkar just den delen av hjärnan"
-    ],
-    "hookbetyg": {
-      "stopp": 8,
-      "varfor": "Alla har blivit utfrysta någon gång och vet att det gör ont, och att forskare gjorde det med flit mot folk på magiska svampar är oväntat och får en att vilja veta vad hjärnan gjorde"
-    },
-    "skrolltest": "Att bli utfryst gör ont, och forskare testade vad magiska svampar gör med den smärtan. Det rör alla som någon gång blivit lämnade utanför",
-    "slides": [
-      "Du blir utfryst av gänget och det gör ont på riktigt. Forskare frös medvetet ut folk som fått ämnet i magiska svampar och tittade in i hjärnan",
-      "21 friska personer i Zürich fick psilocybin ena gången och placebo den andra, utan att veta vilket\nSedan spelade de ett bollspel på en skärm inne i hjärnskannern",
-      "Plötsligt slutade de andra spelarna passa till dem\nPå placebo kände de sig tydligt utfrysta. På psilocybin kändes det *klart mindre*",
-      "De märkte lika väl att de blev bortvalda\nMen i en del av hjärnan som reagerar på socialt avvisande blev aktiviteten *lägre*",
-      "Forskarna tror att det kan vara en nyckel vid *depression*\nDär gör avvisande från andra ofta extra ont",
-      "När kände du dig senast utfryst, och var i kroppen satt det?"
-    ],
-    "title": "🧠 Utfryst på psilocybin",
-    "caption": "🧠 Utfryst på psilocybin\n\nStudien gjordes vid Universitetet i Zürich och publicerades i PNAS 2016 av Katrin Preller, Franz Vollenweider och kollegor. Den var dubbelblind och slumpad, och varje deltagare var sin egen kontroll: en gång psilocybin, en gång placebo. Spelet heter Cyberball och används för att mäta hur människor upplever att bli uteslutna. På en skala från 1 till 9 låg känslan av att vara utesluten på 5,1 efter placebo och 3,1 efter psilocybin. Självkänslan, känslan av att höra till och antalet passningar de minns att de fick skilde sig inte, och forskarna skriver att svampens ämne verkar dämpa själva smärtan utan att ta bort medvetenheten om att man blivit utfryst. Skannern visade lägre aktivitet i främre delen av gördelvindlingen, ett område som kopplas till social smärta, och i mellersta pannvindlingen. Effekten hängde ihop med förändringar i ämnet aspartat, och forskarna tror att hjärnans glutamatsystem är inblandat. De som kände sig mest ett med omgivningen hade också störst förändring. Det övre blodtrycket steg från i snitt 115 till 132 under försöket. Vollenweider sa att minskad psykisk smärta och rädsla kan underlätta relationen mellan terapeut och patient, och att resultaten kan hjälpa till att ta fram bättre behandling vid tillstånd där man reagerar extra starkt på att bli avvisad, som depression.\n\nFölj för mer om vad som händer i hjärnan.\n\nKälla: Preller m.fl., Effects of serotonin 2A/1A receptor stimulation on social exclusion processing, PNAS 113(18) (2016); Universitetet i Zürich, pressmeddelande april 2016\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykologi #hjärnan",
-    "bakgrund": "jake-weirick-U7C1eoN8x04-unsplash.jpg"
-  }
+  "skrolltest": "Folk tar lite svamp flera gånger i veckan, ingen vet om det är ofarligt och något annat än hjärnan är i riskzonen",
+  "slides": [
+   "Vågar du ta lite magiska svampar flera gånger i veckan? Ingen vet om det är ofarligt. Det som oroar forskare är inte hjärnan. Det är ditt hjärta",
+   "Det har hänt förut. 1997 drogs två bantningsmedel in i USA, och ungefär var tredje som undersöktes hade *läckande hjärtklaffar*\nMisstankarna riktas mot en receptor som sitter på klaffarna",
+   "Psilocin, det som svampens ämne blir i kroppen, fäster vid *samma receptor*\nEnligt en genomgång från 2024 fäster det ännu hårdare där än där själva resan startar",
+   "Oron gäller inte en enstaka resa\nDen gäller framför allt den som tar små mängder *flera gånger i veckan*, vecka efter vecka",
+   "Fram till 2023 fanns inga rapporter om skadade klaffar hos folk som mikrodoserar\nMen ingen studie har gjorts som kan *visa att det är säkert*",
+   "Hur säkert skulle något behöva vara för att *du* skulle våga?"
+  ],
+  "title": "🫀 Hjärtat & mikrodoseringen",
+  "caption": "🫀 Hjärtat & mikrodoseringen\n\nBantningsmedlen fenfluramin och dexfenfluramin, som ofta togs tillsammans med fentermin, hade skrivits ut på omkring 14 miljoner recept i USA sedan 1995, och mellan 1,2 och 4,7 miljoner människor beräknas ha tagit dem. I juli 1997 rapporterades 24 kvinnor med skadade hjärtklaffar, och den 15 september samma år drogs medlen tillbaka. Fram till slutet av september hade myndigheten fått in 113 fall som höll för granskning, och 27 av dem behövde opereras. I fem undersökningar med ultraljud hade sammanlagt 32,8 procent av användarna läckande klaffar, och vanligast var det hos dem som hade tagit medlen i minst sex månader, 35 procent. Förklaringen som forskarna lutar sig mot idag är receptorn 5-HT2B. Cellerna i hjärtklaffarna har gott om den, och när den stimuleras om och om igen kan cellerna föröka sig så att klaffarna blir tjockare och stelare. Av samma skäl drogs Parkinsonmedlet pergolid in i USA 2007. En genomgång från universitetet i Fribourg 2024 visar att psilocin fäster hårdare vid 5-HT2B än vid 5-HT2A, receptorn som startar själva upplevelsen, och en annan genomgång 2023 kom fram till att psilocybin, LSD, DMT, meskalin och MDMA alla kan fästa där. Ingen studie har ännu gjorts som kan svara på frågan, och forskarna skriver att risken är möjlig men att den måste undersökas. De vill att framtida studier lägger in uppehåll och följer deltagarnas hjärtan med ultraljud.\n\nDela med någon som mikrodoserar.\n\nKälla: CDC, MMWR 46(45), 14 november 1997; Time, Dieting Can Kill, 8 juli 1997; Rouaud, Calder & Hasler, Journal of Psychopharmacology 38(3) (2024); Tagen m.fl., Journal of Psychopharmacology 37(9) (2023); AVMA, juni 2007\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #välmående #hjärthälsa",
+  "bakgrund": "",
+  "bakgrund_not": "arkivstilen visar inget foto, ryan-hoffman-QbwlBlhm2Ao-unsplash.jpg lämnades tillbaka till turordningen",
+  "kallor": [
+   "https://www.cdc.gov/mmWR/preview/mmwrhtml/00049815.htm",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10944580",
+   "https://unlimitedsciences.org/wp-content/uploads/2024/01/tagen-et-al-2023-the-risk-of-chronic-psychedelic-and-mdma-microdosing-for-valvular-heart-disease.pdf",
+   "https://time.com/archive/6930485/dieting-can-kill/",
+   "https://www.avma.org/javma-news/2007-06-01/fda-announces-voluntary-withdrawal-pergolide"
+  ]
+ },
+ {
+  "id": "p2_coloradoroster",
+  "tid": "17:30",
+  "stil": "bild",
+  "amne": "lag",
+  "hook": {
+   "stampel": "HISTORIA #19",
+   "rubrik": "Hade du röstat ja till *magiska svampar* om du fick chansen?",
+   "under": "1,3 miljoner människor i en amerikansk delstat gjorde det, och nu får vuxna ha svampen hemma"
+  },
+  "hookforslag": [
+   "Hade du röstat ja till magiska svampar om du fick chansen? 1,3 miljoner människor i en amerikansk delstat gjorde det, och det ändrade vad vuxna får göra hemma",
+   "Du kan dömas för narkotikabrott för en enda magisk svamp i Sverige. I en amerikansk delstat får vuxna ge bort dem gratis sedan 2022",
+   "Din granne i USA kan lagligt ge dig magiska svampar, så länge han inte tar betalt. I Sverige kan samma sak ge fängelse",
+   "Tycker du att vuxna ska få bestämma över magiska svampar själva? En amerikansk delstat lät folket rösta, och marginalen blev 175 000 röster",
+   "Du får inte ha en enda magisk svamp hemma i Sverige. I en amerikansk delstat röstade folket för motsatsen, men det finns en hake"
+  ],
+  "hookbetyg": {
+   "stopp": 8,
+   "varfor": "En direkt fråga om vad tittaren själv hade röstat på ett förbjudet ämne, följt av att över en miljon människor faktiskt gjorde det och att det ändrade vad som är lagligt hemma. Polariserande och svaret finns på nästa bild"
+  },
+  "skrolltest": "Skulle jag rösta ja till magiska svampar, och vad hände där folk faktiskt röstade ja? Det rör alla som har en åsikt om vad vuxna ska få göra",
+  "slides": [
+   "Hade du röstat ja till magiska svampar om du fick chansen? 1,3 miljoner människor i en amerikansk delstat gjorde det, och nu får vuxna ha svampen hemma",
+   "I november 2022 röstade Colorado om magiska svampar, och 53,6 procent sa ja\nSedan dess får alla som fyllt 21 ha och använda dem, och ge bort dem utan att ta betalt",
+   "Men de får inte säljas i butik\nDen som vill ha en guide bredvid sig går till ett center med licens från delstaten",
+   "På ett av de första centren i Denver kostade förberedelsen, själva resan och samtalet efteråt 3 500 dollar 2025\nOch då ingick inte svampen",
+   "I Sverige är magiska svampar narkotika. Enligt lagen räcker det att inneha eller bruka dem\nÄven ringa narkotikabrott kan ge fängelse i upp till sex månader",
+   "Vad skulle få *dig* att rösta ja eller nej om Sverige fick frågan?"
+  ],
+  "title": "🏠 Svampen hemma i Colorado",
+  "caption": "🏠 Svampen hemma i Colorado\n\nProposition 122, som förespråkarna kallade Natural Medicine Health Act, gick till folkomröstning den 8 november 2022. Den slutliga räkningen gav 1 296 992 röster för och 1 121 124 emot, alltså 53,64 mot 46,36 procent. Lagen gäller psilocybin och psilocin, men också DMT, ibogain och meskalin som inte kommer från peyote. Den som har fyllt 21 får använda, inneha och dela ut dem gratis. De får inte säljas i butik, bara användas hos centren med licens. Den som är under 21 kan dömas för en lindrig förseelse, och straffet är högst fyra timmar gratis information eller samtal om droger. Den som tidigare dömts för eget bruk kan ansöka om att få domen dold i registret. Bredvid det byggdes ett reglerat system där licensierade center tar emot klienter, och fram till 1 juni 2026 fick bara psilocybin och psilocin användas där. Därefter kan delstaten lägga till fler ämnen. Kommunerna får inte förbjuda centren men får bestämma var och när de får ligga. Samtalen till giftinformationen om svamp ökade efter att lagarna ändrades, och i USA:s federala lag är psilocybin fortfarande i den strängaste klassen. I Sverige säger narkotikastrafflagen att den som olovligen innehar eller brukar narkotika döms för narkotikabrott till fängelse i högst tre år, och ett ringa brott ger böter eller fängelse i högst sex månader.\n\nSkriv i kommentarerna hur du hade röstat.\n\nKälla: Ballotpedia, Colorado Proposition 122 (2022); Colorado Politics, 11 november 2022; Colorado Sun, 29 maj 2025; CPR/KFF Health News, 24 mars 2025; Axios, 21 oktober 2026; Narkotikastrafflag (1968:64) 1 och 2 §§\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykiskhälsa #svensklag",
+  "bakgrund": "marek-piwnicki-nnShHKOHvKA-unsplash.jpg",
+  "kallor": [
+   "https://ballotpedia.org/Colorado_Proposition_122,_Decriminalization_and_Regulated_Access_Program_for_Certain_Psychedelic_Plants_and_Fungi_Initiative_(2022)",
+   "https://coloradosun.com/2025/05/29/psilocybin-healing-industry-colorado-regulations/",
+   "https://www.cpr.org/2025/03/24/the-colorado-psychedelic-mushroom-experiment-has-arrived/",
+   "https://dpo.colorado.gov/NaturalMedicine/Implementation",
+   "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/narkotikastrafflag-196864_sfs-1968-64/"
+  ]
+ },
+ {
+  "id": "p3_utfryst",
+  "tid": "19:00",
+  "stil": "enkel",
+  "amne": "hjarna",
+  "hook": {
+   "stampel": "HJÄRNAN #13",
+   "rubrik": "Gör det mindre ont att bli utfryst om du tagit magiska svampar?",
+   "under": "Forskare gav folk ämnet i svamparna och lät dem sedan bli bortvalda med flit"
+  },
+  "hookforslag": [
+   "Du blir utfryst av gänget och det gör ont på riktigt. Forskare frös medvetet ut folk som fått ämnet i magiska svampar och tittade in i hjärnan",
+   "Att bli bortvald gör lika ont varje gång. Forskare gav folk magiska svampars ämne och lät dem bli utfrysta i ett spel",
+   "Din kropp reagerar på att bli utfryst som på smärta. I Zürich testade forskare vad magiska svampar gör med just den smärtan",
+   "Har du blivit lämnad utanför och känt det i magen i flera dagar? Ett experiment med magiska svampar mätte var det sitter",
+   "Du kan inte sluta tänka på den som ignorerade dig. Forskare såg att ämnet i magiska svampar påverkar just den delen av hjärnan"
+  ],
+  "hookbetyg": {
+   "stopp": 8,
+   "varfor": "Alla har blivit utfrysta någon gång och vet att det gör ont, och att forskare gjorde det med flit mot folk på magiska svampar är oväntat och får en att vilja veta vad hjärnan gjorde"
+  },
+  "skrolltest": "Gör det mindre ont att bli lämnad utanför om man tagit magiska svampar? Alla har blivit bortvalda någon gång",
+  "slides": [
+   "Gör det mindre ont att bli utfryst om du tagit magiska svampar? Forskare gav folk ämnet i svamparna och lät dem sedan bli bortvalda med flit",
+   "21 friska personer i Zürich fick psilocybin ena gången och placebo den andra, utan att veta vilket\nSedan spelade de ett bollspel på en skärm inne i hjärnskannern",
+   "Plötsligt slutade de andra spelarna passa till dem\nPå placebo kände de sig utfrysta. På psilocybin kändes det klart mindre",
+   "De märkte lika väl att de blev bortvalda\nMen i en del av hjärnan som reagerar på socialt avvisande blev aktiviteten lägre",
+   "Och medspelarna? De fanns inte på riktigt, en dator styrde dem\nForskarna hoppas att svaren kan ge ledtrådar om depression, men alla som testades var friska",
+   "När kände du dig senast utfryst?"
+  ],
+  "title": "🧠 Utfryst på psilocybin",
+  "caption": "🧠 Utfryst på psilocybin\n\nStudien gjordes vid Universitetet i Zürich och publicerades i PNAS 2016 av Katrin Preller, Franz Vollenweider och kollegor. Den var dubbelblind och slumpad, och varje deltagare var sin egen kontroll: en gång psilocybin, en gång placebo. Spelet heter Cyberball och används för att mäta hur människor upplever att bli uteslutna. Deltagarna trodde att de spelade mot riktiga människor, men en dator styrde de andra. På en skala från 1 till 9 låg känslan av att vara utesluten på 5,1 efter placebo och 3,1 efter psilocybin. Självkänslan, känslan av att höra till och antalet passningar de mindes att de fick skilde sig inte säkert, och forskarna skriver att svampens ämne verkar dämpa själva smärtan utan att ta bort medvetenheten om att man blivit utfryst. Skannern visade lägre aktivitet i främre delen av gördelvindlingen, ett område som kopplas till social smärta, och i mellersta pannvindlingen. Effekten hängde ihop med förändringar i ämnet aspartat, och forskarna gissar att hjärnans glutamatsystem är inblandat. De som kände sig mest ett med omgivningen hade också störst förändring. Det övre blodtrycket låg på i snitt 132 efter psilocybin mot 115 efter placebo. Vollenweider sa att minskad psykisk smärta och rädsla kan underlätta relationen mellan terapeut och patient, och att resultaten kan hjälpa till att ta fram bättre behandling vid tillstånd där man reagerar extra starkt på att bli avvisad, som depression.\n\nFölj för mer om vad som händer i hjärnan.\n\nKälla: Preller m.fl., Effects of serotonin 2A/1A receptor stimulation on social exclusion processing, PNAS 113(18) (2016); Universitetet i Zürich, pressmeddelande april 2016\n\n#psykedeliskforskning #neurovetenskap #personligutveckling #psykologi #hjärnan",
+  "bakgrund": "jake-weirick-U7C1eoN8x04-unsplash.jpg",
+  "kallor": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4983864",
+   "https://www.eurekalert.org/news-releases/900556"
+  ]
+ }
 ]
