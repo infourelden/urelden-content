@@ -234,7 +234,7 @@ def bild_hook(bg, h):
     d = ImageDraw.Draw(img); y += 30
     for l in ulines:
         d.text((80, y), plain(l), font=uf, fill=(255, 255, 255)); y += 66
-    logo(d, img, 80, topp - LOGO_LUFT - 2, 40, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, topp - LOGO_LUFT + 2, 36, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -264,7 +264,7 @@ def bild_slide(bg, text, nr, tot):
             y += lh
         y += int(f.size * 0.66)
     d = ImageDraw.Draw(img)
-    logo(d, img, 80, topp - LOGO_LUFT - 10, 36, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, topp - LOGO_LUFT - 4, 32, (255, 255, 255), FL_CREAM)
     return img
 
 
