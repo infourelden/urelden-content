@@ -36,6 +36,11 @@ def tt(size, w=700, wdth=100):
     return vfont(TT, size, wght=w, wdth=wdth, opsz=min(size, 72))
 
 
+def an(size, w=700):
+    """Rubriker och text i bild och arkiv: Archivo Narrow, valt av Toni 2027-01-02 ("den andas"). Loggan har ett eget typsnitt (Rozha One)."""
+    return ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", f"ArchivoNarrow-{w}.ttf"), int(size))
+
+
 def fr(size, w=500, ital=False):
     return vfont(FR, size, wght=w, opsz=144 if size > 60 else size, SOFT=0, WONK=1 if ital else 0)
 
@@ -160,6 +165,12 @@ def paras_fit(text, make, maxw, max_h, start, lh_k=1.42, gap_k=0.6):
         blocks = [wrap(p, f, maxw) for p in text.split("\n")]
         h = sum(len(b) for b in blocks) * lh + (len(blocks) - 1) * int(s * gap_k)
         if h <= max_h:
+            for i, p in enumerate(text.split("\n")):            # inget ensamt ord sist (2027-01-02)
+                w_ = maxw
+                while len(blocks[i]) > 1 and len(blocks[i][-1]) == 1 and w_ > maxw * 0.72:
+                    w_ -= 15; ny = wrap(p, f, w_)
+                    if len(ny) > len(blocks[i]): break
+                    if len(ny[-1]) > 1: blocks[i] = ny; break
             return f, lh, blocks, h
         s -= 2
     return f, lh, blocks, h
@@ -170,24 +181,60 @@ def sidnr(d, nr, tot, col, x=80, y=175):
 
 
 # ================= A: RUBRIKEN PÅ BILDEN =================
+# ================= LAPP OCH PIL =================
+def _penna(img, pts, fill, w, seed=1, jit=2.2):
+    """tuschdrag med ojämn bredd"""
+    import math
+    r = random.Random(seed); S = 2; m = Image.new("L", (img.width * S, img.height * S), 0); d = ImageDraw.Draw(m); n = len(pts)
+    for i, (x, y) in enumerate(pts):
+        ww = w * (.72 + .28 * math.sin(i * .09 + seed)) * (.6 + .4 * min(1, (n - i) / (n * .18))) + r.uniform(-.5, .5)
+        x += math.sin(i * .07 + seed) * jit; y += math.cos(i * .05 + seed) * jit
+        d.ellipse([(x - ww / 2) * S, (y - ww / 2) * S, (x + ww / 2) * S, (y + ww / 2) * S], fill=255)
+    lag = Image.new("RGBA", img.size, fill + (255,)); lag.putalpha(m.resize(img.size, Image.LANCZOS)); img.alpha_composite(lag)
+
+
+def pil(img, a, b, c, d, fill, w, s=54):
+    import math
+    P = [tuple((1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k] for k in (0, 1)) for t in [i / 260 for i in range(261)]]
+    _penna(img, P, fill, w); v = math.atan2(d[1] - P[-30][1], d[0] - P[-30][0])
+    for o in (2.5, -2.5): _penna(img, [(d[0] + math.cos(v + o) * s * t / 40, d[1] + math.sin(v + o) * s * t / 40) for t in range(41)], fill, w, 3, .6)
+
+
+def klisterlapp(img, x, y, rader=(("DIN", 60, 40), ("TUR", 90, 165)), w=360, h=300, farg=(250, 222, 92), ang=5):
+    import numpy as np
+    f = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "PermanentMarker-400.ttf"), 118); r = np.random.RandomState(3)
+    P = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0)); _hand(P, 20, 20, 20 + w, 20 + h, farg + (255,), 1.4, 3)
+    a = np.asarray(P).astype(float).copy(); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    n = np.asarray(Image.fromarray((r.rand(a.shape[0] // 40 + 2, a.shape[1] // 40 + 2) * 255).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.BICUBIC), float) / 255 - .5
+    a[..., :3] *= (1.03 - .10 * (yy / a.shape[0]) ** 2.2 + .05 * (xx / a.shape[1] - .5) + n * .045 - .07 * np.exp(-((yy - 26) / 26.) ** 2))[..., None]
+    P = Image.fromarray(a.clip(0, 255).astype("uint8"))
+    for t, lx, ly in rader:
+        b = f.getbbox(t); l = Image.new("RGBA", (b[2] - b[0] + 12, b[3] - b[1] + 12), (0, 0, 0, 0)); ImageDraw.Draw(l).text((6 - b[0], 6 - b[1]), t, font=f, fill=(26, 26, 30)); P.alpha_composite(l.rotate(4, expand=True, resample=Image.BICUBIC), (lx, ly))
+    P = P.rotate(ang, expand=True, resample=Image.BICUBIC); al = P.split()[3]
+    for o, dx, dy, bl in ((.45, 4, 8, 7), (.35, 10, 26, 20)):
+        m = Image.new("L", img.size, 0); m.paste(al.point(lambda v: int(v * o)), (int(x + dx), int(y + dy))); s = Image.new("RGBA", img.size, (0, 0, 0, 0)); s.putalpha(m.filter(ImageFilter.GaussianBlur(bl))); img.alpha_composite(s)
+    img.alpha_composite(P, (int(x), int(y)))
+
+
+# ================= A: RUBRIKEN PÅ BILDEN =================
 def bild_hook(bg, h):
     img = ImageEnhance.Brightness(bg).enhance(0.8).convert("RGBA")
     img = grad(img, 0, 1500, 0, 210)      # börjar på 0 överst, annars syns en hård kant (2027-01-02)
-    f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], 840, 4, 124, 84)
+    f = fit_font(lambda s: an(s), h["rubrik"], 840, 4, 150, 92)
     lines = wrap(h["rubrik"], f, 840)
     lh = int(f.size * 1.17)      # så att j och g inte nuddar den röda rutan under (Granskaren 2027-01-02)
-    uf = tt(46, 500)
+    uf = an(52, 500)
     uw = 840
     ulines = wrap(h.get("under", ""), uf, uw) if h.get("under") else []
     while len(ulines) > 1 and len(ulines[-1]) == 1 and uw > 560:
         uw -= 30; ulines = wrap(h.get("under", ""), uf, uw)
-    y = BOTTOM - 20 - lh * len(lines) - 60 * len(ulines) - 40
+    y = BOTTOM - 20 - lh * len(lines) - 66 * len(ulines) - 40
     d = ImageDraw.Draw(img); topp = y
     y = draw_lines(img, lines, f, 80, y, (255, 255, 255), lh, ("box", RED, (255, 255, 255)))
     d = ImageDraw.Draw(img); y += 30
     for l in ulines:
-        d.text((80, y), plain(l), font=uf, fill=(255, 255, 255)); y += 60
-    logo(d, img, 80, topp - LOGO_LUFT + 6, 34, (255, 255, 255), FL_CREAM)
+        d.text((80, y), plain(l), font=uf, fill=(255, 255, 255)); y += 66
+    logo(d, img, 80, topp - LOGO_LUFT - 2, 40, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -195,28 +242,29 @@ def bild_fraga(bg, text):
     """Sista sliden när den är en fråga (Toni 2026-12-27): ska bryta mönstret så att tittaren stannar och tänker ut
     ett svar. Fotot är skarpt och mörkt, frågan är stor utan svarta rutor och nyckelorden ligger i en gul ruta."""
     img = ImageEnhance.Color(ImageEnhance.Brightness(bg).enhance(0.40)).enhance(0.55).convert("RGBA")
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 900, 92), 840, 720, 118, 1.16, 0.4)
-    y = (HUVUD + 90 + BOTTOM - th) / 2 - 30; topp = y
-    for b in blocks:
-        y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh, ("box", RED, (255, 255, 255))) + int(f.size * 0.4)
-    logo(ImageDraw.Draw(img), img, 80, topp - LOGO_LUFT + 10, 30, (255, 255, 255), FL_CREAM)
+    f, lh, blocks, th = paras_fit(text.replace("*", ""), lambda s: an(s), 840, 640, 128, 1.17, 0.4)
+    topp = max(HUVUD + 400, (HUVUD + 400 + BOTTOM - th) / 2 - 20); y = topp
+    for b in blocks: y = draw_lines(img, b, f, 80, y, (255, 255, 255), lh) + int(f.size * 0.4)
+    # DIN TUR på en gul klisterlapp, tuschpil ner till frågan (Toni 2027-01-02, i stället för den röda ovala fliken)
+    dl = 80 + f.getlength(plain(blocks[0][0])); px = min(830, max(620, dl - 90))
+    klisterlapp(img, 72, topp - 405); pil(img, (478, topp - 245), (640, topp - 268), (px + 42, topp - 170), (px, topp - 22), (255, 255, 255), 15, 54)
     return img
 
 
 def bild_slide(bg, text, nr, tot):
     if nr == tot and text.strip().endswith("?"): return bild_fraga(bg, text)
     img = ImageEnhance.Brightness(bg).enhance(0.62).filter(ImageFilter.GaussianBlur(3)).convert("RGBA")
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 700), 840, 1000, 64, 1.5, 0.66)
-    y = (TOP + 80 + BOTTOM - th) / 2; topp = y
+    f, lh, blocks, th = paras_fit(text, lambda s: an(s, 600), 840, 1000, 70, 1.46, 0.6)
+    y = int((TOP + 80 + BOTTOM - th) / 2); topp = y
     for b in blocks:
         for line in b:
             lw = f.getlength(plain(line))
-            aa_rrect(img, (62, y - 4, 98 + lw, y + f.size * 1.34), 14, fill=(0, 0, 0, 190))
-            draw_lines(img, [line], f, 80, y + 4, (255, 255, 255), lh)
+            aa_rrect(img, (62, y - 4, 98 + lw, y - 4 + lh), 14, fill=(0, 0, 0, 190))
+            draw_lines(img, [line], f, 80, y - 5, (255, 255, 255), lh)
             y += lh
         y += int(f.size * 0.66)
     d = ImageDraw.Draw(img)
-    logo(d, img, 80, topp - LOGO_LUFT, 30, (255, 255, 255), FL_CREAM)
+    logo(d, img, 80, topp - LOGO_LUFT - 10, 36, (255, 255, 255), FL_CREAM)
     return img
 
 
@@ -426,7 +474,7 @@ def arkiv_slide(bg, h, text, nr, tot, reveal=False):
     if reveal:
         rad(y - 86)
         y = typed(img, h["rad"], h["dolt"], y, 54, True) + 90
-    f, lh, blocks, th = paras_fit(text, lambda s: tt(s, 600), RIGHT - 80, BOTTOM - y - (60 if reveal else 0), 68 if reveal else 72, 1.36, 0.55)
+    f, lh, blocks, th = paras_fit(text, lambda s: an(s, 600), RIGHT - 80, BOTTOM - y - (60 if reveal else 0), 74 if reveal else 80, 1.32, 0.55)
     if not reveal: y = max(550, (TOP + 140 + BOTTOM - th) / 2 - 40); rad(y - 86)
     for b in blocks:
         y = draw_lines(img, b, f, 80, y, INK, lh, ("marker", (255, 214, 92))) + int(f.size * 0.55)

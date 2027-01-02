@@ -54,9 +54,12 @@ LOGO_TEXT = "UR ELDEN"
 LOGO_EM = dict(track=0.18, flame_h=0.825, flame_lift=0.023, gap=0.735)
 
 
+# 2027-01-02: Toni valde Rozha One till loggan i stället för Fraunces. Tunnare hårstreck, därför lite större och tätare.
+LOGO_EM = dict(track=0.10, flame_h=0.86, flame_lift=0.0, gap=0.30)
+
+
 def _logo_font(h):
-    fs = int(round(h * 0.78))
-    return vfont(FR, fs, wght=400, opsz=20, SOFT=0, WONK=1)
+    return ImageFont.truetype(os.path.join(HERE, "fonts", "RozhaOne-400.ttf"), int(round(h * 1.02)))
 
 
 def logo_width(h):
