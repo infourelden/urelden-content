@@ -661,7 +661,8 @@
   "HJÄRNAN": 13,
   "UPPLEV": 2
  },
- "forbokat": {
+ "forbokat": {},
+ "pausade_klipp": {
   "2027-01-02": [
    {
     "tid": "15:00",
