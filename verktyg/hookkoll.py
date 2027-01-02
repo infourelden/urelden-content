@@ -205,8 +205,8 @@ def kolla(pj):
                 fel.append(f"{pid}: det kan vara vilken svamp som helst, skriv magiska svampar, psykedelisk svamp eller liknande")
             if not re.search(r"\b(du|dig|din|ditt|dina|man|någon|folk|alla|ingen|jag|svensk\w*|sverige\w*)\b", alltsammans.lower()):
                 fel.append(f"{pid}: inget på första sliden rör tittaren")
-            if not str(p.get("framlingstest") or "").strip():
-                fel.append(f"{pid}: saknar \"framlingstest\": vad en 25-åring som aldrig sett kanalen förstår på två sekunder, och varför det rör honom eller henne")
+            if not str(p.get("skrolltest") or "").strip():
+                fel.append(f"{pid}: saknar \"skrolltest\": vad en 25-åring som aldrig sett kanalen förstår på två sekunder, och varför det rör honom eller henne")
             # Toni 2026-12-31: en mening på första sliden får aldrig bara dö, tittaren ska se att den fortsätter
             for falt in ("rubrik", "under"):
                 sista = (str(h.get(falt, "")).replace("*", "").split() or [""])[-1].lower()
