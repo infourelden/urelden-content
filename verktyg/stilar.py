@@ -128,7 +128,7 @@ def draw_lines(img, lines, font, x, y, color, lh, hl=None):
                     _hand(img, cx - pad, y + font.size * 0.1, cx + sw + pad, y + asc + desc * 0.5, hl[1] + (255,), font.size * 0.028, s)
                     col = hl[2]
                 else:
-                    _hand(img, cx - 9, y + asc * 0.42, cx + sw + 11, y + asc + desc * 0.3, hl[1] + (205,), font.size * 0.05, s)
+                    _hand(img, cx - 5, y + asc * 0.42, cx + sw + 11, y + asc + desc * 0.3, hl[1] + (205,), font.size * 0.05, s)
                     col = color
                 text.append((cx, y, s, col))
                 cx += sw + sp + (font.size * 0.09 if hl[0] == "box" else 0); i = j
@@ -310,7 +310,7 @@ def paper_bg(seed="", nr=1):
     img = Image.fromarray(a.clip(0, 255).astype("uint8")).convert("RGBA"); d = ImageDraw.Draw(img, "RGBA")
     for _ in range(95):                                    # damm och prickar från kopiatorn
         px, py, s = rs.randint(0, W), rs.randint(0, H), rs.choice([1, 1, 2, 2, 3])
-        if 64 < px < 960 and 330 < py < 1480: continue      # aldrig i texten, där ser en prick ut som ett skiljetecken
+        if 36 < px < 1010 and 330 < py < 1500: continue      # aldrig i texten, där ser en prick ut som ett skiljetecken
         d.ellipse([px, py, px + s, py + s], fill=(40, 40, 42, int(rs.randint(60, 170))))
     return img
 
@@ -368,7 +368,7 @@ def ram(img, h, x, y, w, ang):
 
 
 def arkiv_header(d, h, size=36, y=464):
-    d.text((80, y), f"Ur Eldens arkiv, {h['plats'].capitalize()} {h['ar']}", font=mono(size), fill=SEPIA)
+    d.text((80, y), "Ur Eldens arkiv", font=mono(size), fill=SEPIA)
 
 
 def typed(img, rad, dolt, y, size, reveal):
