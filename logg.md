@@ -417,3 +417,4 @@
 - Zernio: 6b380d7edcdd59f1253acff9 (10:00), 6b380db2dcdd59f1253ad0d6 (17:30), 6b380dc5a18712c48bbb243c (19:00).
 - Bakgrund: arkivstilen visar inget foto när psykedeliska/ är tom, så ryan-hoffman reserverades men syntes inte. Den lämnades tillbaka i turordningen i stället för att raderas. marek-piwnicki och jake-weirick använda och borttagna. Bakgrunder kvar: 98.
 - Research: hämtning av adresser som inte kommit från en sökning blockeras i den här miljön (permissionsfrågan obesvarad), så alla källor söktes fram först. Linköpingsfallet (Corren, svampar som växte i polisens förvar) valdes bort som lagpost: artiklarna anger 83 g respektive drygt 70 g, domen gick inte att läsa, och berättelsen kunde få det att låta farligt att ringa 112.
+- 2 jan 02:30: bild-stilen hade en hård skuggkant i överkanten på första sliden (toningen började mitt i bilden). Rättad i stilar.py, dagens 17:30 (Colorado) fick ny första bild (01b.jpg). Gäller hela testet från dag 1.

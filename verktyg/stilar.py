@@ -154,7 +154,7 @@ def sidnr(d, nr, tot, col, x=80, y=175):
 # ================= A: RUBRIKEN PÅ BILDEN =================
 def bild_hook(bg, h):
     img = ImageEnhance.Brightness(bg).enhance(0.8).convert("RGBA")
-    img = grad(img, 250, 1500, 40, 210)
+    img = grad(img, 0, 1500, 0, 210)      # börjar på 0 överst, annars syns en hård kant (2027-01-02)
     f = fit_font(lambda s: tt(s, 900, 92), h["rubrik"], 840, 4, 124, 84)
     lines = wrap(h["rubrik"], f, 840)
     lh = int(f.size * 1.11)
