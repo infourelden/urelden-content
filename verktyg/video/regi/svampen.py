@@ -157,10 +157,11 @@ def ruta(c, t):
         for i in range(70): v = (R.random() + (t - TT[5]) * R.uniform(.35, .6)) % 1; x = (R.uniform(-100, W + 100) + 90 * math.sin(t * 2 + i) - 120 * v); y = 380 + (GY - 380) * v; f = mix((226, 130, 66), (248, 248, 252), sn); c.save(); c.translate(x, y); c.rotate(t * 3 + i); c.scale(1, mix((.45,), (1,), sn)[0]); c.arc(0, 0, R.uniform(5, 11), 0, 7); c.restore(); fyll(c, f, a * .9)
     g = C.LinearGradient(0, 0, 0, 620); g.add_color_stop_rgba(0, .05, .07, .12, .55); g.add_color_stop_rgba(.6, .05, .07, .12, .30); g.add_color_stop_rgba(1, .05, .07, .12, 0); c.set_source(g); c.rectangle(0, 0, W, 620); c.fill()
     def rad(i, j, r, st=86, d=.1, mk=GL): t0, t1 = TT[i], TT[j] if j < len(TT) else 99; a = (1. if i == 0 else mj((t - t0 - d) / .35)) * (1 - mj((t - t1 + .25) / .25)); a > .01 and block(c, r, 270, st, 1.16, namn=K, farg=CR, mark=mk, a=a)
-    rad(0, 1, ("1799 åt en pappa och", "fyra barn *mig* till frukost")); rad(1, 2, ("Pappan tappade synen och", "trodde att han skulle dö")); rad(2, 3, ("Sonen skrattade så att", "ingen kunde stoppa honom")); rad(3, 4, ("Doktorn kallade", "mig *giftig*"), mk=(176, 222, 104)); rad(4, 5, ("Men alla fem", "blev friska"))
+    rad(0, 1, ("En pappa och fyra barn", "åt *mig* till frukost")); rad(1, 2, ("Pappan tappade synen och", "trodde att han skulle dö")); rad(2, 3, ("Sonen skrattade så att", "ingen kunde stoppa honom")); rad(3, 4, ("Doktorn kallade", "mig *giftig*"), mk=(176, 222, 104)); rad(4, 5, ("Men alla fem", "blev friska"))
     rad(5, 6, ("Sen dröjde det", "*164 år*"))
-    if TT[5] <= t < TT[6]: txt(c, str(int(ar(t))), W / 2 - 10, 560, K, 110, CR, a=.85 * mj((t - TT[5]) / .25))
-    rad(6, 7, ("1963 hittade de ämnet", "som gör mig *magisk*"), d=-.1); rad(7, 8, ("2016 fick 51 cancersjuka", "samma ämne")); rad(8, 9, ("De blev *mindre rädda*", "för att dö")); rad(9, 10, ("Pappan visste inte", "vem jag var")); rad(10, 11, ("Det gjorde *de*",), 110)
+    if TT[5] <= t < TT[6]: pass
+    a_ = int(ar(t)); st_ = mj((t - TT[5]) / .3) * (1 - mj((t - TT[6]) / .5)); txt(c, ("London " if a_ == 1799 else "") + str(a_), 70, GY + 92 + 10 * st_, K, int(54 + 34 * st_), CR, a=.82, ank="l", sp=2)
+    rad(6, 7, ("Sen hittade de ämnet", "som gör mig *magisk*"), d=-.1); rad(7, 8, ("51 cancersjuka fick", "samma ämne")); rad(8, 9, ("De blev *mindre rädda*", "för att dö")); rad(9, 10, ("Pappan visste inte", "vem jag var")); rad(10, 11, ("Det gjorde *de*",), 110)
     loggan(c, W / 2 - 10, 108, 62, False, mj((t - TT[10] - .9) / .4))
 # ---------------------------------------------------------------- ljudet: Erik Saties Gymnopédie nr 1 (1888, fri) på flygel, och naturen runt svampen
 def ljud(m):

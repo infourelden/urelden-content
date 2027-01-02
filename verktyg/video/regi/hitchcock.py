@@ -7,13 +7,14 @@ def taggig(r, n, amp, seed): R = random.Random(seed); return [(r + R.uniform(-am
 _r = taggig(1, 46, .012, 3)
 def visare(c, v, l, b, f):
     with Vid(c, UX, UY, 1, r=v): poly(c, [(-b * .7, 46), (b * .5, 52), (b, -l * .55), (b * .25, -l), (-b * .35, -l * .97), (-b * 1.05, -l * .5)]); fyll(c, f)
-def klocka(c, tim, f, siff, sektor=0., sf=RD, s0=8., utan=None):
+def klocka(c, tim, f, siff, sektor=0., sf=RD, s0=8., utan=None, na=1.):
     poly(c, [(UX + UR * q * math.cos(i * P2 / 46), UY + UR * q * math.sin(i * P2 / 46)) for i, q in enumerate(_r)]); fyll(c, f)
     if sektor > .01: a0 = s0 / 12 * P2 - math.pi / 2; c.move_to(UX, UY); c.arc(UX, UY, UR * .93, a0, a0 + sektor / 12 * P2); c.close_path(); fyll(c, sf)
     R = random.Random(5)
     for h in range(12):
         if h == utan: continue
         with Vid(c, UX, UY, 1, r=h * P2 / 12 + R.uniform(-.015, .015)): b = 17 if h % 3 == 0 else 10; l = 74 if h % 3 == 0 else 46; poly(c, [(-b, -UR * .91), (b * .8, -UR * .925), (b * .6, -UR * .91 + l), (-b * .7, -UR * .91 + l * .95)]); fyll(c, siff)
+    txt(c, "LONDON" if f == CR else "USA", UX, UY - UR * .40, K, 50, siff, sp=5, a=na); txt(c, "1799" if f == CR else "2016", UX, UY + UR * .50, K, 74, siff, sp=5, a=na)
     visare(c, tim * P2 / 12, UR * .56, 22, siff); visare(c, (tim % 1) * P2, UR * .80, 14, siff); cirkel(c, UX, UY, 27, siff)
 def person(c, x, y, k, rita, sp=1, lut=0., b=100, sk=0., f=SV, hand=True):
     c.set_source_rgba(*f01(f))
@@ -50,7 +51,7 @@ def ruta(c, t):
     if t < TT[5] + 2.2 or TT[7] <= t < TT[8] or t >= TT[11]:
         sist = t >= TT[11]; tackt(c, RD); c.save(); z = 1 + 1.75 * (1 - mj((t - 2.45) / 1.3)) if t < TT[5] else 1.; z *= 1 + .05 * kl((t - 5) / 7.6) if t < TT[5] else 1.05 if t < 17 else 1.
         fx, fy = 545, 1262; oy = 1010 + (fy - 1010) * (1 - kl((z - 1) / 1.75)); c.translate(530 + (fx - 530) * (1 - kl((z - 1) / 1.75)), oy); c.scale(z, z); c.translate(-fx, -fy)
-        klocka(c, 8. if sist else tim(t), CR, SV)
+        klocka(c, 8. if sist else tim(t), CR, SV, na=mj((t - 3.6) / .3))
         if sist: c.save(); c.rectangle(-900, -900, 3000, BORD + 912); c.clip(); person(c, 205, 1078, 1.34, huvud_man, 1, .02 * math.sin(t * 1.4), 118, 0); c.restore()
         else: familj(c, t)
         gryta(c); bord(c); c.restore()
@@ -61,7 +62,7 @@ def ruta(c, t):
         tackt(c, CR); c.save(); z = 1 + .04 * (t - TT[8]) / 8.4; c.translate(530, 1010); c.scale(z, z); c.translate(-530, -1010); sek = 8 * mj((t - TT[10] - .3) / 2.0); klocka(c, 8 + sek if t >= TT[10] else 10.2, RD, SV, sek, (255, 190, 60), utan=6) ; f2 = (18, 14, 16)
         person(c, 250, 1100, 1.26, patient, 1, -.05 + .02 * math.sin(t * 1.3), 104, 0, hand=False); person(c, 850, 1110, 1.18, lambda c: huvud_flicka(c, True), -1, .02 * math.sin(t * 1.1 + 1), 100, 0, hand=False); bord(c)
         x, y = 530, BORD; c.set_source_rgba(*f01(SV)); poly(c, [(x - 52, y - 130), (x + 50, y - 128), (x + 38, y), (x - 40, y)]); c.fill(); poly(c, [(x - 42, y - 118), (x + 41, y - 118), (x + 31, y - 8), (x - 32, y - 8)]); fyll(c, CR); poly(c, [(x - 39, y - 78), (x + 38, y - 76), (x + 31, y - 8), (x - 32, y - 8)]); fyll(c, (150, 190, 196)); c.restore()
-    rader(c, t, 0, TT[1], ("I grytan ligger", "*magisk svamp*"), m=RD, forsta=True); rader(c, t, TT[1] + .95, TT[2], ("De vet", "inte om det")); rader(c, t, TT[2], TT[3], ("London 1799", "*08.00* De äter")); rader(c, t, TT[3], TT[4], ("*08.30*", "Ingenting händer")); rader(c, t, TT[4], TT[5], ("*09.00*", "Nu händer det"))
+    rader(c, t, 0, TT[1], ("I grytan ligger", "*magisk svamp*"), m=RD, forsta=True); rader(c, t, TT[1] + .95, TT[2], ("De vet", "inte om det")); rader(c, t, TT[2], TT[3], ("08.00", "De äter")); rader(c, t, TT[3], TT[4], ("*08.30*", "Ingenting händer")); rader(c, t, TT[4], TT[5], ("*09.00*", "Nu händer det"))
     rader(c, t, TT[5] + 1.3, TT[6], ("Pappan tappar", "*synen*"), CR, RD); rader(c, t, TT[6], TT[7] - .1, ("Han är säker på", "att han ska *dö*"), CR, RD); rader(c, t, TT[7] + .5, TT[8], ("Åtta timmar senare är", "alla fem *utom fara*"))
     rader(c, t, TT[8], TT[9], ("217 år senare fick 51", "cancersjuka *samma ämne*"), SV, RD); rader(c, t, TT[9], TT[10], ("De blev *mindre rädda*", "för att dö"), SV, RD); rader(c, t, TT[10], TT[11], ("De hade förberetts", "i *nästan åtta timmar*"), SV, RD); rader(c, t, TT[11], 99, ("Pappan visste inte", "vad han åt"))
     if t > TT[11]: loggan(c, W / 2 - 10, 108, 62, True, mj((t - TT[11] - 1.0) / .3))

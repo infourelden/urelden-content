@@ -37,7 +37,7 @@ def font(namn, st):
 def _rad(s, namn, st, farg, mark, sp):
     k = (s, namn, st, farg, mark, sp)
     if k not in _T:
-        f = font(namn, st); D = [(q.strip("*"), mark if q[0] == "*" else farg) for q in re.findall(r"\*[^*]+\*|[^*]+", s)]; a, d = f.getmetrics(); b = int(sum(f.getlength(q) + sp * len(q) for q, _ in D)) + 60
+        f = font(namn, st); D = [(q.strip("*"), farg) for q in re.findall(r"\*[^*]+\*|[^*]+", s)]; a, d = f.getmetrics(); b = int(sum(f.getlength(q) + sp * len(q) for q, _ in D)) + 60
         im = Image.new("RGBA", (b, a + d + 40), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); x = 30
         for q, fa in D:
             if sp:

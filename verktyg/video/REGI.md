@@ -22,6 +22,10 @@ Max två omgångar per roll. Finns inte Agent-verktyget: gör rollen själv och 
 - Stilen får ta känslan från en regissör, aldrig en känd bild, figur, affisch eller musik ur en riktig film.
 
 ## Hantverket, lärt av Tonis och testpublikens kritik 2 januari
+- All berättartext i EN färg. Färgade enstaka ord är kaos (Toni, i klippkörningens chatt 2 januari). I bas.py gör därför stjärnorna ingenting längre.
+- Plats och årtal är en del av bilden (urtavlan, en lapp, jorden under svampen, en egen skylt), aldrig inne i berättarens mening.
+- Det texten säger ska man se hända. Säger filmen att de åt ska man se dem äta eller svampen plockas.
+- En ovanlig reaktion hos en person får aldrig se ut som det svampen brukar göra. Förklara i bildtexten. Där står också alltid att svampen är narkotika i Sverige.
 - En mening i taget, på samma plats, högst nio ord. 2,2 till 3,3 sekunder per mening.
 - Skriv så att det inte går att missförstå: "tappade synen", aldrig "allt blev svart" eller "såg ingenting".
 - Säg "magisk svamp" före "psilocybin". Artnamn som toppslätskivling hör hemma i bildtexten.

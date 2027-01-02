@@ -49,7 +49,7 @@ def oppnad(c, t):
     if t > TT[1] - .15:
         def f(c):
             for i in range(5): v = math.pi * (1.12 + .19 * i); x, y = math.cos(v) * 210, 330 + math.sin(v) * 190; cirkel(c, x, y, 62, (255, 250, 236)); c.arc(x, y, 62, 0, 7); c.set_line_width(4); c.set_source_rgba(*f01(SV)); c.stroke(); svamp(c, x, y + 34, 62, 34, 0)
-            c.set_source_rgba(*f01(SV)); poly(c, [(-120, 300), (120, 300), (100, 400), (-100, 400)]); c.fill(); c.rectangle(110, 318, 150, 20); c.fill(); text_(c, "samma frukost", 0, 490, 62)
+            c.set_source_rgba(*f01(SV)); poly(c, [(-120, 300), (120, 300), (100, 400), (-100, 400)]); c.fill(); c.rectangle(110, 318, 150, 20); c.fill(); text_(c, "samma frukost", 0, 472, 62); text_(c, "London 1799", 0, 528, 46, FE)
         lapp(c, "frukost", 640, 590, f, -.02)
         for i, n in enumerate(("son", "far", "dotter")): snore(c, P[n], (P["frukost"][0] + 0, P["frukost"][1]), mj((t - TT[1] - .1 - .35 * i) / .5))
     if t > TT[2] - .4:
@@ -98,7 +98,7 @@ def ruta(c, t):
     g = C.LinearGradient(0, 0, 0, 640); g.add_color_stop_rgba(0, .05, .04, .04, .97); g.add_color_stop_rgba(.64, .05, .04, .04, .93); g.add_color_stop_rgba(1, .05, .04, .04, 0); c.set_source(g); c.rectangle(0, 0, W, 640); c.fill()
     GU = (255, 206, 104)
     def rad(a, b, r, st=84): al = (1. if a == 0 else mj((t - a) / .22)) * (1 - mj((t - b + .18) / .18)); a <= t < b and block(c, r, 260 - (40 if len(r) > 2 else 0), st, 1.2, namn=SK, farg=CR, mark=GU, a=al)
-    rad(0, TT[1], ("En *skrattar*", "En har tappat *synen*", "En *slår* omkring sig"), 80); rad(TT[1] + .1, TT[2], ("London 1799", "De åt *samma frukost*")); rad(TT[2] + .2, TT[3], ("Doktorn ser", "*enorma pupiller*")); rad(TT[3] + .2, TT[4], ("Han skriver", "att de har ätit *gift*")); rad(TT[4] + .2, TT[5], ("Alla fem", "blir *friska*")); rad(TT[5] + .1, TT[6], ("Svaret kom", "*164 år* senare")); rad(TT[6], TT[7], ("De hade ätit", "*magisk svamp*")); rad(TT[7], TT[8], ("De hade ätit", "*magisk svamp*") if False else ("2016 fick 51 cancersjuka", "*samma ämne*")); rad(TT[8] + .1, 99, ("De blev *mindre rädda*", "för att dö"), 90)
+    rad(0, TT[1], ("En *skrattar*", "En har tappat *synen*", "En *slår* omkring sig"), 80); rad(TT[1] + .1, TT[2], ("De har ätit", "*samma frukost*")); rad(TT[2] + .2, TT[3], ("Doktorn ser", "*enorma pupiller*")); rad(TT[3] + .2, TT[4], ("Han skriver", "att de har ätit *gift*")); rad(TT[4] + .2, TT[5], ("Alla fem", "blir *friska*")); rad(TT[5] + .1, TT[6], ("Svaret kom", "*164 år* senare")); rad(TT[6], TT[7], ("De hade ätit", "*magisk svamp*")); rad(TT[7], TT[8], ("De hade ätit", "*magisk svamp*") if False else ("2016 fick 51 cancersjuka", "*samma ämne*")); rad(TT[8] + .1, 99, ("De blev *mindre rädda*", "för att dö"), 90)
     loggan(c, W / 2 - 10, 92, 62, False, mj((t - TT[10] - .6) / .4))
 # ---------------------------------------------------------------- ljudet: gående bas, vispar och dämpad trumpet
 def ljud(m):
