@@ -691,6 +691,16 @@
     "zernio": "6b37950834fd8bf233371d8a",
     "kalla": "kort 2D-klipp, verktyg/video/korta/, egen videokörning 1 jan 2027"
    }
+  ],
+  "2027-01-05": [
+   {
+    "tid": "19:00",
+    "id": "kort_frukosten",
+    "typ": "video",
+    "amne": "historia",
+    "zernio": "6b38e78fd66e8308adb5a44c",
+    "kalla": "kort 2D-klipp, verktyg/video/korta/, egen videokörning 2 jan 2027"
+   }
   ]
  }
 }

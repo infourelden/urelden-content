@@ -32,7 +32,6 @@ Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musiksti
 
 ## Klippidéer (fakta redan lästa i originalkälla av pipelinen, läs om källan innan du använder dem)
 - 2014: han hade 828 gram rotbark med DMT och dömdes inte för innehavet (Högsta domstolen NJA 2014 s. 259, slides/2026-12-28 p2_friad)
-- 1799: familjen i London som åt fel svamp till frukost (slides/2026-12-07 p2_frukosten1799)
 - Svampen som låg under på valnatten och vann på morgonen, Denver 2019 (slides/2026-12-30 p1_valnatten)
 - Hofmann gav svampceremonins mästare ett piller i stället för svampen (slides/2026-12-29 p2_quizhistoria)
 - Rubriken Wasson inte ville ha: Magic Mushroom, 1957 (slides/2026-12-20 p4_namnet)
@@ -41,3 +40,4 @@ Klippen görs på samma sätt hela perioden: samma stil, längd, tempo, musiksti
 - Den falska svampresan: 33 studenter, tomma piller (slides/2026-12-31 p1_falskapillret, tidigast 8 januari)
 - GJORT (kort_bruket, 3 jan): Eget bruk blev brottsligt 1988
 - GJORT (kort_pillren, 4 jan): Svampens ämne blev rosa piller på ett läkemedelsbolag
+- GJORT (kort_frukosten, 5 jan): Han trodde att det var vanlig svamp, London 1799
