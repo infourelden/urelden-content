@@ -54,35 +54,40 @@ LOGO_TEXT = "UR ELDEN"
 LOGO_EM = dict(track=0.18, flame_h=0.825, flame_lift=0.023, gap=0.735)
 
 
-# 2027-01-02: Toni valde Rozha One till loggan i stället för Fraunces. Tunnare hårstreck, därför lite större och tätare.
-LOGO_EM = dict(track=0.10, flame_h=0.86, flame_lift=0.0, gap=0.30)
+# LOGGAN (Toni 2027-01-02): Syncopate fet, valt av Toni. Luften mellan lågan och UR är EXAKT lika stor som mellan UR och ELDEN,
+# mätt från bläck till bläck. Alla mått är i versalhöjder. Ändra inte avstånden var för sig.
+LOGO_MATT = dict(lucka=0.72, mellan=0.30, flamma=1.36)
 
 
 def _logo_font(h):
-    return ImageFont.truetype(os.path.join(HERE, "fonts", "RozhaOne-400.ttf"), int(round(h * 1.02)))
+    return ImageFont.truetype(os.path.join(HERE, "fonts", "Syncopate-700.ttf"), max(8, int(round(h * 0.90))))
 
 
-def logo_width(h):
-    f = _logo_font(h); em = f.size
-    fh = em * LOGO_EM["flame_h"]; fw = fh * FL_DARK_C.width / FL_DARK_C.height
-    txt = sum(f.getlength(c) + em * LOGO_EM["track"] for c in LOGO_TEXT) - em * LOGO_EM["track"]
-    return fw + em * LOGO_EM["gap"] + txt
+def _logo_plan(h):
+    """[(bokstav, x)] från lågans vänsterkant, lågans storlek, versalhöjd, total bredd"""
+    f = _logo_font(h); eb = f.getbbox("E"); cap = eb[3] - eb[1]
+    fh = int(round(cap * LOGO_MATT["flamma"])); fw = int(round(fh * FL_DARK_C.width / FL_DARK_C.height)); lucka = cap * LOGO_MATT["lucka"]
+    x = fw + lucka; ut = []
+    for ord_ in LOGO_TEXT.split():
+        for i, c in enumerate(ord_):
+            l, _, r, _ = f.getbbox(c); ut.append((c, x - l)); x += (r - l) + (cap * LOGO_MATT["mellan"] if i < len(ord_) - 1 else lucka)
+    return f, ut, fw, fh, eb[3], x - lucka
+
+
+def logo_width(h): return _logo_plan(h)[5]
 
 
 def logo(d, img, x, y, h, color, flame):
-    """Loggan exakt som på urelden.se: flamma och text i samma färg, flamman står på baslinjen."""
-    f = _logo_font(h); em = f.size
-    fh = int(round(em * LOGO_EM["flame_h"])); fw = int(round(fh * FL_DARK_C.width / FL_DARK_C.height))
-    src = FL_DARK_C if flame is FL_DARK else FL_CREAM_C
-    alpha = src.split()[3].resize((fw, fh), Image.LANCZOS)
-    fl = Image.new("RGBA", (fw, fh), tuple(color) + (255,)); fl.putalpha(alpha)
-    base = y + h * 0.85
-    img.paste(fl, (int(round(x)), int(round(base - em * LOGO_EM["flame_lift"] - fh))), fl)
-    asc = f.getmetrics()[0]
-    tx = x + fw + em * LOGO_EM["gap"]; ty = base - asc
-    for c in LOGO_TEXT:
-        d.text((tx, ty), c, font=f, fill=color); tx += f.getlength(c) + em * LOGO_EM["track"]
+    """Lågan och texten i samma färg, lågan står på baslinjen. Ritas i fyra gånger storleken så att kanterna och avstånden blir rena."""
+    S = 4; f, bok, fw, fh, bas, w = _logo_plan(h * S); base = int(round((y + h * 0.85) * S)) / S
+    m = Image.new("L", (int(w) + 8 * S, fh + 8 * S), 0)
+    src = (FL_DARK_C if flame is FL_DARK else FL_CREAM_C).split()[3].resize((fw, fh), Image.LANCZOS); m.paste(src, (0, 4 * S))
+    dm = ImageDraw.Draw(m)
+    for c, bx in bok: dm.text((bx, 4 * S + fh - bas), c, font=f, fill=255)
+    m = m.resize((m.width // S, m.height // S), Image.LANCZOS); lag = Image.new("RGBA", m.size, tuple(color) + (255,)); lag.putalpha(m)
+    img.paste(lag, (int(round(x)), int(round(base - fh / S - 4))), lag)
     return logo_width(h)
+
 
 
 GLASS_VEIL = 0.72   # slide 2 och framåt: frostat glas med 72 % vit slöja (beslut med Toni 2026-12-06)
