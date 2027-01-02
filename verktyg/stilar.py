@@ -96,6 +96,7 @@ def draw_lines(img, lines, font, x, y, color, lh, hl=None):
     d = ImageDraw.Draw(img)
     asc, desc = font.getmetrics()
     sp = font.getlength(" ")
+    text = []      # alla rutor ritas först och all text sist, annars täcker en ruta j, g och y på raden ovanför (2027-01-02)
     for line in lines:
         cx = x; i = 0
         while i < len(line):
@@ -113,14 +114,15 @@ def draw_lines(img, lines, font, x, y, color, lh, hl=None):
                 else:
                     aa_rrect(img, (cx - 6, y + asc * 0.45, cx + sw + 6, y + asc + desc * 0.35), 4, fill=hl[1] + (255,))
                     col = color
-                d = ImageDraw.Draw(img)
-                d.text((cx, y), s, font=font, fill=col)
+                text.append((cx, y, s, col))
                 cx += sw + sp + (font.size * 0.09 if hl[0] == "box" else 0); i = j
             else:
                 col = hl[1] if (h and hl and hl[0] == "text") else color
-                d.text((cx, y), w, font=font, fill=col)
+                text.append((cx, y, w, col))
                 cx += font.getlength(w) + sp; i += 1
         y += lh
+    d = ImageDraw.Draw(img)
+    for tx, ty, t, c in text: d.text((tx, ty), t, font=font, fill=c)
     return y
 
 

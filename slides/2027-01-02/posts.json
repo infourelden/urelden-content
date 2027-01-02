@@ -6,12 +6,12 @@
     "amne": "risk",
     "hook": {
       "stampel": "MYT #8",
-      "rubrik": "Du som mikrodoserar magiska svampar för hjärnan, glöm inte *hjärtat*",
+      "rubrik": "Skulle du våga ta lite *magiska svampar* varje vecka?",
       "under": "",
       "plats": "USA",
       "ar": "1997",
-      "rad": "1997 drogs två bantningsmedel in i USA när läkare såg att de skadade",
-      "dolt": "hjärtats klaffar",
+      "rad": "Ämnet i dem fäster vid samma ställe som två mediciner som drogs in. Stället sitter i",
+      "dolt": "ditt hjärta",
       "stampeltext": "INDRAGET 1997"
     },
     "hookforslag": [
@@ -23,12 +23,12 @@
     ],
     "hookbetyg": {
       "stopp": 8,
-      "varfor": "Mikrodosering är en trend som många testat eller funderat på, och att hjärtat nämns i stället för hjärnan är en oväntad risk med något på spel. Den avbrutna meningen om pillret som drogs in gör att man måste swipea"
+      "varfor": "en fråga alla kan svara på, och svaret hotar något man har i kroppen"
     },
-    "framlingstest": "Mikrodosering med magiska svampar kan ha med hjärtat att göra, och ett piller drogs in för något liknande. Det rör alla som testat eller funderat på att mikrodosera",
+    "framlingstest": "Folk tar små mängder svamp varje vecka, och ämnet fäster på ett ställe i hjärtat som redan stoppat två mediciner",
     "slides": [
-      "Du som mikrodoserar magiska svampar för hjärnan, glöm inte hjärtat. 1997 drogs två bantningsmedel in i USA när läkare såg att de skadade hjärtats klaffar",
-      "Miljoner amerikaner hade tagit dem, och ungefär var tredje som undersöktes hade *förändrade klaffar*\nBoven var en receptor som sitter på hjärtklaffarna",
+      "Skulle du våga ta lite magiska svampar varje vecka? Ämnet i dem fäster vid samma ställe som två mediciner som drogs in. Stället sitter i ditt hjärta",
+      "Det var bantningsmedel, och miljoner amerikaner hade tagit dem\nUngefär var tredje som undersöktes hade *förändrade klaffar*. Boven var en receptor som sitter på hjärtklaffarna",
       "Psilocin, ämnet som svampen blir i kroppen, fäster vid *samma receptor*\nEnligt en genomgång från 2024 fäster det ännu hårdare där än där själva resan startar",
       "Oron gäller inte en enstaka resa\nDen gäller framför allt den som tar små mängder *flera gånger i veckan*, i månader eller år",
       "Än har inga larm kommit om skadade klaffar hos folk som mikrodoserar\nMen ingen studie har gjorts som kan *visa att det är säkert*",
